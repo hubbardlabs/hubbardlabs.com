@@ -44,10 +44,10 @@ function cut(p: string, room: number): string {
   const w = [...all];
   while (w.length && w.join(' ').length > room) w.pop();
   const next = all[w.length];
-  const clean = !next || BOUNDARY.test(next) || /,$/.test(w[w.length - 1] ?? '');
+  const clean = !next || BOUNDARY.test(next) || (w[w.length - 1] ?? '').endsWith(',');
   if (!clean) {
     for (let i = w.length - 1; i >= 3; i--) {
-      if (BOUNDARY.test(w[i]) || /,$/.test(w[i - 1])) { w.length = i; break; }
+      if (BOUNDARY.test(w[i]) || w[i - 1].endsWith(',')) { w.length = i; break; }
     }
   }
   while (w.length && (DANGLING.test(w[w.length - 1]) || /(?:[-/]|['’]s?)$/.test(w[w.length - 1]))) w.pop();

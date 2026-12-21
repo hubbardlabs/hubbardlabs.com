@@ -14,7 +14,7 @@ const HARD_LIMIT = 1100; // words: stop regardless
 
 const strip = (s: string) =>
   s
-    .replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}\u{200D}]/gu, '')
+    .replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}]|\u{FE0F}|\u{200D}/gu, '')
     .replace(/\s+/g, ' ')
     .trim();
 
@@ -121,7 +121,7 @@ export function readmeNotes(repo: string, githubUrl: string, description = ''): 
     .replace(/\]\(#[^)]*\)/g, `](${githubUrl}#readme)`)
     .replace(/\n{3,}/g, '\n\n')
     .trim();
-  md.walkTokens(kept, fix);
+  void md.walkTokens(kept, fix);
   const html = md.parser(kept as Token[] as never);
   return { html, words: count, lead, truncated, markdown };
 }

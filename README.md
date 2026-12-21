@@ -4,10 +4,20 @@ The experiment bench of Hubbard Labs: every public repo, grouped by bench, with 
 Built with Astro 7, no UI framework, two self-hosted fonts, and motion rendered with rastercut.
 
 ```bash
-npm install
+npm install        # or: vp install
 npm run dev        # http://localhost:4321
-npm run build      # static site in dist/ (449 pages)
+npm run build      # static site in dist/ (457 pages)
+npm run check      # vp check: format, lint and type-check
 ```
+
+## Tooling: Vite+
+
+The project uses [Vite+](https://viteplus.dev/) (`vite-plus`) for formatting (Oxfmt), linting (Oxlint, type-aware) and type-checking, all through `vp check`. Settings are in `vite.config.ts`. `vite` is overridden to Vite+'s core in `package.json`, so Astro builds on it too.
+
+- **Astro still owns dev and build.** Use `npm run dev` / `vp run dev` and `npm run build` / `vp run build`. The built-in `vp dev` and `vp build` run plain Vite and won't build an Astro site.
+- **Pre-commit hook:** `npm install` runs `vp config`, which points git at `.vite-hooks/`. Each commit then runs `vp check --fix` on the staged files.
+- **Formatting** matches the existing style (single quotes, 140 columns). Generated folders, `public/`, `media-src/` and Markdown are skipped.
+- The global `vp` CLI is optional: `curl -fsSL https://vite.plus | bash`. Without it, use `npx vp …` or the npm scripts.
 
 ## How it's put together
 

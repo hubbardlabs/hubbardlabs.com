@@ -40,7 +40,7 @@ const cspHashes = () => ({
       const gaData = 'https://*.google-analytics.com https://*.analytics.google.com';
       const csp = [
         "default-src 'self'",
-        `script-src 'self' ${[...hashes].sort().join(' ')} ${ga} https://static.cloudflareinsights.com`,
+        `script-src 'self' ${[...hashes].sort((a, b) => a.localeCompare(b)).join(' ')} ${ga} https://static.cloudflareinsights.com`,
         "style-src 'self' 'unsafe-inline'",
         "font-src 'self'",
         `img-src 'self' data: ${ga} ${gaData}`,

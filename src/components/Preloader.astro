@@ -23,7 +23,7 @@ const stream = repos.map((r) => r.name).join(' · ');
     // __hlExit resolves the moment the page starts to show, so intros can play underneath the fade
     window.__hlExit = new Promise((r) => (exiting = r));
     const startExit = () => { root.classList.remove('pl-hold'); exiting(); };
-    const done = () => { startExit(); root.classList.remove('pl-on'); pl && pl.remove(); window.dispatchEvent(new Event('hl:ready')); ready(); };
+    const done = () => { startExit(); root.classList.remove('pl-on'); pl?.remove(); window.dispatchEvent(new Event('hl:ready')); ready(); };
     let skip = matchMedia('(prefers-reduced-motion: reduce)').matches;
     try { if (sessionStorage.getItem('hl-pl') === '1') skip = true; sessionStorage.setItem('hl-pl', '1'); } catch (e) {}
     if (skip || !pl) { done(); return; }
