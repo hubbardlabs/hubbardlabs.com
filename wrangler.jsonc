@@ -1,7 +1,13 @@
 {
   "$schema": "https://raw.githubusercontent.com/cloudflare/workers-sdk/main/packages/wrangler/config-schema.json",
-  // Cloudflare Pages project that serves hubbardlabs.com (direct upload, no Git link).
-  "name": "hubbardlabs-com",
-  "pages_build_output_dir": "./dist",
-  "compatibility_date": "2026-12-06"
+  // hubbardlabs.com is served by this Worker as a static site (no Worker script).
+  // _headers and _redirects in dist/ are applied to the asset responses.
+  "name": "hubbardlabs-site",
+  "compatibility_date": "2026-12-06",
+  "workers_dev": true,
+  "assets": {
+    "directory": "./dist",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  }
 }

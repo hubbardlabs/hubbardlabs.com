@@ -11,7 +11,7 @@
     "sync": "node scripts/sync-repos.mjs",
     "sync:readmes": "node scripts/sync-readmes.mjs",
     "og": "python3 scripts/render-og.py",
-    "deploy": "astro build && npx wrangler pages deploy dist --project-name hubbardlabs-com --branch main"
+    "deploy": "astro build && npx wrangler deploy"
   },
   "dependencies": {
     "@astrojs/rss": "^4.0.20",

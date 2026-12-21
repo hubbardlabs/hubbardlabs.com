@@ -59,13 +59,13 @@ npm run build      # static site in dist/ (449 pages)
 
 ## Deploying
 
-hubbardlabs.com is the Cloudflare Pages project `hubbardlabs-com` (direct upload; it isn't linked to a Git repo).
+hubbardlabs.com is served by the Cloudflare Worker `hubbardlabs-site` (static assets only, no Worker script), configured in `wrangler.jsonc`. It's also at https://hubbardlabs-site.hubbard.workers.dev/.
 
 ```bash
-npm run deploy   # builds, then uploads dist/ to production with wrangler
+npm run deploy   # builds, then uploads dist/ with `wrangler deploy`
 ```
 
-The first run opens a browser to sign in to Cloudflare. To undo a deploy, roll back to the previous deployment in the Pages dashboard. `public/_headers` sets the security headers; the build fills in the Content-Security-Policy with a hash of each inline script, so a new third-party script needs its host added in `cspHashes` in `astro.config.mjs`.
+The first run opens a browser to sign in to Cloudflare. To undo a deploy, roll back to the previous version under the Worker's Deployments tab. `public/_headers` sets the security headers; the build fills in the Content-Security-Policy with a hash of each inline script, so a new third-party script needs its host added in `cspHashes` in `astro.config.mjs`.
 
 ## Analytics
 
