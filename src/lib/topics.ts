@@ -1,5 +1,6 @@
 // GitHub topics as browsable pages: /topics/<topic>/.
 import { repos, type Repo } from './repos';
+import { byRank } from './rank';
 
 export const MIN_INDEXED = 3; // topics with fewer projects stay clickable but out of search
 
@@ -33,7 +34,7 @@ export function topics(): Map<string, Repo[]> {
   if (index) return index;
   index = new Map();
   for (const r of repos) for (const t of r.topics) (index.get(t) ?? index.set(t, []).get(t)!).push(r);
-  for (const list of index.values()) list.sort((a, b) => b.pushedAt.localeCompare(a.pushedAt));
+  for (const list of index.values()) list.sort(byRank);
   return index;
 }
 

@@ -57,6 +57,20 @@ npm run build      # static site in dist/ (449 pages)
 
 `public/_headers` and `public/_redirects` are for Cloudflare Pages (Netlify reads them too): long caching for hashed assets and fonts, a `Link` header to the files above, and 301s from the old `/lab/` and `/lines/` URLs. IndexNow pings only run on the Cloudflare Pages production branch (`CF_PAGES_BRANCH=main`); change the check in `astro.config.mjs` for another host.
 
+## Ranking: which projects come first
+
+Every list (home index, projects, categories, topics, Lab picks) sorts best-first:
+
+```
+score = 45% wow + 30% use + 25% readiness   (out of 100; featured projects always first)
+```
+
+- **wow** and **use** (1–5) are editorial ratings in `src/data/picks.ts`, judged from each README: how original or ambitious the project is, and how many people would use it.
+- **readiness** is measured in `src/lib/rank.ts` from README length, plus a bump for a docs site or a release stage.
+- The top 18 get a **Pick** tag; the best six with a `note` appear in **Lab picks** on the home page.
+
+New repos without a rating rank as 2/2 until scored. To re-rank, edit the ratings (or ask Claude to re-evaluate the new READMEs) and rebuild.
+
 ## Deploying
 
 hubbardlabs.com is served by the Cloudflare Worker `hubbardlabs-site` (static assets only, no Worker script), configured in `wrangler.jsonc`. It's also at https://hubbardlabs-site.hubbard.workers.dev/.

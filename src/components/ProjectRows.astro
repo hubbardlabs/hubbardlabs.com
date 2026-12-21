@@ -1,6 +1,6 @@
 ---
 // A list of projects as index rows; used by line and topic pages.
-import { fmtDate, isFeatured, type Repo } from '../lib/repos';
+import { fmtDate, isFeatured, isPick, type Repo } from '../lib/repos';
 interface Props { items: Repo[] }
 const { items } = Astro.props;
 ---
@@ -8,7 +8,7 @@ const { items } = Astro.props;
   {items.map((r, k) => (
     <li data-reveal style={`--d:${Math.min(k, 8) * 0.03}s`}>
       <a class="row" href={`/projects/${r.name}/`}>
-        <span class="nm"><span class="tt">{r.title}{isFeatured(r.name) && <em class="tag">Write-up</em>}</span>{r.title !== r.name && <span class="slug">{r.name}</span>}</span>
+        <span class="nm"><span class="tt">{r.title}{isFeatured(r.name) ? <em class="tag">Write-up</em> : isPick(r) && <em class="tag pick">Pick</em>}</span>{r.title !== r.name && <span class="slug">{r.name}</span>}</span>
         <span class:list={['ds', { muted: !r.description }]}>{r.description || 'Field notes are still being written.'}</span>
         <span class="lg">{r.language ?? '—'}</span>
         <span class="dt"><time datetime={r.pushedAt}>{fmtDate(r.pushedAt)}</time></span>
@@ -27,6 +27,7 @@ const { items } = Astro.props;
   .nm { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
   .tt { font-weight: 700; font-size: 16px; letter-spacing: -0.015em; display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
   .slug { font: 12px var(--mono); color: #7d8390; overflow-wrap: anywhere; }
+  .tag.pick { color: var(--titanium); border-color: rgba(255, 255, 255, 0.35); }
   .tag { font: 500 10px var(--mono); font-style: normal; color: var(--cobalt); border: 1px solid rgba(96, 165, 250, 0.45); padding: 3px 6px; letter-spacing: 0.08em; text-transform: uppercase; }
   .ds { color: #c7cbd1; font-size: 15px; line-height: 1.5; }
   .ds.muted { color: #7d8390; font-style: italic; }

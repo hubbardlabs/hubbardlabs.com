@@ -17,7 +17,7 @@ export function getStaticPaths() {
 
 const { shelf } = Astro.props as { shelf: Shelf };
 const lines = shelves().filter((s) => categories.some((c) => c.id === s.id));
-const items = [...shelf.items].sort((a, b) => Number(isFeatured(b.name)) - Number(isFeatured(a.name)) || b.pushedAt.localeCompare(a.pushedAt));
+const items = shelf.items; // already best-first (src/lib/rank.ts)
 const langs = [...new Set(items.map((r) => r.language).filter(Boolean))];
 const latest = items.reduce((a, b) => (a.pushedAt > b.pushedAt ? a : b));
 const path = lineUrl(shelf.id);

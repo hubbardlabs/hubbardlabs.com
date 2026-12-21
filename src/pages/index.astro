@@ -2,12 +2,14 @@
 import Base from '../layouts/Base.astro';
 import LogoMark from '../components/LogoMark.astro';
 import RepoIndex from '../components/RepoIndex.astro';
-import { repos, shelves, languageCount, fmtDate, getRepo } from '../lib/repos';
+import { repos, shelves, shelfOf, languageCount, fmtDate, getRepo } from '../lib/repos';
+import { labPicks, pickNote } from '../lib/rank';
 
 const recent = [...repos].sort((a, b) => b.pushedAt.localeCompare(a.pushedAt)).slice(0, 14);
 const benches = shelves().length;
 const rust = repos.filter((r) => r.language === 'Rust').length;
 const apfel = getRepo('apfel-rs')!;
+const picks = labPicks(repos, 6);
 const stats = [
   { v: repos.length, l: 'public experiments' },
   { v: benches, l: 'benches' },
@@ -87,6 +89,25 @@ const stats = [
     </a>
   </section>
 
+  <section class="wrap picks" aria-labelledby="picks-h">
+    <header class="picks-hd" data-reveal>
+      <p class="label"><b>Lab picks</b> · The strongest work on the bench</p>
+      <h2 id="picks-h">Start with these.</h2>
+    </header>
+    <ol class="pk">
+      {picks.map((r, i) => (
+        <li data-reveal style={`--d:${(i % 3) * 0.06}s`}>
+          <a href={`/projects/${r.name}/`}>
+            <img src={`/og/projects/${r.name}.jpg`} alt="" width="1200" height="630" loading="lazy" decoding="async" />
+            <span class="pk-meta mono">{shelfOf(r.name)?.title}{r.language && ` · ${r.language}`}</span>
+            <span class="pk-t">{r.title}</span>
+            <span class="pk-n">{pickNote(r.name)}</span>
+          </a>
+        </li>
+      ))}
+    </ol>
+  </section>
+
   <RepoIndex />
 </Base>
 
@@ -123,6 +144,19 @@ const stats = [
   .stat .v { display: block; font-size: clamp(44px, 6vw, 84px); font-weight: 800; letter-spacing: -0.05em; line-height: 1; font-variant-numeric: tabular-nums; }
   .stat .l { display: block; margin-top: 10px; font-size: 12px; color: var(--steel); letter-spacing: 0.06em; text-transform: uppercase; }
 
+  .picks { padding-top: 140px; }
+  .picks-hd h2 { font-size: clamp(36px, 5vw, 64px); letter-spacing: -0.035em; line-height: 1; margin-top: 14px; }
+  .pk { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px 24px; margin-top: 48px; }
+  .pk a { display: flex; flex-direction: column; gap: 10px; text-decoration: none; height: 100%; }
+  .pk img { width: 100%; height: auto; aspect-ratio: 1200 / 630; object-fit: cover; border: 1px solid var(--concrete);
+    transition: border-color 0.25s, transform 0.5s var(--ease); }
+  .pk a:hover img, .pk a:focus-visible img { border-color: var(--titanium); transform: translateY(-3px); }
+  .pk a:focus-visible { outline: 2px solid var(--cobalt); outline-offset: 4px; }
+  .pk-meta { font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--steel); margin-top: 6px; }
+  .pk-t { font-weight: 700; font-size: 20px; letter-spacing: -0.02em; }
+  .pk-n { color: #c7cbd1; font-size: 15px; line-height: 1.5; }
+  @media (max-width: 960px) { .pk { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 600px) { .pk { grid-template-columns: minmax(0, 1fr); } .picks { padding-top: 96px; } }
   .feat { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 56px; align-items: center; padding-top: 120px; }
   .feat h2 { font: 800 clamp(48px, 6vw, 88px)/0.95 var(--mono); letter-spacing: -0.06em; margin: 18px 0 20px; }
   .fl { font-size: 18px; color: #c7cbd1; line-height: 1.6; max-width: 44ch; }
