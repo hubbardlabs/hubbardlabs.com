@@ -1,0 +1,189 @@
+---
+// One page per public repo. Repos with a hand-written write-up (see `featured`
+// in src/data/categories.ts) have their own file in this folder instead.
+import Base from '../../layouts/Base.astro';
+import { repos, shelfOf, fmtDate, stageOf, isFeatured, type Repo } from '../../lib/repos';
+import { topicUrl } from '../../lib/topics';
+import { notesFor, projectTitle, projectDescription, projectIndexable, projectLd, lineUrl, isLine } from '../../lib/seo';
+
+export function getStaticPaths() {
+  return repos.filter((r) => !isFeatured(r.name)).map((r) => ({ params: { slug: r.name }, props: { repo: r } }));
+}
+
+const { repo } = Astro.props as { repo: Repo };
+const shelf = shelfOf(repo.name)!;
+const siblings = shelf.items;
+const i = siblings.findIndex((r) => r.name === repo.name);
+const prev = siblings[(i - 1 + siblings.length) % siblings.length];
+const next = siblings[(i + 1) % siblings.length];
+const others = siblings.filter((r) => r.name !== repo.name).slice(0, 6);
+const docs = repo.homepage && !repo.homepage.includes('github.com') ? repo.homepage : '';
+const notes = notesFor(repo);
+const title = projectTitle(repo);
+const description = projectDescription(repo);
+const image = `/og/projects/${repo.name}.jpg`;
+const lineHref = isLine(shelf.id) ? lineUrl(shelf.id) : `/#${shelf.id}`;
+const meta = [
+  ['Stage', stageOf(repo.name)],
+  ['Language', repo.language ?? '—'],
+  ['License', repo.license && repo.license !== 'NOASSERTION' ? repo.license : '—'],
+  ['Last push', fmtDate(repo.pushedAt)],
+  ['Started', fmtDate(repo.createdAt)],
+];
+---
+<Base
+  {title}
+  {description}
+  {image}
+  imageAlt={`${repo.name} share card from Hubbard Labs`}
+  noindex={!projectIndexable(repo)}
+  ld={projectLd(repo, description, image)}
+  pageType="ItemPage"
+  page={{ mainEntity: { '@id': `https://hubbardlabs.com/projects/${repo.name}/#code` } }}
+  markdown={`/projects/${repo.name}.md`}
+>
+  <article>
+    <section class="wrap top">
+      <nav class="crumbs mono" aria-label="Breadcrumb">
+        <a href="/projects/">Projects</a><span>/</span><a href={lineHref}>{shelf.title}</a><span>/</span><span aria-current="page">{repo.title}</span>
+      </nav>
+      <p class="pill" data-reveal><span class="pulse"></span>{stageOf(repo.name)}</p>
+      <h1 data-reveal style="--d:.05s">{repo.title}</h1>
+      <p class="slug mono" data-reveal style="--d:.08s"><a href={repo.url}>bhubbard/{repo.name}</a></p>
+      <p class:list={['lead', { muted: !repo.description }]} data-reveal style="--d:.1s">
+        {repo.description || notes?.lead || 'Field notes are still being written. The code is live on GitHub while the write-up catches up.'}
+      </p>
+      <div class="actions" data-reveal style="--d:.15s">
+        <a class="btn primary" href={repo.url}>View on GitHub <span class="arr">↗</span></a>
+        {docs && <a class="btn" href={docs}>Read the docs <span class="arr">↗</span></a>}
+      </div>
+    </section>
+
+    <section class="wrap body">
+      <dl class="meta" data-reveal>
+        {meta.map(([k, v]) => (<div><dt class="label">{k}</dt><dd>{v}</dd></div>))}
+      </dl>
+      <div class="side" data-reveal style="--d:.08s">
+        {repo.topics.length > 0 && (
+          <div>
+            <p class="label">Topics</p>
+            <ul class="topics">{repo.topics.map((t) => <li><a href={topicUrl(t)}>{t}</a></li>)}</ul>
+          </div>
+        )}
+        <div class="note">
+          <p class="label"><b>Lab note</b></p>
+          {notes
+            ? <p>The field notes below come from the project's README. GitHub has the full version, with build steps and the latest changes.</p>
+            : <p>This experiment doesn't have a full write-up yet. The README on GitHub is the source of truth for how to build and run it.</p>}
+        </div>
+      </div>
+    </section>
+
+    {notes && (
+      <section class="wrap fn" aria-labelledby="fn-h">
+        <h2 id="fn-h" class="fn-h" data-reveal><span class="mono" aria-hidden="true">//</span> Field notes</h2>
+        <div class="prose" set:html={notes.html} />
+        <p class="fn-more">
+          <a class="btn" href={`${repo.url}#readme`}>{notes.truncated ? 'Keep reading on GitHub' : 'Read the README on GitHub'} <span class="arr">↗</span></a>
+        </p>
+      </section>
+    )}
+
+    {others.length > 0 && (
+      <section class="wrap more" aria-labelledby="more-h">
+        <h2 id="more-h" data-reveal>More from <a href={lineHref}>{shelf.title}</a></h2>
+        <ul class="cards">
+          {others.map((r, k) => (
+            <li data-reveal style={`--d:${k * 0.05}s`}>
+              <a href={`/projects/${r.name}/`}>
+                <span class="cn">{r.title}</span>
+                {r.title !== r.name && <span class="cs mono">{r.name}</span>}
+                <span class="cd">{r.description || 'Field notes are still being written.'}</span>
+                <span class="cl mono">{r.language ?? '—'} <span aria-hidden="true">→</span></span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+
+    <nav class="wrap pn" aria-label="Previous and next on this bench">
+      <a href={`/projects/${prev.name}/`}><span class="label">← Previous</span><span class="mono">{prev.title}</span></a>
+      <a href={`/projects/${next.name}/`} class="nx"><span class="label">Next →</span><span class="mono">{next.title}</span></a>
+    </nav>
+  </article>
+</Base>
+
+<style>
+  .top { padding-top: 48px; padding-bottom: 56px; border-bottom: 1px solid var(--concrete); }
+  .crumbs { display: flex; flex-wrap: wrap; gap: 10px; font-size: 12px; color: var(--steel); margin-bottom: 56px; }
+  .crumbs a { color: var(--steel); text-decoration: none; }
+  .crumbs a:hover { color: var(--titanium); }
+  .crumbs span[aria-current] { color: var(--titanium); }
+  h1 { font-weight: 800; font-size: clamp(40px, 6.6vw, 108px); line-height: 0.95; letter-spacing: -0.05em; margin: 24px 0 14px; max-width: 16ch; overflow-wrap: anywhere; }
+  .slug { font-size: 13px; color: var(--steel); margin-bottom: 28px; }
+  .slug a { color: var(--steel); text-decoration: none; }
+  .slug a:hover { color: var(--titanium); }
+  .lead { font-size: clamp(18px, 2vw, 24px); line-height: 1.5; color: #d1d5db; max-width: 52ch; }
+  .lead.muted { color: var(--steel); }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 36px; }
+  .body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 56px; padding-top: 56px; }
+  .meta { border-top: 1px solid var(--titanium); }
+  .meta div { display: grid; grid-template-columns: 140px minmax(0, 1fr); gap: 16px; padding: 16px 0; border-bottom: 1px solid var(--concrete); align-items: baseline; }
+  .meta dd { font: 15px var(--mono); }
+  .side { display: grid; gap: 32px; align-content: start; }
+  .topics { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .topics a { display: block; font: 12px var(--mono); padding: 6px 10px; border: 1px solid var(--concrete); color: #d1d5db; text-decoration: none; transition: border-color 0.2s, color 0.2s; }
+  .topics a:hover { border-color: var(--titanium); color: var(--titanium); }
+  .note { background: var(--charcoal); border: 1px solid var(--concrete); border-left: 3px solid var(--cobalt); padding: 22px 24px; }
+  .note p + p { margin-top: 8px; color: #c7cbd1; }
+  .fn { padding-top: 96px; }
+  .fn-h { font-size: clamp(28px, 3.4vw, 40px); font-weight: 800; letter-spacing: -0.035em; margin-bottom: 32px; padding-bottom: 20px; border-bottom: 1px solid var(--concrete); }
+  .fn-h .mono { color: var(--cobalt); font-size: 0.6em; vertical-align: middle; margin-right: 6px; }
+  .fn-more { margin-top: 36px; }
+  .prose { max-width: 76ch; color: #d1d5db; font-size: 16.5px; line-height: 1.7; }
+  .prose > :global(* + *) { margin-top: 1.05em; }
+  .prose :global(h3) { font-size: 24px; font-weight: 800; letter-spacing: -0.025em; color: var(--titanium); margin-top: 2em; line-height: 1.2; }
+  .prose :global(h4), .prose :global(h5), .prose :global(h6) { font: 600 13px var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--titanium); margin-top: 1.8em; }
+  .prose :global(a) { color: var(--titanium); text-decoration-color: var(--cobalt); text-underline-offset: 3px; overflow-wrap: anywhere; }
+  .prose :global(strong) { color: var(--titanium); }
+  .prose :global(ul), .prose :global(ol) { padding-left: 1.3em; }
+  .prose :global(li + li) { margin-top: 0.4em; }
+  .prose :global(li::marker) { color: var(--steel); }
+  .prose :global(blockquote) { border-left: 3px solid var(--cobalt); padding: 4px 0 4px 18px; color: var(--titanium); }
+  .prose :global(code) { font: 0.88em var(--mono); background: var(--charcoal); border: 1px solid var(--concrete); padding: 1px 5px; }
+  .prose :global(pre.code) { background: var(--charcoal); border: 1px solid var(--concrete); padding: 18px 20px; overflow-x: auto; font: 13px/1.6 var(--mono); }
+  .prose :global(pre.code code) { background: none; border: 0; padding: 0; font-size: inherit; }
+  .prose :global(.tbl) { overflow-x: auto; border: 1px solid var(--concrete); }
+  .prose :global(table) { border-collapse: collapse; width: 100%; font-size: 14px; }
+  .prose :global(th), .prose :global(td) { text-align: left; padding: 10px 14px; border-bottom: 1px solid var(--concrete); vertical-align: top; }
+  .prose :global(th) { font: 600 11px var(--mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--steel); background: var(--charcoal); }
+  .prose :global(tr:last-child td) { border-bottom: 0; }
+  .more { padding-top: 96px; }
+  .more h2 { font-size: clamp(28px, 3.4vw, 40px); font-weight: 800; letter-spacing: -0.035em; margin-bottom: 28px; }
+  .more h2 a { text-decoration-color: var(--concrete); text-underline-offset: 6px; }
+  .cards { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .cards a { display: flex; flex-direction: column; gap: 10px; height: 100%; padding: 22px; background: var(--charcoal); border: 1px solid var(--concrete);
+    border-top: 2px solid var(--concrete); text-decoration: none; transition: border-top-color 0.25s, transform 0.5s var(--ease); }
+  .cards a:hover { border-top-color: var(--titanium); transform: translateY(-3px); }
+  .cn { font-weight: 700; font-size: 17px; letter-spacing: -0.015em; }
+  .cs { font-size: 12px; color: #7d8390; margin-top: -4px; overflow-wrap: anywhere; }
+  .cd { color: var(--steel); font-size: 14px; line-height: 1.5; flex: 1; }
+  .cl { font-size: 12px; color: var(--steel); }
+  .pn { display: grid; grid-template-columns: 1fr 1fr; margin-top: 96px; border-top: 1px solid var(--concrete); border-bottom: 1px solid var(--concrete); }
+  .pn a { display: flex; flex-direction: column; gap: 8px; padding: 28px 0; text-decoration: none; }
+  .pn a .mono { font-family: inherit; font-size: clamp(17px, 2vw, 24px); font-weight: 700; letter-spacing: -0.02em; transition: color 0.2s; overflow-wrap: anywhere; }
+  .pn a:hover .mono { color: var(--cobalt); }
+  .pn .nx { text-align: right; align-items: flex-end; border-left: 1px solid var(--concrete); }
+  @media (max-width: 860px) {
+    .top { padding-top: 28px; padding-bottom: 40px; }
+    .crumbs { margin-bottom: 32px; }
+    h1 { font-size: clamp(34px, 10vw, 56px); margin: 18px 0 12px; }
+    .actions .btn { flex: 1 1 auto; justify-content: center; }
+    .body { grid-template-columns: 1fr; gap: 40px; padding-top: 40px; }
+    .more, .fn { padding-top: 72px; }
+    .prose { font-size: 16px; }
+    .cards { grid-template-columns: 1fr; }
+    .meta div { grid-template-columns: 110px minmax(0, 1fr); }
+  }
+</style>

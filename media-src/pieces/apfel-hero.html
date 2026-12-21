@@ -1,0 +1,123 @@
+<!--DURATION-->12<!--/DURATION-->
+
+<!--CSS-->
+.win { position:absolute; left:110px; top:150px; width:1040px; height:780px; background:var(--charcoal);
+  border:1px solid var(--concrete); border-left:3px solid var(--titanium); }
+.bar { height:58px; border-bottom:1px solid var(--concrete); display:flex; align-items:center; gap:12px; padding:0 24px; }
+.dot { width:14px; height:14px; border-radius:50%; background:var(--concrete); }
+.ttl { margin-left:18px; font-family:var(--mono); font-size:24px; color:var(--steel); }
+.term { padding:30px 34px; font-family:var(--mono); font-size:29px; line-height:1.62; }
+.ln { white-space:pre; min-height:1.62em; }
+.ps { color:var(--cobalt); }
+.dim { color:var(--steel); }
+.caret { display:inline-block; width:.58em; height:1.05em; background:var(--titanium); vertical-align:-0.16em; }
+.blk { display:inline-block; height:.62em; background:var(--cobalt); margin-right:8px; vertical-align:0.05em; border-radius:2px; }
+.panel { position:absolute; left:1230px; top:150px; width:580px; }
+.ph { font-family:var(--mono); font-size:24px; color:var(--steel); letter-spacing:.08em; margin:0 0 18px; }
+.grp { font-family:var(--mono); font-size:24px; color:var(--steel); margin:26px 0 12px; }
+.route { position:relative; display:flex; align-items:center; gap:18px; height:72px; padding:0 22px; margin-bottom:10px;
+  background:var(--charcoal); border:1px solid var(--concrete); font-family:var(--mono); font-size:25px; overflow:hidden; }
+.route .m { width:66px; color:var(--steel); font-size:24px; }
+.route .tag { margin-left:auto; font-size:24px; color:var(--steel); }
+.route .hi { position:absolute; inset:0; background:var(--cobalt); opacity:0; }
+.route span { position:relative; }
+.packet { position:absolute; width:18px; height:18px; background:var(--cobalt); border-radius:50%;
+  box-shadow:0 0 24px 6px rgba(96,165,250,.6); left:0; top:0; opacity:0; }
+.chips { position:absolute; left:1230px; top:842px; display:flex; gap:14px; }
+.chip { font-family:var(--mono); font-size:24px; padding:14px 18px; border:1px solid var(--cobalt); color:var(--titanium); background:rgba(96,165,250,.08); }
+.fade { position:absolute; inset:0; background:var(--void); pointer-events:none; }
+<!--/CSS-->
+
+<!--BODY-->
+<div class="win" id="win">
+  <div class="bar"><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="ttl">~/lab — zsh</div></div>
+  <div class="term">
+    <div class="ln" id="l1"></div>
+    <div class="ln dim" id="l2"></div>
+    <div class="ln" id="l3"></div>
+    <div class="ln dim" id="l4"></div>
+    <div class="ln" id="l5"></div>
+    <div class="ln" id="l6"></div>
+    <div class="ln" id="l7"></div>
+    <div class="ln" id="l8"></div>
+    <div class="ln" id="l9"></div>
+  </div>
+</div>
+<div class="panel" id="panel">
+  <div class="ph" id="ph">ENDPOINTS · 127.0.0.1:8080</div>
+  <div class="grp g">OpenAI-compatible</div>
+  <div class="route r" id="r0"><div class="hi"></div><span class="m">POST</span><span>/v1/chat/completions</span><span class="tag">SSE</span></div>
+  <div class="route r"><div class="hi"></div><span class="m">POST</span><span>/v1/responses</span></div>
+  <div class="route r"><div class="hi"></div><span class="m">GET</span><span>/v1/models</span></div>
+  <div class="grp g">Ollama-compatible</div>
+  <div class="route r"><div class="hi"></div><span class="m">POST</span><span>/api/chat</span><span class="tag">NDJSON</span></div>
+  <div class="route r"><div class="hi"></div><span class="m">POST</span><span>/api/generate</span><span class="tag">NDJSON</span></div>
+</div>
+<div class="chips"><div class="chip c">on-device</div><div class="chip c">no telemetry</div><div class="chip c">Neural Engine</div></div>
+<div class="packet" id="pk"></div>
+<div class="fade" id="fade"></div>
+<!--/BODY-->
+
+<!--JS-->
+const S = {
+  c1: 'cargo install apfel-rs',
+  o1: '  Installed package `apfel-rs v0.1.2`',
+  c2: 'apfel --serve --port 8080',
+  o2: '# daemon up on 127.0.0.1:8080',
+  c3: 'curl 127.0.0.1:8080/v1/chat/completions \\',
+  c3b: '  -d \'{"model":"apple-foundationmodel","stream":true}\'',
+  c4: 'apfel --chat',
+};
+const caret = '<span class="caret"></span>';
+const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+function cmd(el, str, t, s, cps, showCaretUntil) {
+  if (t < s) { el.innerHTML = ''; return; }
+  const txt = typed(str, t, s, cps);
+  const active = t < showCaretUntil;
+  const blinkOn = Math.floor(t * 2.4) % 2 === 0 || txt.length < str.length;
+  el.innerHTML = '<span class="ps">$ </span>' + esc(txt) + (active && blinkOn ? caret : '');
+}
+const routes = $$('.r'), groups = $$('.g'), chips = $$('.c');
+rc.onFrame((t) => {
+  const pin = E.outCubic(P(t, 0, 0.5));
+  $('#win').style.opacity = pin;
+  $('#win').style.transform = `translateY(${(1 - pin) * 24}px)`;
+  cmd($('#l1'), S.c1, t, 0.45, 26, 1.55);
+  $('#l2').textContent = t >= 1.6 ? S.o1 : '';
+  cmd($('#l3'), S.c2, t, 2.2, 26, 3.35);
+  $('#l4').textContent = t >= 3.4 ? S.o2 : '';
+  cmd($('#l5'), S.c3, t, 4.6, 34, 5.95);
+  $('#l6').innerHTML = t >= 5.95 ? esc(typed(S.c3b, t, 5.95, 44)) : '';
+  // SSE stream as abstract chunks
+  const l7 = $('#l7');
+  if (t >= 7.25) {
+    const n = Math.min(14, Math.floor((t - 7.25) * 9));
+    let h = '<span class="dim">data: </span>';
+    for (let i = 0; i < n; i++) h += `<span class="blk" style="width:${18 + ((i * 37) % 5) * 14}px"></span>`;
+    l7.innerHTML = h;
+  } else l7.innerHTML = '';
+  $('#l8').innerHTML = t >= 9.0 ? '<span class="dim">data: [DONE]</span>' : '';
+  cmd($('#l9'), S.c4, t, 9.5, 22, 12);
+  // endpoints panel
+  $('#ph').style.opacity = E.outCubic(P(t, 3.35, 0.4));
+  groups.forEach((g, i) => g.style.opacity = E.outCubic(P(t, 3.45 + i * 0.3, 0.4)));
+  routes.forEach((r, i) => {
+    const p = E.outExpo(P(t, 3.5 + i * 0.12, 0.6));
+    r.style.opacity = p; r.style.transform = `translateX(${(1 - p) * 40}px)`;
+  });
+  // packet: terminal -> /v1/chat/completions
+  const pp = P(t, 6.5, 0.6), e = E.inOutCubic(pp);
+  const x0 = 1130, y0 = 520, x1 = 1252, y1 = 300;
+  $('#pk').style.opacity = pp > 0 && pp < 1 ? 1 : 0;
+  $('#pk').style.transform = `translate(${L(x0, x1, e) - 9}px, ${L(y0, y1, e) - 9 - Math.sin(e * Math.PI) * 60}px)`;
+  const hi = $('#r0 .hi');
+  const lit = t >= 7.1 && t < 9.2 ? 1 : C(1 - (t - 9.2) / 0.5) * (t >= 9.2 ? 1 : 0);
+  hi.style.opacity = (t >= 7.1 ? lit : 0) * (0.16 + 0.1 * Math.sin(t * 9));
+  $('#r0').style.borderColor = t >= 7.1 && t < 9.4 ? 'var(--cobalt)' : '';
+  chips.forEach((c, i) => {
+    const p = E.outBack(P(t, 9.7 + i * 0.16, 0.5), 2);
+    c.style.opacity = C(P(t, 9.7 + i * 0.16, 0.2)); c.style.transform = `scale(${L(0.6, 1, p)})`;
+  });
+  $('#fade').style.opacity = E.inCubic(P(t, 11.35, 0.65));
+});
+<!--/JS-->

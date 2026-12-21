@@ -1,0 +1,43 @@
+---
+import Legal from '../../layouts/Legal.astro';
+import { legal, legalPages } from '../../data/legal';
+
+const blurbs: Record<string, string> = {
+  '/legal/terms/': 'The rules for using this site, and how they relate to the open-source licences on each project.',
+  '/legal/privacy/': 'What this site collects (very little), why, and the rights you have over it.',
+  '/legal/cookies/': 'The two Google Analytics cookies (off by default in Europe), and the browser storage the intro uses.',
+  '/legal/accessibility/': 'The standard we build to, what we test, known gaps, and how to report a problem.',
+  '/legal/disclaimer/': 'Experimental software, no professional advice, and no affiliation with the projects we port.',
+};
+---
+<Legal
+  title="Legal"
+  path="/legal/"
+  description="Terms of use, privacy policy, cookie policy, accessibility statement and disclaimer for hubbardlabs.com."
+  summary="The policies that cover hubbardlabs.com. They are short because the site is simple: no accounts, no forms and no ads, just visit counts."
+>
+  <ul class="cards">
+    {legalPages.map((l) => (
+      <li>
+        <a href={l.href}>
+          <span class="t">{l.title}</span>
+          <span class="d">{blurbs[l.href]}</span>
+          <span class="ar" aria-hidden="true">→</span>
+        </a>
+      </li>
+    ))}
+  </ul>
+  <p class="note">For anything these pages don't answer, email <a href={`mailto:${legal.email}`}>{legal.email}</a>.</p>
+</Legal>
+
+<style>
+  .cards { list-style: none; padding: 0; display: grid; gap: 12px; }
+  .cards a { display: grid; grid-template-columns: minmax(0, 1fr) 24px; gap: 6px 16px; padding: 20px 22px; background: var(--charcoal);
+    border: 1px solid var(--concrete); border-top: 2px solid var(--concrete); text-decoration: none; transition: border-top-color 0.25s; }
+  .cards a:hover { border-top-color: var(--titanium); }
+  .t { font-family: var(--sans, inherit); font-weight: 800; font-size: 20px; letter-spacing: -0.02em; color: var(--titanium); }
+  .d { grid-column: 1; color: #c7cbd1; font-size: 15px; line-height: 1.55; }
+  .ar { grid-column: 2; grid-row: 1 / span 2; align-self: center; color: var(--steel); transition: transform 0.3s var(--ease), color 0.2s; }
+  .cards a:hover .ar { transform: translateX(5px); color: var(--cobalt); }
+  .note { margin-top: 28px; }
+</style>

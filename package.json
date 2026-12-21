@@ -1,0 +1,22 @@
+{
+  "name": "hubbardlabs",
+  "type": "module",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "media": "node scripts/render-media.mjs",
+    "sync": "node scripts/sync-repos.mjs",
+    "sync:readmes": "node scripts/sync-readmes.mjs",
+    "og": "python3 scripts/render-og.py",
+    "deploy": "astro build && npx wrangler pages deploy dist --project-name hubbardlabs-com --branch main"
+  },
+  "dependencies": {
+    "@astrojs/rss": "^4.0.20",
+    "@jdevalk/astro-seo-graph": "^2.2.0",
+    "astro": "^7.5.2",
+    "marked": "^18.4.2"
+  }
+}

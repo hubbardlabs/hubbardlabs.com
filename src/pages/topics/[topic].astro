@@ -1,0 +1,112 @@
+---
+// One page per GitHub topic. Every topic chip on a project page links here.
+import Base from '../../layouts/Base.astro';
+import ProjectRows from '../../components/ProjectRows.astro';
+import { topics, topicLabel, topicUrl, topicIndexable, relatedTopics } from '../../lib/topics';
+import { shelfOf, type Repo } from '../../lib/repos';
+import { breadcrumbs, lineUrl, isLine, SITE, ORG_ID } from '../../lib/seo';
+import { clip } from '../../lib/readme';
+
+export function getStaticPaths() {
+  return [...topics()].map(([topic, items]) => ({ params: { topic }, props: { topic, items } }));
+}
+
+const { topic, items } = Astro.props as { topic: string; items: Repo[] };
+const label = topicLabel(topic);
+const path = topicUrl(topic);
+const n = items.length;
+const names = items.slice(0, 3).map((r) => r.title);
+const list = names.length > 1 ? `${names.slice(0, -1).join(', ')} and ${names.at(-1)}` : names[0];
+// "Projects tagged X" keeps topic titles distinct from category titles that
+// share a word ("WordPress projects") and long enough to show well in search.
+const title = `Projects tagged ${label} | Hubbard Labs`.length <= 65 ? `Projects tagged ${label} | Hubbard Labs` : `Projects tagged ${label}`;
+const description = clip(
+  `${n} open-source ${n === 1 ? 'project' : 'projects'} tagged ${label} at Hubbard Labs, Brandon Hubbard's engineering studio, including ${list}.`,
+  160
+);
+const langs = [...new Set(items.map((r) => r.language).filter(Boolean))];
+const lines = [...new Map(items.map((r) => shelfOf(r.name)).filter((s) => s && isLine(s.id)).map((s) => [s!.id, s!])).values()];
+const related = relatedTopics(topic);
+const ld = [
+  {
+    '@type': 'CollectionPage',
+    '@id': `${SITE}${path}#page`,
+    name: `${label} projects`,
+    description,
+    url: SITE + path,
+    about: { '@type': 'Thing', name: label },
+    isPartOf: { '@id': `${SITE}/#website` },
+    publisher: { '@id': ORG_ID },
+    mainEntity: {
+      '@type': 'ItemList',
+      numberOfItems: n,
+      itemListElement: items.map((r, i) => ({ '@type': 'ListItem', position: i + 1, url: `${SITE}/projects/${r.name}/`, name: r.title })),
+    },
+  },
+  breadcrumbs([['Hubbard Labs', '/'], ['Topics', '/topics/'], [label, path]]),
+];
+---
+<Base {title} {description} noindex={!topicIndexable(topic)} {ld} pageType="CollectionPage">
+  <section class="wrap top">
+    <nav class="crumbs mono" aria-label="Breadcrumb">
+      <a href="/">Home</a><span>/</span><a href="/topics/">Topics</a><span>/</span><span aria-current="page">{label}</span>
+    </nav>
+    <p class="label mono" data-reveal>#{topic}</p>
+    <h1 data-reveal style="--d:.05s">{label}</h1>
+    <p class="lead" data-reveal style="--d:.1s">
+      {n} {n === 1 ? 'project' : 'projects'} from the lab tagged <b>{label}</b>{langs.length > 0 && <>, written in {langs.join(', ')}</>}.
+    </p>
+    {lines.length > 0 && (
+      <p class="on mono" data-reveal style="--d:.15s">
+        On {lines.length === 1 ? 'the line' : 'the lines'}{' '}
+        {lines.map((l, k) => <>{k > 0 && (k === lines.length - 1 ? ' and ' : ', ')}<a href={lineUrl(l.id)}>{l.title}</a></>)}
+      </p>
+    )}
+  </section>
+
+  <section class="wrap list" aria-labelledby="list-h">
+    <h2 id="list-h" class="sr-only">Projects tagged {label}</h2>
+    <ProjectRows {items} />
+  </section>
+
+  {related.length > 0 && (
+    <nav class="wrap rel" aria-labelledby="rel-h">
+      <h2 id="rel-h" data-reveal>Often tagged with</h2>
+      <ul class="chips" data-reveal>
+        {related.map(([t, c]) => (
+          <li><a href={topicUrl(t)}>{topicLabel(t)} <span>{topics().get(t)!.length}</span></a></li>
+        ))}
+      </ul>
+      <p class="all"><a class="btn" href="/topics/">All topics <span class="arr">→</span></a></p>
+    </nav>
+  )}
+</Base>
+
+<style>
+  .top { padding-top: 48px; padding-bottom: 56px; border-bottom: 1px solid var(--titanium); }
+  .crumbs { display: flex; flex-wrap: wrap; gap: 10px; font-size: 12px; color: var(--steel); margin-bottom: 56px; }
+  .crumbs a { color: var(--steel); text-decoration: none; }
+  .crumbs a:hover { color: var(--titanium); }
+  .crumbs span[aria-current] { color: var(--titanium); }
+  .label { color: var(--cobalt); font-size: 13px; letter-spacing: 0.02em; text-transform: none; }
+  h1 { font-size: clamp(44px, 8vw, 120px); font-weight: 800; letter-spacing: -0.05em; line-height: 0.95; margin: 20px 0 28px; overflow-wrap: anywhere; }
+  .lead { font-size: clamp(18px, 2vw, 24px); line-height: 1.5; color: #d1d5db; max-width: 52ch; }
+  .lead b { color: var(--titanium); font-weight: 700; }
+  .on { margin-top: 24px; font-size: 13px; color: var(--steel); }
+  .on a { color: var(--titanium); text-decoration-color: var(--concrete); text-underline-offset: 3px; }
+  .on a:hover { text-decoration-color: var(--cobalt); }
+  .list { padding-top: 8px; }
+  .rel { padding-top: 112px; }
+  .rel h2 { font-size: clamp(28px, 3.4vw, 40px); font-weight: 800; letter-spacing: -0.035em; margin-bottom: 24px; }
+  .chips { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; }
+  .chips a { display: inline-flex; gap: 8px; align-items: baseline; font: 13px var(--mono); padding: 9px 12px; border: 1px solid var(--concrete); color: #d1d5db;
+    text-decoration: none; transition: border-color 0.2s, color 0.2s; }
+  .chips a:hover { border-color: var(--titanium); color: var(--titanium); }
+  .chips span { color: #7d8390; font-size: 11px; }
+  .all { margin-top: 32px; }
+  @media (max-width: 860px) {
+    .top { padding-top: 28px; padding-bottom: 40px; }
+    .crumbs { margin-bottom: 32px; }
+    .rel { padding-top: 80px; }
+  }
+</style>

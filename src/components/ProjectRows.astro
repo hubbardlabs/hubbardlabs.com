@@ -1,0 +1,44 @@
+---
+// A list of projects as index rows; used by line and topic pages.
+import { fmtDate, isFeatured, type Repo } from '../lib/repos';
+interface Props { items: Repo[] }
+const { items } = Astro.props;
+---
+<ol class="rows">
+  {items.map((r, k) => (
+    <li data-reveal style={`--d:${Math.min(k, 8) * 0.03}s`}>
+      <a class="row" href={`/projects/${r.name}/`}>
+        <span class="nm"><span class="tt">{r.title}{isFeatured(r.name) && <em class="tag">Write-up</em>}</span>{r.title !== r.name && <span class="slug">{r.name}</span>}</span>
+        <span class:list={['ds', { muted: !r.description }]}>{r.description || 'Field notes are still being written.'}</span>
+        <span class="lg">{r.language ?? '—'}</span>
+        <span class="dt"><time datetime={r.pushedAt}>{fmtDate(r.pushedAt)}</time></span>
+        <span class="ar" aria-hidden="true">→</span>
+      </a>
+    </li>
+  ))}
+</ol>
+
+<style>
+  .rows { list-style: none; }
+  .row { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr) 110px 120px 24px; gap: 24px; align-items: baseline;
+    padding: 17px 16px 17px 14px; margin: 0 -16px 0 -14px; border-bottom: 1px solid var(--concrete); border-left: 2px solid transparent;
+    text-decoration: none; transition: background-color 0.25s, border-color 0.25s; }
+  .row:hover, .row:focus-visible { background: var(--charcoal); border-left-color: var(--titanium); outline: none; }
+  .nm { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+  .tt { font-weight: 700; font-size: 16px; letter-spacing: -0.015em; display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+  .slug { font: 12px var(--mono); color: #7d8390; overflow-wrap: anywhere; }
+  .tag { font: 500 10px var(--mono); font-style: normal; color: var(--cobalt); border: 1px solid rgba(96, 165, 250, 0.45); padding: 3px 6px; letter-spacing: 0.08em; text-transform: uppercase; }
+  .ds { color: #c7cbd1; font-size: 15px; line-height: 1.5; }
+  .ds.muted { color: #7d8390; font-style: italic; }
+  .lg, .dt { font: 12px var(--mono); color: var(--steel); }
+  .dt { text-align: right; }
+  .ar { color: var(--steel); transition: transform 0.3s var(--ease), color 0.2s; }
+  .row:hover .ar { transform: translateX(6px); color: var(--cobalt); }
+  @media (max-width: 960px) {
+    .row { grid-template-columns: minmax(0, 1fr) auto; gap: 4px 16px; padding: 16px 0; margin: 0; border-left: 0; }
+    .row:hover, .row:focus-visible { background: none; }
+    .ds { grid-column: 1 / -1; grid-row: 2; font-size: 14.5px; }
+    .lg { grid-column: 2; grid-row: 1; }
+    .dt, .ar { display: none; }
+  }
+</style>

@@ -1,0 +1,173 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import Preloader from '../components/Preloader.astro';
+
+import { siteGraph, SITE } from '../lib/seo';
+import { site } from '../data/site';
+
+interface Props {
+  title: string;
+  description: string;
+  image?: string;
+  imageAlt?: string;
+  /** Keep thin pages out of search results until they have real content. */
+  noindex?: boolean;
+  /** Extra schema.org nodes for this page, merged into the site graph. */
+  ld?: object[];
+  /** The first-visit loader. Only the home page uses it, so visitors
+   *  landing on a project page from search see content straight away. */
+  preloader?: boolean;
+  /** schema.org type of this page's WebPage node, e.g. CollectionPage. */
+  pageType?: string;
+  /** Extra properties for the WebPage node (mainEntity, about, hasPart…). */
+  page?: Record<string, unknown>;
+  /** Path of this page's markdown copy, e.g. /projects/flarelint.md */
+  markdown?: string;
+}
+const {
+  title, description, image = '/og.png', imageAlt = 'Hubbard Labs', noindex = false, ld = [], preloader = false,
+  pageType = 'WebPage', page = {}, markdown,
+} = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const ogImage = new URL(image, Astro.site);
+
+// One linked graph per page: Organization, Person and WebSite (site-wide),
+// this page's WebPage, plus whatever the page adds (software, breadcrumbs).
+const crumbs = ld.find((n: any) => n['@type'] === 'BreadcrumbList') as { '@id'?: string } | undefined;
+// A page that already describes itself (a CollectionPage with this URL) is
+// folded into the WebPage node rather than emitted twice.
+const own = ld.find((n: any) => n['@type'] === pageType && n.url === canonical.href) as Record<string, unknown> | undefined;
+const rest = ld.filter((n) => n !== own);
+const webPage = {
+  '@type': pageType,
+  '@id': `${canonical.href}#webpage`,
+  url: canonical.href,
+  name: title,
+  description,
+  isPartOf: { '@id': `${SITE}/#website` },
+  inLanguage: 'en',
+  primaryImageOfPage: { '@type': 'ImageObject', url: ogImage.href, width: 1200, height: 630 },
+  ...(crumbs?.['@id'] ? { breadcrumb: { '@id': crumbs['@id'] } } : {}),
+  ...(own ? { ...own, '@id': `${canonical.href}#webpage`, name: title } : {}),
+  ...page,
+};
+const graph = JSON.stringify({ '@context': 'https://schema.org', '@graph': [...siteGraph, webPage, ...rest] }).replace(/</g, '\\u003c');
+const robots = noindex ? 'noindex, follow' : 'index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1';
+// Analytics only on real production builds, never in `astro dev`.
+const ga = import.meta.env.PROD ? site.ga4 : null;
+// EEA, UK and Switzerland start with analytics storage denied (no cookies).
+const consentRegions = ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IS','IE','IT','LV','LI','LT','LU','MT','NL','NO','PL','PT','RO','SK','SI','ES','SE','GB','CH'];
+---
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {!noindex && <link rel="canonical" href={canonical} />}
+    <meta name="robots" content={robots} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preload" href="/fonts/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin />
+    <meta name="theme-color" content="#0a0a0a" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Hubbard Labs" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={imageAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="sitemap" type="application/xml" href="/sitemap-index.xml" />
+    <link rel="alternate" type="application/rss+xml" title="Hubbard Labs: new projects" href="/feed.xml" />
+    {markdown && <link rel="alternate" type="text/markdown" href={markdown} />}
+    <script type="application/ld+json" set:html={graph} />
+    <script is:inline>document.documentElement.classList.remove('no-js');</script>
+    <slot name="head" />
+    {ga && (
+      <>
+        <link rel="preconnect" href="https://www.googletagmanager.com" />
+        <script is:inline define:vars={{ ga, consentRegions }}>
+          window.dataLayer = window.dataLayer || [];
+          function gtag() { dataLayer.push(arguments); }
+          window.gtag = gtag;
+          // Advertising is always off. Analytics cookies are on by default,
+          // off in the EEA, UK and Switzerland, and off for any visitor whose
+          // browser sends Global Privacy Control.
+          var gpc = navigator.globalPrivacyControl === true;
+          gtag('consent', 'default', {
+            ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied',
+            analytics_storage: gpc ? 'denied' : 'granted',
+          });
+          gtag('consent', 'default', { analytics_storage: 'denied', region: consentRegions });
+          gtag('js', new Date());
+          gtag('config', ga, { allow_google_signals: false, allow_ad_personalization_signals: false });
+          // gtag.js is ~180 KB of script. Fetch it after the page has
+          // rendered: on the first interaction, or 3.5 s after load. The
+          // calls above wait in dataLayer, so the pageview still counts.
+          var loaded = false;
+          function load() {
+            if (loaded) return;
+            loaded = true;
+            var s = document.createElement('script');
+            s.async = true;
+            s.src = 'https://www.googletagmanager.com/gtag/js?id=' + ga;
+            document.head.appendChild(s);
+          }
+          ['pointerdown', 'keydown', 'touchstart', 'scroll'].forEach(function (e) {
+            addEventListener(e, load, { once: true, passive: true });
+          });
+          addEventListener('load', function () { setTimeout(load, 3500); });
+        </script>
+      </>
+    )}
+  </head>
+  <body>
+    {preloader && <Preloader />}
+    <div class="grid-bg" aria-hidden="true"></div>
+    <a class="skip" href="#main">Skip to content</a>
+    <Header />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer />
+    <script>
+      // Reveal on scroll, and play muted loops only while they are on screen.
+      const io = new IntersectionObserver(
+        (entries) => {
+          for (const e of entries) {
+            if (e.isIntersecting) {
+              e.target.classList.add('in');
+              io.unobserve(e.target);
+            }
+          }
+        },
+        { rootMargin: '0px 0px -8% 0px', threshold: 0.08 }
+      );
+      const gate: Promise<unknown> = (window as any).__hlExit ?? Promise.resolve();
+      gate.then(() => document.querySelectorAll('[data-reveal]').forEach((el) => io.observe(el)));
+
+      const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const vio = new IntersectionObserver(
+        (entries) => {
+          for (const e of entries) {
+            const v = e.target as HTMLVideoElement;
+            if (e.isIntersecting && !reduce) v.play().catch(() => {});
+            else v.pause();
+          }
+        },
+        { threshold: 0.25 }
+      );
+      document.querySelectorAll<HTMLVideoElement>('video[data-autoplay]').forEach((v) => vio.observe(v));
+    </script>
+    <style>
+      .skip { position: absolute; left: -999px; top: 8px; z-index: 100; background: var(--titanium); color: var(--void); padding: 10px 14px; font: 600 13px var(--mono); }
+      .skip:focus { left: 8px; }
+    </style>
+  </body>
+</html>

@@ -1,0 +1,4 @@
+# Old URLs from before the /projects and /categories rename.
+/lab/*        /projects/:splat     301
+/lines/*      /categories/:splat   301
+/sitemap.xml  /sitemap-index.xml   301

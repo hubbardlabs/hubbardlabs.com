@@ -1,0 +1,67 @@
+---
+import Legal from '../../layouts/Legal.astro';
+import { legal } from '../../data/legal';
+---
+<Legal
+  title="Cookie Policy"
+  path="/legal/cookies/"
+  description="The cookies hubbardlabs.com uses: two Google Analytics cookies outside Europe, none for ads, plus two session-storage values for the intro."
+  summary="Outside Europe, Google Analytics sets two cookies to count visits. There are no advertising cookies. The intro uses two session-storage values."
+>
+  <h2 id="cookies">Analytics cookies</h2>
+  <p>
+    {legal.site} uses Google Analytics 4 to count visits. Outside the EEA, the UK and Switzerland, it sets these first-party cookies:
+  </p>
+  <div class="tbl">
+    <table>
+      <thead><tr><th>Name</th><th>Set by</th><th>Why</th><th>Lasts</th></tr></thead>
+      <tbody>
+        <tr><td><code>_ga</code></td><td>Google Analytics</td><td>Tells visits from the same browser apart, using a random ID</td><td>2 years</td></tr>
+        <tr><td><code>_ga_06BV10B64R</code></td><td>Google Analytics</td><td>Keeps track of the current visit for this site</td><td>2 years</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>
+    In the EEA, the UK and Switzerland these cookies are off by default, and Google Analytics sends cookieless pings instead. They're also
+    off anywhere your browser sends a Global Privacy Control signal. The site sets no advertising cookies: ad storage, ad personalisation
+    and Google signals are switched off. More detail is in the <a href="/legal/privacy/#analytics">Privacy Policy</a>.
+  </p>
+
+  <h2 id="session-storage">Session storage</h2>
+  <p>
+    The site uses your browser's <code>sessionStorage</code>, which works like a cookie but is never sent to any server, to avoid
+    replaying its intro animations on every page:
+  </p>
+  <div class="tbl">
+    <table>
+      <thead><tr><th>Name</th><th>What it stores</th><th>Why</th><th>Lasts</th></tr></thead>
+      <tbody>
+        <tr><td><code>hl-pl</code></td><td>The value <code>1</code></td><td>Shows the loading screen once per visit</td><td>Until the tab closes</td></tr>
+        <tr><td><code>hl-intro</code></td><td>The value <code>1</code></td><td>Plays the full logo intro once, then a short version</td><td>Until the tab closes</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>
+    These values are strictly necessary for how the site displays. They hold no personal information and can't be used to identify or
+    track you. If you turn on reduced motion in your device settings, the animations are skipped altogether.
+  </p>
+
+  <h2 id="control">Clearing them</h2>
+  <p>
+    Closing the tab clears both session-storage values. You can delete or block cookies and site storage in your browser's privacy
+    settings, turn on Global Privacy Control, or install the <a href="https://tools.google.com/dlpage/gaoptout">Google Analytics opt-out
+    add-on</a>. The site works the same without any of them; you'll just see the intro animation again.
+  </p>
+
+  <h2 id="hosting">Your hosting provider's security cookies</h2>
+  <p>
+    If the site's hosting and security provider ever needs to verify a visitor (for example during a denial-of-service attack), it may set
+    a short-lived, strictly necessary security cookie for that purpose. We don't use such cookies for anything else.
+  </p>
+
+  <h2 id="changes">Changes</h2>
+  <p>
+    If we add or change cookies, we'll update this page and the <a href="/legal/privacy/">Privacy Policy</a> first, and ask for consent
+    where the law requires it.
+  </p>
+</Legal>

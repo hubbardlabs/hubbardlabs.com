@@ -1,6 +1,7 @@
 {
   "$schema": "https://raw.githubusercontent.com/cloudflare/workers-sdk/main/packages/wrangler/config-schema.json",
+  // Cloudflare Pages project that serves hubbardlabs.com (direct upload, no Git link).
   "name": "hubbardlabs-com",
-  "pages_build_output_dir": "./public",
+  "pages_build_output_dir": "./dist",
   "compatibility_date": "2026-12-06"
 }

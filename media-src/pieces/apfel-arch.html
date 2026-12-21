@@ -1,0 +1,73 @@
+<!--DURATION-->9<!--/DURATION-->
+
+<!--CSS-->
+.box { position:absolute; background:var(--charcoal); border:1px solid var(--concrete); padding:22px 28px; }
+.box .k { font-family:var(--mono); font-size:24px; color:var(--steel); letter-spacing:.06em; }
+.box .t { font-weight:800; font-size:38px; letter-spacing:-0.02em; margin-top:6px; }
+.box .s { font-family:var(--mono); font-size:24px; color:var(--steel); margin-top:8px; }
+.box .edge { position:absolute; inset:-1px; border:2px solid var(--cobalt); opacity:0; pointer-events:none; }
+.chips { display:flex; gap:12px; margin-top:16px; flex-wrap:nowrap; }
+.chip { font-family:var(--mono); font-size:24px; padding:10px 14px; border:1px solid var(--concrete); color:var(--steel); white-space:nowrap; }
+svg { position:absolute; inset:0; }
+.pk { position:absolute; width:20px; height:20px; border-radius:50%; background:var(--cobalt); box-shadow:0 0 26px 8px rgba(96,165,250,.55); opacity:0; left:0; top:0; }
+.fade { position:absolute; inset:0; background:var(--void); }
+<!--/CSS-->
+
+<!--BODY-->
+<svg viewBox="0 0 1920 1080" width="1920" height="1080">
+  <g stroke="#262626" stroke-width="2" fill="none">
+    <path class="w" id="w1" d="M560 240 V340"/>
+    <path class="w" id="w2" d="M1360 240 V340"/>
+    <path class="w" id="w3" d="M960 540 V620"/>
+    <path class="w" id="w4" d="M960 740 V790 H560 V830"/>
+    <path class="w" id="w5" d="M960 740 V790 H1360 V830"/>
+  </g>
+</svg>
+<div class="box b" id="cli" style="left:300px;top:90px;width:520px;height:150px"><div class="k">INPUT</div><div class="t">CLI</div><div class="s">apfel "…" · --chat · --batch</div><div class="edge"></div></div>
+<div class="box b" id="http" style="left:1100px;top:90px;width:520px;height:150px"><div class="k">INPUT</div><div class="t">HTTP · axum</div><div class="s">OpenAI + Ollama routes</div><div class="edge"></div></div>
+<div class="box b" id="core" style="left:300px;top:340px;width:1320px;height:200px"><div class="k">RUST CORE</div>
+  <div class="chips"><div class="chip">session engine</div><div class="chip">context trimmer</div><div class="chip">token budgeter</div><div class="chip">MCP loop</div><div class="chip">security guards</div></div><div class="edge"></div></div>
+<div class="box b" id="bridge" style="left:660px;top:620px;width:600px;height:120px;text-align:center"><div class="k">BRIDGE</div><div class="t" style="font-size:32px">Swift C-ABI</div><div class="edge"></div></div>
+<div class="box b" id="ane" style="left:300px;top:830px;width:520px;height:170px"><div class="k">DEFAULT · NEURAL ENGINE</div><div class="t">FoundationModels</div><div class="s">4K–8K context · no download</div><div class="edge"></div></div>
+<div class="box b" id="mlx" style="left:1100px;top:830px;width:520px;height:170px"><div class="k">--engine mlx · METAL GPU</div><div class="t">MLX open weights</div><div class="s">32K–131K context</div><div class="edge"></div></div>
+<div class="pk" id="pk"></div>
+<div class="fade" id="fade"></div>
+<!--/BODY-->
+
+<!--JS-->
+const boxes = $$('.b'), wires = $$('.w'), chips = $$('#core .chip');
+wires.forEach(w => { const l = w.getTotalLength(); w.style.strokeDasharray = l; w.dataset.l = l; });
+// path for packets: [x,y] waypoints with arrival times
+const route1 = [[560, 165, 2.5], [560, 340, 2.95], [960, 440, 3.6], [960, 620, 4.2], [960, 790, 4.55], [560, 790, 4.9], [560, 830, 5.05]];
+const route2 = [[1360, 165, 5.5], [1360, 340, 5.95], [960, 440, 6.55], [960, 620, 7.1], [960, 790, 7.45], [1360, 790, 7.8], [1360, 830, 7.95]];
+function along(rt, t) {
+  if (t < rt[0][2] || t > rt[rt.length - 1][2] + 0.15) return null;
+  for (let i = 0; i < rt.length - 1; i++) {
+    const [x0, y0, a] = rt[i], [x1, y1, b] = rt[i + 1];
+    if (t <= b) { const p = E.inOutCubic(C((t - a) / (b - a))); return [L(x0, x1, p), L(y0, y1, p)]; }
+  }
+  const z = rt[rt.length - 1]; return [z[0], z[1]];
+}
+function glow(id, t, ...wins) {
+  const on = wins.some(([a, b]) => t >= a && t < b);
+  $('#' + id + ' .edge').style.opacity = on ? 1 : 0;
+}
+rc.onFrame((t) => {
+  boxes.forEach((b, i) => {
+    const p = E.outExpo(P(t, 0.15 + i * 0.22, 0.7));
+    b.style.opacity = p; b.style.transform = `translateY(${(1 - p) * 30}px)`;
+  });
+  wires.forEach((w, i) => w.style.strokeDashoffset = w.dataset.l * (1 - E.inOutCubic(P(t, 1.2 + i * 0.15, 0.6))));
+  chips.forEach((c, i) => {
+    const on = (t >= 3.0 + i * 0.12 && t < 3.0 + i * 0.12 + 0.7) || (t >= 6.0 + i * 0.12 && t < 6.0 + i * 0.12 + 0.7);
+    c.style.color = on ? 'var(--titanium)' : ''; c.style.borderColor = on ? 'var(--cobalt)' : '';
+  });
+  const pos = along(route1, t) || along(route2, t);
+  $('#pk').style.opacity = pos ? 1 : 0;
+  if (pos) $('#pk').style.transform = `translate(${pos[0] - 10}px, ${pos[1] - 10}px)`;
+  glow('cli', t, [2.3, 2.9]); glow('http', t, [5.3, 5.9]);
+  glow('core', t, [2.95, 3.7], [5.95, 6.65]); glow('bridge', t, [4.1, 4.6], [7.0, 7.5]);
+  glow('ane', t, [5.05, 9]); glow('mlx', t, [7.95, 9]);
+  $('#fade').style.opacity = 1 - E.outCubic(P(t, 0, 0.3)) + E.inCubic(P(t, 8.5, 0.5));
+});
+<!--/JS-->

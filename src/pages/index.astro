@@ -1,0 +1,179 @@
+---
+import Base from '../layouts/Base.astro';
+import LogoMark from '../components/LogoMark.astro';
+import RepoIndex from '../components/RepoIndex.astro';
+import { repos, shelves, languageCount, fmtDate, getRepo } from '../lib/repos';
+
+const recent = [...repos].sort((a, b) => b.pushedAt.localeCompare(a.pushedAt)).slice(0, 14);
+const benches = shelves().length;
+const rust = repos.filter((r) => r.language === 'Rust').length;
+const apfel = getRepo('apfel-rs')!;
+const stats = [
+  { v: repos.length, l: 'public experiments' },
+  { v: benches, l: 'benches' },
+  { v: rust, l: 'written in Rust' },
+  { v: languageCount(), l: 'languages' },
+];
+---
+<Base
+  title="Hubbard Labs: experiments in edge, web and on-device AI"
+  description={`Brandon Hubbard's engineering studio: ${repos.length} open-source projects across on-device AI, Rust ports, Cloudflare edge tools, Astro and WordPress.`}
+  imageAlt="Hubbard Labs, engineering studio"
+  preloader
+  page={{ about: { '@id': 'https://hubbardlabs.com/#org' } }}
+>
+  <section class="hero">
+    <div class="wrap hero-in">
+      <div class="copy">
+        <p class="label eyebrow" data-reveal>[ HUBBARD LABS // LOS ANGELES, CA ]</p>
+        <h1 data-reveal style="--d:.06s">Where the <span class="out">experiments</span> live.</h1>
+        <p class="lead" data-reveal style="--d:.14s">
+          Hubbard Labs is Brandon Hubbard's engineering studio: {repos.length} open-source projects spanning on-device AI,
+          Rust ports of research code, Cloudflare edge tools, and Astro and WordPress plugins. All of it is still in the lab.
+        </p>
+        <div class="cta" data-reveal style="--d:.22s">
+          <a class="btn primary" href="#index">Browse the index <span class="arr">↓</span></a>
+          <a class="btn" href="/projects/apfel-rs/">Featured: apfel-rs <span class="arr">→</span></a>
+        </div>
+      </div>
+      <div class="mark-col">
+        <LogoMark />
+        <p class="caption mono">HL-01 // move your cursor over the mark</p>
+      </div>
+    </div>
+
+    <div class="ticker" aria-label="Most recently pushed">
+      <span class="tk-label mono">Latest pushes</span>
+      <div class="tk-track">
+        <div class="tk-run">
+          {[0, 1].map((k) => (
+            <ul aria-hidden={k === 1 ? 'true' : undefined}>
+              {recent.map((r) => (
+                <li><a href={`/projects/${r.name}/`} tabindex={k === 1 ? -1 : undefined}>{r.title}</a><span>{fmtDate(r.pushedAt)}</span></li>
+              ))}
+            </ul>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap stats" aria-label="The lab in numbers">
+    {stats.map((s, i) => (
+      <div class="stat" data-reveal style={`--d:${i * 0.07}s`}>
+        <span class="v" data-count={s.v}>{s.v}</span>
+        <span class="l mono">{s.l}</span>
+      </div>
+    ))}
+  </section>
+
+  <section class="wrap feat" aria-labelledby="feat-h">
+    <div class="feat-copy" data-reveal>
+      <p class="label"><b>Featured experiment</b> · On-device AI</p>
+      <h2 id="feat-h">apfel-rs</h2>
+      <p class="fl">The free AI already on your Mac, in native Rust: a 2.3 MB CLI and local server for Apple's on-device FoundationModels, with OpenAI- and Ollama-compatible APIs.</p>
+      <ul class="facts mono">
+        <li><span>Stage</span>Beta · v0.1.2</li>
+        <li><span>Language</span>{apfel.language}</li>
+        <li><span>License</span>{apfel.license}</li>
+      </ul>
+      <a class="btn primary" href="/projects/apfel-rs/">Open the project page <span class="arr">→</span></a>
+    </div>
+    <a class="feat-media" href="/projects/apfel-rs/" data-reveal style="--d:.1s" aria-label="apfel-rs project page">
+      <video data-autoplay muted loop playsinline preload="none" poster="/media/apfel-rs/apfel-hero.webp" width="1920" height="1080">
+        <source src="/media/apfel-rs/apfel-hero.mp4" type="video/mp4" />
+      </video>
+      <span class="corner mono">rendered with rastercut</span>
+    </a>
+  </section>
+
+  <RepoIndex />
+</Base>
+
+<style>
+  .hero { border-bottom: 1px solid var(--concrete); overflow: hidden; }
+  .hero-in { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 48px; align-items: center;
+    min-height: calc(100svh - 68px - 58px); padding-top: 56px; padding-bottom: 56px; }
+  .eyebrow { margin-bottom: 28px; }
+  h1 { font-size: clamp(52px, 8.2vw, 128px); font-weight: 800; line-height: 0.92; letter-spacing: -0.055em; max-width: 9.5ch; }
+  h1 .out { color: #71717a; }
+  .lead { margin-top: 28px; font-size: clamp(17px, 1.5vw, 20px); color: var(--steel); max-width: 46ch; line-height: 1.6; }
+  .cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 36px; }
+  .mark-col { display: flex; flex-direction: column; align-items: center; gap: 22px; }
+  .caption { font-size: 11px; color: #7d8390; letter-spacing: 0.08em; text-transform: uppercase; }
+
+  .ticker { display: flex; align-items: center; border-top: 1px solid var(--concrete); height: 58px; }
+  .tk-label { flex: none; padding: 0 var(--gutter); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--cobalt);
+    border-right: 1px solid var(--concrete); height: 100%; display: flex; align-items: center; }
+  .tk-track { overflow: hidden; flex: 1; mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
+  .tk-run { display: flex; width: max-content; animation: tick 60s linear infinite; }
+  .ticker:hover .tk-run { animation-play-state: paused; }
+  .tk-run ul { display: flex; list-style: none; }
+  .tk-run li { display: flex; gap: 10px; align-items: baseline; padding: 0 28px; white-space: nowrap; font: 13px var(--mono); }
+  .tk-run li a { text-decoration: none; }
+  .tk-run li a:hover { color: var(--cobalt); }
+  .tk-run li span { color: #7d8390; font-size: 11px; }
+  .tk-run li::before { content: '■'; color: var(--concrete); font-size: 8px; margin-right: 4px; }
+  @keyframes tick { to { transform: translateX(-50%); } }
+
+  .stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-bottom: 1px solid var(--concrete); }
+  .stat { padding: 40px 24px 36px 0; border-right: 1px solid var(--concrete); }
+  .stat:not(:first-child) { padding-left: 24px; }
+  .stat:last-child { border-right: 0; }
+  .stat .v { display: block; font-size: clamp(44px, 6vw, 84px); font-weight: 800; letter-spacing: -0.05em; line-height: 1; font-variant-numeric: tabular-nums; }
+  .stat .l { display: block; margin-top: 10px; font-size: 12px; color: var(--steel); letter-spacing: 0.06em; text-transform: uppercase; }
+
+  .feat { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 56px; align-items: center; padding-top: 120px; }
+  .feat h2 { font: 800 clamp(48px, 6vw, 88px)/0.95 var(--mono); letter-spacing: -0.06em; margin: 18px 0 20px; }
+  .fl { font-size: 18px; color: #c7cbd1; line-height: 1.6; max-width: 44ch; }
+  .facts { list-style: none; margin: 28px 0 32px; border-top: 1px solid var(--concrete); }
+  .facts li { display: flex; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid var(--concrete); font-size: 13px; }
+  .facts li span { color: var(--steel); }
+  .feat-media { position: relative; display: block; border: 1px solid var(--concrete); border-left: 3px solid var(--titanium); background: var(--charcoal);
+    transition: border-color 0.3s, transform 0.6s var(--ease); }
+  .feat-media:hover { border-color: var(--cobalt); transform: translateY(-4px); }
+  .feat-media video { width: 100%; height: auto; aspect-ratio: 16 / 9; }
+  .corner { position: absolute; right: 12px; bottom: 10px; font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: #7d8390; }
+
+  @media (max-width: 900px) {
+    .hero-in { grid-template-columns: 1fr; min-height: 0; gap: 36px; padding-top: 36px; padding-bottom: 44px; }
+    .mark-col { order: -1; align-items: flex-start; }
+    .caption { display: none; }
+    .eyebrow { margin-bottom: 18px; font-size: 11px; }
+    h1 { font-size: clamp(48px, 14.5vw, 96px); }
+    .lead { margin-top: 20px; }
+    .cta { margin-top: 28px; }
+    .cta .btn { flex: 1 1 auto; justify-content: center; }
+    .tk-label { padding: 0 16px; }
+    .ticker { height: 50px; }
+    .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .stat:nth-child(2) { border-right: 0; }
+    .stat:nth-child(-n + 2) { border-bottom: 1px solid var(--concrete); }
+    .stat:nth-child(3) { padding-left: 0; }
+    .feat { grid-template-columns: 1fr; padding-top: 80px; gap: 32px; }
+    .feat-media { order: -1; }
+    .stat { padding-top: 28px; padding-bottom: 26px; }
+  }
+</style>
+
+<script>
+  // Count the stat numbers up when they scroll into view.
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const els = document.querySelectorAll<HTMLElement>('[data-count]');
+  const cio = new IntersectionObserver((entries) => {
+    for (const e of entries) {
+      if (!e.isIntersecting) continue;
+      cio.unobserve(e.target);
+      const el = e.target as HTMLElement, to = +el.dataset.count!;
+      if (reduce) continue;
+      const t0 = performance.now(), dur = 1400;
+      const step = (now: number) => {
+        const p = Math.min(1, (now - t0) / dur), k = 1 - Math.pow(2, -10 * p);
+        el.textContent = String(Math.round(to * (p >= 1 ? 1 : k)));
+        if (p < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    }
+  }, { threshold: 0.4 });
+  els.forEach((el) => cio.observe(el));
+</script>

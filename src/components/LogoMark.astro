@@ -1,0 +1,91 @@
+---
+// The HL mark, built from 100 tiles that fly in and lock together on first visit
+// (the "pixel assemble" sting, running live in the browser instead of as video).
+// After it lands, tiles lean away from the pointer.
+---
+<div class="lm" data-lm role="img" aria-label="Hubbard Labs HL mark">
+  <div class="tiles" aria-hidden="true">{Array.from({ length: 100 }, () => <i></i>)}</div>
+  <div class="ring" aria-hidden="true"></div>
+  <span class="hl" aria-hidden="true"><span>HL</span></span>
+</div>
+
+<style>
+  .lm { --s: round(down, clamp(220px, 30vw, 420px), 10px); position: relative; width: var(--s); height: var(--s); flex: none; }
+  .tiles { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(10, 1fr); }
+  .tiles i { background: var(--titanium); box-shadow: 0 0 0 0.5px var(--titanium); will-change: transform; }
+  .hl { position: absolute; inset: 0; display: grid; place-items: center; overflow: hidden; pointer-events: none;
+    color: var(--void); font-weight: 800; font-size: calc(var(--s) * 0.45); letter-spacing: -0.04em; line-height: 1; }
+  .hl span { display: inline-block; }
+  @media (max-width: 900px) { .lm { --s: 150px; } }
+  .ring { position: absolute; inset: 0; border: 2px solid var(--cobalt); opacity: 0; pointer-events: none; }
+</style>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-lm]');
+  if (root) {
+    const tiles = Array.from(root.querySelectorAll<HTMLElement>('.tiles i'));
+    const hl = root.querySelector<HTMLElement>('.hl span')!;
+    const ring = root.querySelector<HTMLElement>('.ring')!;
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let seen = false;
+    try { seen = sessionStorage.getItem('hl-intro') === '1'; sessionStorage.setItem('hl-intro', '1'); } catch {}
+    const ease = 'cubic-bezier(0.16, 1, 0.3, 1)';
+    // seeded random so the flight paths look the same on every visit
+    let s = 7;
+    const rnd = () => ((s = (s * 16807) % 2147483647) / 2147483647);
+    let ready = reduce;
+
+    const gate: Promise<unknown> = (window as any).__hlExit ?? Promise.resolve();
+    if (!reduce) gate.then(() => {
+      const long = !seen;
+      const spread = long ? 1 : 0.25;
+      let last = 0;
+      tiles.forEach((t, i) => {
+        const r = Math.floor(i / 10), c = i % 10;
+        const ang = rnd() * Math.PI * 2, dist = (500 + rnd() * 700) * spread;
+        const center = 1 - Math.hypot(c - 4.5, r - 4.5) / 6.4;
+        const delay = (long ? 0.1 + center * 0.55 + rnd() * 0.35 : rnd() * 0.15) * 1000;
+        const dur = long ? 950 : 500;
+        last = Math.max(last, delay + dur);
+        t.animate(
+          [
+            { transform: `translate(${Math.cos(ang) * dist}px, ${Math.sin(ang) * dist * 0.7}px) rotate(${(rnd() - 0.5) * 540 * spread}deg) scale(0.55)`, opacity: 0, background: '#60a5fa' },
+            { opacity: 1, offset: 0.15 },
+            { background: '#60a5fa', offset: 0.7 },
+            { transform: 'none', opacity: 1, background: '#ffffff' },
+          ],
+          { duration: dur, delay, easing: ease, fill: 'backwards' }
+        );
+      });
+      hl.animate([{ transform: 'translateY(115%)' }, { transform: 'none' }], { duration: 650, delay: last + 60, easing: ease, fill: 'backwards' });
+      ring.animate(
+        [{ opacity: 0.9, transform: 'scale(1)' }, { opacity: 0, transform: 'scale(1.6)' }],
+        { duration: 800, delay: last - 40, easing: 'cubic-bezier(0.33, 1, 0.68, 1)' }
+      );
+      root.animate([{ transform: 'scale(1)' }, { transform: 'scale(0.96)', offset: 0.3 }, { transform: 'scale(1)' }], { duration: 420, delay: last - 40 });
+      setTimeout(() => (ready = true), last + 400);
+    });
+
+    // After landing, tiles lean away from a nearby pointer.
+    if (!reduce && matchMedia('(hover: hover)').matches) {
+      const area = root.closest('section') ?? root;
+      let px = -1e4, py = -1e4, raf = 0;
+      const draw = () => {
+        raf = 0;
+        if (!ready) return;
+        const b = root.getBoundingClientRect(), cell = b.width / 10;
+        tiles.forEach((t, i) => {
+          const cx = b.left + (i % 10 + 0.5) * cell, cy = b.top + (Math.floor(i / 10) + 0.5) * cell;
+          const dx = cx - px, dy = cy - py, d = Math.hypot(dx, dy), k = Math.max(0, 1 - d / (cell * 3.2));
+          if (k <= 0) { t.style.transform = ''; t.style.background = ''; return; }
+          const push = k * k * cell * 0.45;
+          t.style.transform = `translate(${(dx / (d || 1)) * push}px, ${(dy / (d || 1)) * push}px) scale(${1 - k * 0.35})`;
+          t.style.background = `color-mix(in oklab, #60a5fa ${Math.round(k * 100)}%, #ffffff)`;
+        });
+      };
+      area.addEventListener('pointermove', (e) => { px = (e as PointerEvent).clientX; py = (e as PointerEvent).clientY; if (!raf) raf = requestAnimationFrame(draw); });
+      area.addEventListener('pointerleave', () => { px = py = -1e4; if (!raf) raf = requestAnimationFrame(draw); });
+      tiles.forEach((t) => (t.style.transition = 'transform .35s cubic-bezier(.16,1,.3,1), background-color .35s'));
+    }
+  }
+</script>

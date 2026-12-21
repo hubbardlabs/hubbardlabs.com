@@ -1,0 +1,126 @@
+---
+// First-visit loader: a disc of monospace glyphs (spelled out of the lab's repo
+// names) shimmers around a small HL mark, then dissolves into the page.
+// Shows once per browser session, never with reduced motion. Fires `hl:ready`
+// on window when the page is uncovered; read `window.__hlReady` (a promise).
+import { repos } from '../lib/repos';
+const stream = repos.map((r) => r.name).join(' · ');
+---
+<div class="pl" id="pl" aria-hidden="true" data-stream={stream}>
+  <canvas class="pl-cv" id="pl-cv"></canvas>
+  <div class="pl-core">
+    <div class="pl-mark" id="pl-mark"><span id="pl-hl">HL</span></div>
+    <div class="pl-bar"><i id="pl-bar"></i></div>
+  </div>
+</div>
+
+<script is:inline>
+  (() => {
+    const root = document.documentElement;
+    const pl = document.getElementById('pl');
+    let ready, exiting;
+    window.__hlReady = new Promise((r) => (ready = r));
+    // __hlExit resolves the moment the page starts to show, so intros can play underneath the fade
+    window.__hlExit = new Promise((r) => (exiting = r));
+    const startExit = () => { root.classList.remove('pl-hold'); exiting(); };
+    const done = () => { startExit(); root.classList.remove('pl-on'); pl && pl.remove(); window.dispatchEvent(new Event('hl:ready')); ready(); };
+    let skip = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    try { if (sessionStorage.getItem('hl-pl') === '1') skip = true; sessionStorage.setItem('hl-pl', '1'); } catch (e) {}
+    if (skip || !pl) { done(); return; }
+    root.classList.add('pl-on', 'pl-hold');
+
+    const cv = document.getElementById('pl-cv');
+    const ctx = cv.getContext('2d');
+    const mark = document.getElementById('pl-mark');
+    const hl = document.getElementById('pl-hl');
+    const bar = document.getElementById('pl-bar');
+    const text = (pl.dataset.stream || 'hubbard labs').toLowerCase();
+    const GL = '01<>/\\{}[]#*+=-_:;.';
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    let W = 0, H = 0, cells = [], R = 0, cw = 0, ch = 0, fs = 0;
+
+    function layout() {
+      W = innerWidth; H = innerHeight;
+      cv.width = W * dpr; cv.height = H * dpr; cv.style.width = W + 'px'; cv.style.height = H + 'px';
+      fs = W < 640 ? 10 : 11; cw = fs * 0.62; ch = fs * 1.45;
+      R = Math.min(W, H) * (W < 640 ? 0.46 : 0.38);
+      cells = [];
+      const cols = Math.ceil(W / cw), rows = Math.ceil(H / ch), cx = W / 2, cy = H / 2;
+      let k = 0;
+      for (let r = 0; r < rows; r++) {
+        for (let c = 0; c < cols; c++, k++) {
+          const x = c * cw, y = r * ch + ch, d = Math.hypot(x - cx, (y - cy) * 1.12) / R;
+          if (d > 1.15) continue;
+          const chr = text[(k * 1) % text.length];
+          if (chr === ' ') continue;
+          cells.push({ x, y, d, chr, s: Math.abs(Math.sin(k * 12.9898) * 43758.5453) % 1 });
+        }
+      }
+    }
+    layout();
+    addEventListener('resize', layout);
+
+    const t0 = performance.now();
+    let loaded = document.readyState === 'complete';
+    addEventListener('load', () => (loaded = true));
+    const fontsReady = document.fonts ? document.fonts.ready : Promise.resolve();
+    let fontsOk = false; fontsReady.then(() => (fontsOk = true));
+    const MIN = 1.0, MAX = 2.6, OUT = 0.6;
+    let exitAt = 0;
+    const ease = (p) => 1 - Math.pow(1 - Math.min(1, Math.max(0, p)), 3);
+
+    function frame(now) {
+      const t = (now - t0) / 1000;
+      if (!exitAt && ((loaded && fontsOk && t >= MIN) || t >= MAX)) { exitAt = t; startExit(); }
+      const out = exitAt ? ease((t - exitAt) / OUT) : 0;
+      const prog = exitAt ? 1 : Math.min(0.92, ease(t / 1.4) * (loaded ? 1 : 0.85));
+      bar.style.transform = `scaleX(${prog})`;
+
+      // glyph disc
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, W, H);
+      const grow = 0.55 + 0.45 * ease(t / 0.6) + out * 0.5;
+      ctx.translate(W / 2, H / 2); ctx.scale(grow, grow); ctx.translate(-W / 2, -H / 2);
+      ctx.font = `${fs}px "JetBrains Mono", ui-monospace, Menlo, monospace`;
+      const wave = (t * 0.55) % 1.2;
+      const tick = Math.floor(t * 14);
+      const alphaIn = ease(t / 0.45) * (1 - out);
+      for (const c of cells) {
+        if (c.d > 1) continue;
+        let a = Math.pow(1 - c.d, 1.35) * (0.35 + 0.65 * ((c.s * 7 + t * 0.8) % 1)) * alphaIn;
+        const ring = Math.max(0, 1 - Math.abs(c.d - wave) / 0.06);
+        if (c.d < 0.16) a *= c.d / 0.16;
+        if (a < 0.03) continue;
+        let chr = c.chr;
+        const flick = ((c.s * 9973 + tick * 0.618) % 1);
+        if (flick < 0.05 + ring * 0.5) chr = GL[Math.floor(flick * 997) % GL.length];
+        ctx.fillStyle = ring > 0.15 ? `rgba(96,165,250,${Math.min(1, a + ring * 0.6)})` : `rgba(255,255,255,${a * 0.55})`;
+        ctx.fillText(chr, c.x, c.y);
+      }
+
+      // mark
+      const mIn = ease((t - 0.05) / 0.4);
+      mark.style.clipPath = `inset(${(1 - mIn) * 50}%)`;
+      mark.style.transform = `scale(${(0.86 + 0.14 * mIn) * (1 - out * 0.18)})`;
+      hl.style.transform = `translateY(${(1 - ease((t - 0.28) / 0.4)) * 110}%)`;
+      pl.style.opacity = String(1 - out);
+      if (exitAt && t - exitAt >= OUT) return done();
+      requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  })();
+</script>
+
+<style is:global>
+  .pl { position: fixed; inset: 0; z-index: 200; background: var(--void); display: grid; place-items: center; pointer-events: none; }
+  html:not(.pl-on) .pl { display: none; }
+  html.pl-on, html.pl-on body { overflow: hidden; }
+  .pl-cv { position: absolute; inset: 0; }
+  .pl-core { position: relative; display: grid; justify-items: center; gap: 18px; }
+  .pl-mark { width: 56px; height: 56px; background: var(--titanium); color: var(--void); display: grid; place-items: center; overflow: hidden;
+    font: 800 25px/1 var(--display); letter-spacing: -0.04em; clip-path: inset(50%); }
+  .pl-mark span { display: inline-block; transform: translateY(110%); }
+  html.pl-hold [data-reveal], html.pl-hold [data-lm] { opacity: 0 !important; transition: none !important; }
+  .pl-bar { width: 56px; height: 1px; background: var(--concrete); overflow: hidden; }
+  .pl-bar i { display: block; height: 100%; background: var(--cobalt); transform-origin: left; transform: scaleX(0); }
+</style>

@@ -1,0 +1,70 @@
+<!--DURATION-->9<!--/DURATION-->
+
+<!--CSS-->
+.sc { position:absolute; inset:0; padding:130px 170px; }
+.h { font-weight:800; font-size:64px; letter-spacing:-0.03em; margin:0 0 70px; }
+.h small { display:block; font-family:var(--mono); font-weight:400; font-size:24px; color:var(--steel); letter-spacing:.06em; margin-bottom:14px; }
+.row { display:grid; grid-template-columns:360px 1fr 260px; align-items:center; gap:30px; margin-bottom:46px; }
+.lb { font-family:var(--mono); font-size:28px; color:var(--steel); }
+.lb b { color:var(--titanium); font-weight:500; }
+.track { height:64px; background:var(--charcoal); position:relative; }
+.fill { position:absolute; left:0; top:0; bottom:0; transform-origin:left; }
+.num { font-weight:800; font-size:48px; letter-spacing:-0.02em; text-align:right; font-variant-numeric:tabular-nums; }
+.note { position:absolute; left:170px; bottom:90px; font-family:var(--mono); font-size:24px; color:var(--steel); }
+.sizes { display:flex; align-items:flex-end; gap:120px; margin-top:20px; }
+.sq { position:relative; }
+.sq .blk { background:var(--steel); }
+.sq.r .blk { background:var(--cobalt); }
+.sq .v { font-weight:800; font-size:56px; margin-top:22px; letter-spacing:-0.02em; font-variant-numeric:tabular-nums; }
+.sq .n { font-family:var(--mono); font-size:26px; color:var(--steel); margin-top:4px; }
+.big { position:absolute; right:170px; top:420px; text-align:right; }
+.big .x { font-weight:800; font-size:220px; letter-spacing:-0.05em; line-height:1; color:var(--titanium); }
+.big .y { font-family:var(--mono); font-size:26px; color:var(--steel); }
+.fade { position:absolute; inset:0; background:var(--void); }
+<!--/CSS-->
+
+<!--BODY-->
+<section class="sc" id="s1">
+  <div class="h"><small>THROUGHPUT · SERVER MODE</small>Requests per second</div>
+  <div class="row"><div class="lb">Swift apfel</div><div class="track"><div class="fill" id="f0" style="width:100%;background:var(--steel)"></div></div><div class="num" id="n0">0</div></div>
+  <div class="row"><div class="lb"><b>apfel-rs</b></div><div class="track"><div class="fill" id="f1" style="width:100%;background:var(--titanium)"></div></div><div class="num" id="n1">0</div></div>
+  <div class="row"><div class="lb"><b>apfel-rs</b> · MLX</div><div class="track"><div class="fill" id="f2" style="width:100%;background:var(--cobalt)"></div></div><div class="num" id="n2">0</div></div>
+</section>
+<section class="sc" id="s2">
+  <div class="h"><small>FOOTPRINT</small>Release binary</div>
+  <div class="sizes">
+    <div class="sq"><div class="blk" id="b0"></div><div class="v" id="v0">20.75 MB</div><div class="n">Swift apfel</div></div>
+    <div class="sq r"><div class="blk" id="b1"></div><div class="v" id="v1">2.30 MB</div><div class="n">apfel-rs</div></div>
+  </div>
+  <div class="big" id="big"><div class="x">9×</div><div class="y">smaller binary</div></div>
+</section>
+<div class="note">Author-reported numbers · github.com/bhubbard/apfel-rs/BENCHMARKS.md</div>
+<div class="fade" id="fade"></div>
+<!--/BODY-->
+
+<!--JS-->
+const V = [12156, 15240, 50779], MAX = 50779;
+const fmt = n => Math.round(n).toLocaleString('en-US');
+rc.onFrame((t) => {
+  // scene 1
+  const out1 = E.inOutCubic(P(t, 4.2, 0.6));
+  $('#s1').style.transform = `translateY(${-out1 * 120}px)`; $('#s1').style.opacity = 1 - out1;
+  V.forEach((v, i) => {
+    const p = E.outExpo(P(t, 0.6 + i * 0.35, 1.6));
+    $('#f' + i).style.transform = `scaleX(${(v / MAX) * p})`;
+    $('#n' + i).textContent = fmt(v * p);
+  });
+  // scene 2
+  const in2 = E.outCubic(P(t, 4.6, 0.6));
+  $('#s2').style.opacity = in2; $('#s2').style.transform = `translateY(${(1 - in2) * 120}px)`;
+  const side0 = 400, side1 = side0 * Math.sqrt(2.30 / 20.75);
+  const ps = E.outExpo(P(t, 5.1, 1.0));
+  $('#b0').style.width = side0 + 'px'; $('#b0').style.height = side0 + 'px';
+  const s1 = L(side0, side1, ps);
+  $('#b1').style.width = s1 + 'px'; $('#b1').style.height = s1 + 'px';
+  $('#v1').textContent = L(20.75, 2.30, ps).toFixed(2) + ' MB';
+  const pb = E.outBack(P(t, 6.1, 0.6), 1.6);
+  $('#big').style.opacity = C(P(t, 6.1, 0.25)); $('#big').style.transform = `scale(${L(0.7, 1, pb)})`;
+  $('#fade').style.opacity = 1 - E.outCubic(P(t, 0, 0.3)) + E.inCubic(P(t, 8.5, 0.5));
+});
+<!--/JS-->
