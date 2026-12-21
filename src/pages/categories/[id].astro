@@ -40,76 +40,202 @@ const ld = [
       itemListElement: items.map((r, i) => ({ '@type': 'ListItem', position: i + 1, url: `${SITE}/projects/${r.name}/`, name: r.title })),
     },
   },
-  breadcrumbs([['Hubbard Labs', '/'], ['Projects', '/projects/'], [shelf.title, path]]),
+  breadcrumbs([
+    ['Hubbard Labs', '/'],
+    ['Projects', '/projects/'],
+    [shelf.title, path],
+  ]),
 ];
 ---
+
 <Base {title} {description} {image} imageAlt={`${shelf.title}, a line of projects at Hubbard Labs`} {ld} pageType="CollectionPage">
   <section class="wrap top">
     <nav class="crumbs mono" aria-label="Breadcrumb">
-      <a href="/projects/">Projects</a><span>/</span><span aria-current="page">{shelf.title}</span>
+      <a href="/projects/">Projects</a>
+      <span>/</span>
+      <span aria-current="page">{shelf.title}</span>
     </nav>
-    <p class="label" data-reveal>Line {pad(shelf.index)} of {pad(lines.length)}</p>
-    <h1 data-reveal style="--d:.05s">{shelf.title}</h1>
-    <p class="lead" data-reveal style="--d:.1s">{shelf.blurb}</p>
-    <dl class="facts mono" data-reveal style="--d:.15s">
-      <div><dt>Projects</dt><dd>{pad(items.length)}</dd></div>
-      <div><dt>Languages</dt><dd>{langs.join(', ') || '—'}</dd></div>
-      <div><dt>Last push</dt><dd><a href={`/projects/${latest.name}/`}>{latest.title}</a>, {fmtDate(latest.pushedAt)}</dd></div>
+    <p class="label" data-reveal>
+      Line {pad(shelf.index)} of {pad(lines.length)}
+    </p>
+    <h1 data-reveal style="--d: 0.05s">
+      {shelf.title}
+    </h1>
+    <p class="lead" data-reveal style="--d: 0.1s">
+      {shelf.blurb}
+    </p>
+    <dl class="facts mono" data-reveal style="--d: 0.15s">
+      <div>
+        <dt>Projects</dt>
+        <dd>{pad(items.length)}</dd>
+      </div>
+      <div>
+        <dt>Languages</dt>
+        <dd>{langs.join(', ') || '—'}</dd>
+      </div>
+      <div>
+        <dt>Last push</dt>
+        <dd>
+          <a href={`/projects/${latest.name}/`}>{latest.title}</a>, {fmtDate(latest.pushedAt)}
+        </dd>
+      </div>
     </dl>
   </section>
 
   <section class="wrap list" aria-labelledby="list-h">
-    <h2 id="list-h" class="sr-only">Projects on this line</h2>
+    <h2 id="list-h" class="sr-only">
+      Projects on this line
+    </h2>
     <ProjectRows {items} />
   </section>
 
   <nav class="wrap others" aria-labelledby="others-h">
-    <h2 id="others-h" data-reveal>Other topics</h2>
+    <h2 id="others-h" data-reveal>
+      Other topics
+    </h2>
     <ul>
-      {lines.filter((l) => l.id !== shelf.id).map((l) => (
-        <li data-reveal>
-          <a href={lineUrl(l.id)}>
-            <span class="on mono">{pad(l.index)}</span>
-            <span class="ot">{l.title}</span>
-            <span class="oc mono">{pad(l.items.length)}</span>
-          </a>
-        </li>
-      ))}
+      {lines
+        .filter((l) => l.id !== shelf.id)
+        .map((l) => (
+          <li data-reveal>
+            <a href={lineUrl(l.id)}>
+              <span class="on mono">{pad(l.index)}</span>
+              <span class="ot">{l.title}</span>
+              <span class="oc mono">{pad(l.items.length)}</span>
+            </a>
+          </li>
+        ))}
     </ul>
   </nav>
 </Base>
 
 <style>
-  .top { padding-top: 48px; padding-bottom: 56px; border-bottom: 1px solid var(--titanium); }
-  .crumbs { display: flex; flex-wrap: wrap; gap: 10px; font-size: 12px; color: var(--steel); margin-bottom: 56px; }
-  .crumbs a { color: var(--steel); text-decoration: none; }
-  .crumbs a:hover { color: var(--titanium); }
-  .crumbs span[aria-current] { color: var(--titanium); }
-  .label { color: var(--cobalt); }
-  h1 { font-size: clamp(44px, 8vw, 120px); font-weight: 800; letter-spacing: -0.05em; line-height: 0.95; margin: 20px 0 28px; max-width: 14ch; }
-  .lead { font-size: clamp(18px, 2vw, 24px); line-height: 1.5; color: #d1d5db; max-width: 52ch; }
-  .facts { display: flex; flex-wrap: wrap; gap: 12px 48px; margin-top: 40px; font-size: 13px; }
-  .facts dt { color: var(--steel); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 6px; }
-  .facts a { color: var(--titanium); text-decoration-color: var(--concrete); text-underline-offset: 3px; }
+  .top {
+    padding-top: 48px;
+    padding-bottom: 56px;
+    border-bottom: 1px solid var(--titanium);
+  }
+  .crumbs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-size: 12px;
+    color: var(--steel);
+    margin-bottom: 56px;
+  }
+  .crumbs a {
+    color: var(--steel);
+    text-decoration: none;
+  }
+  .crumbs a:hover {
+    color: var(--titanium);
+  }
+  .crumbs span[aria-current] {
+    color: var(--titanium);
+  }
+  .label {
+    color: var(--cobalt);
+  }
+  h1 {
+    font-size: clamp(44px, 8vw, 120px);
+    font-weight: 800;
+    letter-spacing: -0.05em;
+    line-height: 0.95;
+    margin: 20px 0 28px;
+    max-width: 14ch;
+  }
+  .lead {
+    font-size: clamp(18px, 2vw, 24px);
+    line-height: 1.5;
+    color: #d1d5db;
+    max-width: 52ch;
+  }
+  .facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 48px;
+    margin-top: 40px;
+    font-size: 13px;
+  }
+  .facts dt {
+    color: var(--steel);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .facts a {
+    color: var(--titanium);
+    text-decoration-color: var(--concrete);
+    text-underline-offset: 3px;
+  }
 
-  .list { padding-top: 8px; }
+  .list {
+    padding-top: 8px;
+  }
 
-  .others { padding-top: 112px; }
-  .others h2 { font-size: clamp(28px, 3.4vw, 40px); font-weight: 800; letter-spacing: -0.035em; margin-bottom: 24px; }
-  .others ul { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
-  .others a { display: grid; grid-template-columns: 36px minmax(0, 1fr) auto; gap: 12px; align-items: baseline; padding: 18px 20px; background: var(--charcoal);
-    border: 1px solid var(--concrete); border-top: 2px solid var(--concrete); text-decoration: none; transition: border-top-color 0.25s, transform 0.5s var(--ease); height: 100%; }
-  .others a:hover { border-top-color: var(--titanium); transform: translateY(-3px); }
-  .on, .oc { font-size: 12px; color: var(--steel); }
-  .on { color: var(--cobalt); }
-  .ot { font-weight: 700; letter-spacing: -0.01em; }
+  .others {
+    padding-top: 112px;
+  }
+  .others h2 {
+    font-size: clamp(28px, 3.4vw, 40px);
+    font-weight: 800;
+    letter-spacing: -0.035em;
+    margin-bottom: 24px;
+  }
+  .others ul {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .others a {
+    display: grid;
+    grid-template-columns: 36px minmax(0, 1fr) auto;
+    gap: 12px;
+    align-items: baseline;
+    padding: 18px 20px;
+    background: var(--charcoal);
+    border: 1px solid var(--concrete);
+    border-top: 2px solid var(--concrete);
+    text-decoration: none;
+    transition:
+      border-top-color 0.25s,
+      transform 0.5s var(--ease);
+    height: 100%;
+  }
+  .others a:hover {
+    border-top-color: var(--titanium);
+    transform: translateY(-3px);
+  }
+  .on,
+  .oc {
+    font-size: 12px;
+    color: var(--steel);
+  }
+  .on {
+    color: var(--cobalt);
+  }
+  .ot {
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
 
   @media (max-width: 960px) {
-    .others ul { grid-template-columns: 1fr; }
+    .others ul {
+      grid-template-columns: 1fr;
+    }
   }
   @media (max-width: 860px) {
-    .top { padding-top: 28px; padding-bottom: 40px; }
-    .crumbs { margin-bottom: 32px; }
-    .others { padding-top: 80px; }
+    .top {
+      padding-top: 28px;
+      padding-bottom: 40px;
+    }
+    .crumbs {
+      margin-bottom: 32px;
+    }
+    .others {
+      padding-top: 80px;
+    }
   }
 </style>

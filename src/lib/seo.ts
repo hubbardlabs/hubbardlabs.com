@@ -23,7 +23,8 @@ export function notesFor(r: Repo): Notes | null {
   return cache.get(r.name)!;
 }
 
-const HYPE = /^(?:(?:a|an|the|ultra[- ]?fast|blazing(?:ly)?[- ]?fast|lightning[- ]?fast|high[- ]performance|highly[- ]optimi[sz]ed|advanced|unified|modern|powerful|robust|memory[- ]safe|zero[- ]dependency|production[- ]ready|next[- ]gen(?:eration)?|state[- ]of[- ]the[- ]art|comprehensive|lightweight|minimal|simple|fast|native),?\s+)+/i;
+const HYPE =
+  /^(?:(?:a|an|the|ultra[- ]?fast|blazing(?:ly)?[- ]?fast|lightning[- ]?fast|high[- ]performance|highly[- ]optimi[sz]ed|advanced|unified|modern|powerful|robust|memory[- ]safe|zero[- ]dependency|production[- ]ready|next[- ]gen(?:eration)?|state[- ]of[- ]the[- ]art|comprehensive|lightweight|minimal|simple|fast|native),?\s+)+/i;
 const DANGLING = /^(?:a|an|the|and|or|for|of|in|on|with|to|by|from|via|into|as|that|which|its|their|plus|&)$/i;
 
 /** First clause of a description, minus hype adjectives. */
@@ -31,7 +32,10 @@ function phrase(s: string, name: string): string {
   let p = plain(s.replace(/\*\*|__|`/g, ''));
   p = p.replace(new RegExp(`^${name.replace(/[-]/g, '[- ]?')}\\s*(?:\\(.*?\\)\\s*)?(?:is|are|:|-|–|—)?\\s*`, 'i'), '');
   p = p.split(/\s[—–-]\s|:\s|\.\s|;\s|\s\(|,\s(?=(?:with|which|that|and|plus|built|written|using|powered)\b)/)[0];
-  return p.replace(HYPE, '').replace(/[.,;:]+$/, '').trim();
+  return p
+    .replace(HYPE, '')
+    .replace(/[.,;:]+$/, '')
+    .trim();
 }
 
 const BOUNDARY = /^(?:and|or|for|of|in|on|with|to|by|from|via|into|as|that|which|using|plus|&)$/i;
@@ -47,7 +51,10 @@ function cut(p: string, room: number): string {
   const clean = !next || BOUNDARY.test(next) || (w[w.length - 1] ?? '').endsWith(',');
   if (!clean) {
     for (let i = w.length - 1; i >= 3; i--) {
-      if (BOUNDARY.test(w[i]) || w[i - 1].endsWith(',')) { w.length = i; break; }
+      if (BOUNDARY.test(w[i]) || w[i - 1].endsWith(',')) {
+        w.length = i;
+        break;
+      }
     }
   }
   while (w.length && (DANGLING.test(w[w.length - 1]) || /(?:[-/]|['’]s?)$/.test(w[w.length - 1]))) w.pop();
@@ -140,7 +147,18 @@ export function projectLd(r: Repo, description: string, image: string) {
   ];
 }
 
-const KNOWS = ['Rust', 'On-device AI', 'Apple Silicon', 'Cloudflare Workers', 'Astro', 'WordPress', 'Generative media', 'Game systems', 'Web performance', 'SEO'];
+const KNOWS = [
+  'Rust',
+  'On-device AI',
+  'Apple Silicon',
+  'Cloudflare Workers',
+  'Astro',
+  'WordPress',
+  'Generative media',
+  'Game systems',
+  'Web performance',
+  'SEO',
+];
 
 /** Site-wide entities, emitted on every page. */
 export const siteGraph = [
@@ -150,7 +168,8 @@ export const siteGraph = [
     name: 'Hubbard Labs',
     url: `${SITE}/`,
     logo: { '@type': 'ImageObject', url: `${SITE}/brand/hl-mark-512.png`, width: 512, height: 512 },
-    description: "Brandon Hubbard's engineering studio: open-source Rust ports, on-device AI, Cloudflare edge tools, and Astro and WordPress plugins.",
+    description:
+      "Brandon Hubbard's engineering studio: open-source Rust ports, on-device AI, Cloudflare edge tools, and Astro and WordPress plugins.",
     founder: { '@id': PERSON_ID },
     publishingPrinciples: `${SITE}/legal/disclaimer/`,
     knowsAbout: KNOWS,

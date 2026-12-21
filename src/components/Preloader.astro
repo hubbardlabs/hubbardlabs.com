@@ -6,11 +6,16 @@
 import { repos } from '../lib/repos';
 const stream = repos.map((r) => r.name).join(' · ');
 ---
+
 <div class="pl" id="pl" aria-hidden="true" data-stream={stream}>
   <canvas class="pl-cv" id="pl-cv"></canvas>
   <div class="pl-core">
-    <div class="pl-mark" id="pl-mark"><span id="pl-hl">HL</span></div>
-    <div class="pl-bar"><i id="pl-bar"></i></div>
+    <div class="pl-mark" id="pl-mark">
+      <span id="pl-hl">HL</span>
+    </div>
+    <div class="pl-bar">
+      <i id="pl-bar"></i>
+    </div>
   </div>
 </div>
 
@@ -22,11 +27,26 @@ const stream = repos.map((r) => r.name).join(' · ');
     window.__hlReady = new Promise((r) => (ready = r));
     // __hlExit resolves the moment the page starts to show, so intros can play underneath the fade
     window.__hlExit = new Promise((r) => (exiting = r));
-    const startExit = () => { root.classList.remove('pl-hold'); exiting(); };
-    const done = () => { startExit(); root.classList.remove('pl-on'); pl?.remove(); window.dispatchEvent(new Event('hl:ready')); ready(); };
+    const startExit = () => {
+      root.classList.remove('pl-hold');
+      exiting();
+    };
+    const done = () => {
+      startExit();
+      root.classList.remove('pl-on');
+      pl?.remove();
+      window.dispatchEvent(new Event('hl:ready'));
+      ready();
+    };
     let skip = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    try { if (sessionStorage.getItem('hl-pl') === '1') skip = true; sessionStorage.setItem('hl-pl', '1'); } catch (e) {}
-    if (skip || !pl) { done(); return; }
+    try {
+      if (sessionStorage.getItem('hl-pl') === '1') skip = true;
+      sessionStorage.setItem('hl-pl', '1');
+    } catch (e) {}
+    if (skip || !pl) {
+      done();
+      return;
+    }
     root.classList.add('pl-on', 'pl-hold');
 
     const cv = document.getElementById('pl-cv');
@@ -37,19 +57,36 @@ const stream = repos.map((r) => r.name).join(' · ');
     const text = (pl.dataset.stream || 'hubbard labs').toLowerCase();
     const GL = '01<>/\\{}[]#*+=-_:;.';
     const dpr = Math.min(2, window.devicePixelRatio || 1);
-    let W = 0, H = 0, cells = [], R = 0, cw = 0, ch = 0, fs = 0;
+    let W = 0,
+      H = 0,
+      cells = [],
+      R = 0,
+      cw = 0,
+      ch = 0,
+      fs = 0;
 
     function layout() {
-      W = innerWidth; H = innerHeight;
-      cv.width = W * dpr; cv.height = H * dpr; cv.style.width = W + 'px'; cv.style.height = H + 'px';
-      fs = W < 640 ? 10 : 11; cw = fs * 0.62; ch = fs * 1.45;
+      W = innerWidth;
+      H = innerHeight;
+      cv.width = W * dpr;
+      cv.height = H * dpr;
+      cv.style.width = W + 'px';
+      cv.style.height = H + 'px';
+      fs = W < 640 ? 10 : 11;
+      cw = fs * 0.62;
+      ch = fs * 1.45;
       R = Math.min(W, H) * (W < 640 ? 0.46 : 0.38);
       cells = [];
-      const cols = Math.ceil(W / cw), rows = Math.ceil(H / ch), cx = W / 2, cy = H / 2;
+      const cols = Math.ceil(W / cw),
+        rows = Math.ceil(H / ch),
+        cx = W / 2,
+        cy = H / 2;
       let k = 0;
       for (let r = 0; r < rows; r++) {
         for (let c = 0; c < cols; c++, k++) {
-          const x = c * cw, y = r * ch + ch, d = Math.hypot(x - cx, (y - cy) * 1.12) / R;
+          const x = c * cw,
+            y = r * ch + ch,
+            d = Math.hypot(x - cx, (y - cy) * 1.12) / R;
           if (d > 1.15) continue;
           const chr = text[(k * 1) % text.length];
           if (chr === ' ') continue;
@@ -64,14 +101,20 @@ const stream = repos.map((r) => r.name).join(' · ');
     let loaded = document.readyState === 'complete';
     addEventListener('load', () => (loaded = true));
     const fontsReady = document.fonts ? document.fonts.ready : Promise.resolve();
-    let fontsOk = false; fontsReady.then(() => (fontsOk = true));
-    const MIN = 1.0, MAX = 2.6, OUT = 0.6;
+    let fontsOk = false;
+    fontsReady.then(() => (fontsOk = true));
+    const MIN = 1.0,
+      MAX = 2.6,
+      OUT = 0.6;
     let exitAt = 0;
     const ease = (p) => 1 - Math.pow(1 - Math.min(1, Math.max(0, p)), 3);
 
     function frame(now) {
       const t = (now - t0) / 1000;
-      if (!exitAt && ((loaded && fontsOk && t >= MIN) || t >= MAX)) { exitAt = t; startExit(); }
+      if (!exitAt && ((loaded && fontsOk && t >= MIN) || t >= MAX)) {
+        exitAt = t;
+        startExit();
+      }
       const out = exitAt ? ease((t - exitAt) / OUT) : 0;
       const prog = exitAt ? 1 : Math.min(0.92, ease(t / 1.4) * (loaded ? 1 : 0.85));
       bar.style.transform = `scaleX(${prog})`;
@@ -80,7 +123,9 @@ const stream = repos.map((r) => r.name).join(' · ');
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, W, H);
       const grow = 0.55 + 0.45 * ease(t / 0.6) + out * 0.5;
-      ctx.translate(W / 2, H / 2); ctx.scale(grow, grow); ctx.translate(-W / 2, -H / 2);
+      ctx.translate(W / 2, H / 2);
+      ctx.scale(grow, grow);
+      ctx.translate(-W / 2, -H / 2);
       ctx.font = `${fs}px "JetBrains Mono", ui-monospace, Menlo, monospace`;
       const wave = (t * 0.55) % 1.2;
       const tick = Math.floor(t * 14);
@@ -92,7 +137,7 @@ const stream = repos.map((r) => r.name).join(' · ');
         if (c.d < 0.16) a *= c.d / 0.16;
         if (a < 0.03) continue;
         let chr = c.chr;
-        const flick = ((c.s * 9973 + tick * 0.618) % 1);
+        const flick = (c.s * 9973 + tick * 0.618) % 1;
         if (flick < 0.05 + ring * 0.5) chr = GL[Math.floor(flick * 997) % GL.length];
         ctx.fillStyle = ring > 0.15 ? `rgba(96,165,250,${Math.min(1, a + ring * 0.6)})` : `rgba(255,255,255,${a * 0.55})`;
         ctx.fillText(chr, c.x, c.y);
@@ -112,15 +157,64 @@ const stream = repos.map((r) => r.name).join(' · ');
 </script>
 
 <style is:global>
-  .pl { position: fixed; inset: 0; z-index: 200; background: var(--void); display: grid; place-items: center; pointer-events: none; }
-  html:not(.pl-on) .pl { display: none; }
-  html.pl-on, html.pl-on body { overflow: hidden; }
-  .pl-cv { position: absolute; inset: 0; }
-  .pl-core { position: relative; display: grid; justify-items: center; gap: 18px; }
-  .pl-mark { width: 56px; height: 56px; background: var(--titanium); color: var(--void); display: grid; place-items: center; overflow: hidden;
-    font: 800 25px/1 var(--display); letter-spacing: -0.04em; clip-path: inset(50%); }
-  .pl-mark span { display: inline-block; transform: translateY(110%); }
-  html.pl-hold [data-reveal], html.pl-hold [data-lm] { opacity: 0 !important; transition: none !important; }
-  .pl-bar { width: 56px; height: 1px; background: var(--concrete); overflow: hidden; }
-  .pl-bar i { display: block; height: 100%; background: var(--cobalt); transform-origin: left; transform: scaleX(0); }
+  .pl {
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    background: var(--void);
+    display: grid;
+    place-items: center;
+    pointer-events: none;
+  }
+  html:not(.pl-on) .pl {
+    display: none;
+  }
+  html.pl-on,
+  html.pl-on body {
+    overflow: hidden;
+  }
+  .pl-cv {
+    position: absolute;
+    inset: 0;
+  }
+  .pl-core {
+    position: relative;
+    display: grid;
+    justify-items: center;
+    gap: 18px;
+  }
+  .pl-mark {
+    width: 56px;
+    height: 56px;
+    background: var(--titanium);
+    color: var(--void);
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    font: 800 25px/1 var(--display);
+    letter-spacing: -0.04em;
+    clip-path: inset(50%);
+  }
+  .pl-mark span {
+    display: inline-block;
+    transform: translateY(110%);
+  }
+  html.pl-hold [data-reveal],
+  html.pl-hold [data-lm] {
+    opacity: 0 !important;
+    transition: none !important;
+  }
+  .pl-bar {
+    width: 56px;
+    height: 1px;
+    background: var(--concrete);
+    overflow: hidden;
+  }
+  .pl-bar i {
+    display: block;
+    height: 100%;
+    background: var(--cobalt);
+    transform-origin: left;
+    transform: scaleX(0);
+  }
 </style>

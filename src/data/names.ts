@@ -10,7 +10,7 @@ export const names: Record<string, string> = {
   'auge-rs': 'Auge in Rust',
   'nanoswarm-rs': 'nanoswarm',
   'zev-rs': 'zev',
-  'zevos': 'zevos',
+  zevos: 'zevos',
   'mlx-audio-rs': 'MLX Audio in Rust',
   'mlx-d1-gestures-rs': 'MLX Gestures in Rust',
   'mlx-embeddings-rs': 'MLX Embeddings in Rust',
@@ -42,9 +42,9 @@ export const names: Record<string, string> = {
   'rea-rs': 'Reverse Engineer Anything in Rust',
   'gs-quant-skills-rs': 'GS Quant Skills in Rust',
   'ffmpeg-skill-rs': 'FFmpeg Skill in Rust',
-  'skills': 'AI Agent Skills',
-  'humancut': 'humancut',
-  'grenade': 'Grenade Claude Plugin',
+  skills: 'AI Agent Skills',
+  humancut: 'humancut',
+  grenade: 'Grenade Claude Plugin',
 
   // Video, audio and generative media
   'auto-editor-rs': 'Auto-Editor in Rust',
@@ -87,7 +87,7 @@ export const names: Record<string, string> = {
   'shading-library-rs': 'Laika Shading Library in Rust',
   'sdf-math-rs': 'Signed Distance Fields',
   'watertight-meshes-rs': 'Watertight Meshes',
-  'partikel': 'partikel',
+  partikel: 'partikel',
   'sumo-rs': 'Microscopic Traffic Simulator',
   'uxsim-rs': 'UXsim in Rust',
   'juicefs-rs': 'JuiceFS in Rust',
@@ -110,10 +110,10 @@ export const names: Record<string, string> = {
   'vhud-rs': 'GTA V Radar & Minimap',
 
   // Edge and Cloudflare
-  'flareguard': 'flareguard',
-  'flarelint': 'flarelint',
-  'flareops': 'flareops',
-  'flareperf': 'flareperf',
+  flareguard: 'flareguard',
+  flarelint: 'flarelint',
+  flareops: 'flareops',
+  flareperf: 'flareperf',
   'clippy-cf-reporter': 'Clippy PR Reporter',
   'kumo-drift-checks': 'Kumo Design Drift Checks',
   'plugin-updater-cf-worker': 'WordPress Plugin Updater Worker',
@@ -139,11 +139,11 @@ export const names: Record<string, string> = {
   'astro-schema-ld-verifier': 'JSON-LD Verifier for Astro',
 
   // Open legal data
-  'openbar': 'openbar',
-  'opencite': 'opencite',
-  'opencrash': 'opencrash',
-  'openstatute': 'openstatute',
-  'openvenue': 'openvenue',
+  openbar: 'openbar',
+  opencite: 'opencite',
+  opencrash: 'opencrash',
+  openstatute: 'openstatute',
+  openvenue: 'openvenue',
 
   // WordPress
   'animated-gradient-cover-block': 'Animated Gradient Cover Block',
@@ -164,7 +164,7 @@ export const names: Record<string, string> = {
 
   // Developer tools
   'homebrew-tap': 'Homebrew Tap',
-  'searchphone': 'searchphone',
+  searchphone: 'searchphone',
   'sitemap-scan': 'Sitemap Scan',
   'unlighthouse-rs': 'Unlighthouse in Rust',
 };

@@ -20,21 +20,31 @@ const ld = [
     publisher: { '@id': ORG_ID },
     hasPart: all.filter((s) => isLine(s.id)).map((s) => ({ '@type': 'CollectionPage', name: s.title, url: SITE + lineUrl(s.id) })),
   },
-  breadcrumbs([['Hubbard Labs', '/'], ['Projects', '/projects/']]),
+  breadcrumbs([
+    ['Hubbard Labs', '/'],
+    ['Projects', '/projects/'],
+  ]),
 ];
 ---
+
 <Base title={`All ${repos.length} open-source projects | Hubbard Labs`} {description} {ld} pageType="CollectionPage">
   <section class="wrap top">
     <nav class="crumbs mono" aria-label="Breadcrumb">
-      <a href="/">Home</a><span>/</span><span aria-current="page">Projects</span>
+      <a href="/">Home</a>
+      <span>/</span>
+      <span aria-current="page">Projects</span>
     </nav>
     <h1 data-reveal>Projects</h1>
-    <p class="lead" data-reveal style="--d:.08s">
+    <p class="lead" data-reveal style="--d: 0.08s">
       {repos.length} open-source projects in {cats} categories, written in {langs.size} languages. Everything is still in the lab.
     </p>
-    <ul class="jump mono" data-reveal style="--d:.14s">
+    <ul class="jump mono" data-reveal style="--d: 0.14s">
       {all.map((s) => (
-        <li><a href={`#${s.id}`}>{s.title} <span>{pad(s.items.length)}</span></a></li>
+        <li>
+          <a href={`#${s.id}`}>
+            {s.title} <span>{pad(s.items.length)}</span>
+          </a>
+        </li>
       ))}
     </ul>
   </section>
@@ -52,29 +62,114 @@ const ld = [
 </Base>
 
 <style>
-  .top { padding-top: 48px; padding-bottom: 48px; }
-  .crumbs { display: flex; flex-wrap: wrap; gap: 10px; font-size: 12px; color: var(--steel); margin-bottom: 56px; }
-  .crumbs a { color: var(--steel); text-decoration: none; }
-  .crumbs a:hover { color: var(--titanium); }
-  .crumbs span[aria-current] { color: var(--titanium); }
-  h1 { font-size: clamp(56px, 10vw, 150px); font-weight: 800; letter-spacing: -0.055em; line-height: 0.9; margin-bottom: 28px; }
-  .lead { font-size: clamp(18px, 2vw, 24px); line-height: 1.5; color: #d1d5db; max-width: 52ch; }
-  .jump { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin-top: 40px; }
-  .jump a { display: inline-flex; gap: 8px; align-items: baseline; font-size: 13px; padding: 9px 12px; border: 1px solid var(--concrete); color: #d1d5db;
-    text-decoration: none; transition: border-color 0.2s, color 0.2s; }
-  .jump a:hover { border-color: var(--titanium); color: var(--titanium); }
-  .jump span { color: #7d8390; font-size: 11px; }
-  .cat { padding-top: 72px; scroll-margin-top: 72px; }
-  .ch { display: grid; grid-template-columns: 48px minmax(0, 1fr) auto; gap: 16px; align-items: baseline; padding-bottom: 16px; border-bottom: 1px solid var(--titanium); }
-  .ch h2 { font-size: clamp(24px, 3vw, 36px); font-weight: 800; letter-spacing: -0.03em; }
-  .ch h2 a { text-decoration: none; }
-  .ch h2 a:hover { text-decoration: underline; text-decoration-color: var(--concrete); text-underline-offset: 6px; }
-  .cn { color: var(--cobalt); font-size: 13px; }
-  .cc { color: var(--steel); font-size: 13px; }
+  .top {
+    padding-top: 48px;
+    padding-bottom: 48px;
+  }
+  .crumbs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-size: 12px;
+    color: var(--steel);
+    margin-bottom: 56px;
+  }
+  .crumbs a {
+    color: var(--steel);
+    text-decoration: none;
+  }
+  .crumbs a:hover {
+    color: var(--titanium);
+  }
+  .crumbs span[aria-current] {
+    color: var(--titanium);
+  }
+  h1 {
+    font-size: clamp(56px, 10vw, 150px);
+    font-weight: 800;
+    letter-spacing: -0.055em;
+    line-height: 0.9;
+    margin-bottom: 28px;
+  }
+  .lead {
+    font-size: clamp(18px, 2vw, 24px);
+    line-height: 1.5;
+    color: #d1d5db;
+    max-width: 52ch;
+  }
+  .jump {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 40px;
+  }
+  .jump a {
+    display: inline-flex;
+    gap: 8px;
+    align-items: baseline;
+    font-size: 13px;
+    padding: 9px 12px;
+    border: 1px solid var(--concrete);
+    color: #d1d5db;
+    text-decoration: none;
+    transition:
+      border-color 0.2s,
+      color 0.2s;
+  }
+  .jump a:hover {
+    border-color: var(--titanium);
+    color: var(--titanium);
+  }
+  .jump span {
+    color: #7d8390;
+    font-size: 11px;
+  }
+  .cat {
+    padding-top: 72px;
+    scroll-margin-top: 72px;
+  }
+  .ch {
+    display: grid;
+    grid-template-columns: 48px minmax(0, 1fr) auto;
+    gap: 16px;
+    align-items: baseline;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--titanium);
+  }
+  .ch h2 {
+    font-size: clamp(24px, 3vw, 36px);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+  }
+  .ch h2 a {
+    text-decoration: none;
+  }
+  .ch h2 a:hover {
+    text-decoration: underline;
+    text-decoration-color: var(--concrete);
+    text-underline-offset: 6px;
+  }
+  .cn {
+    color: var(--cobalt);
+    font-size: 13px;
+  }
+  .cc {
+    color: var(--steel);
+    font-size: 13px;
+  }
   @media (max-width: 860px) {
-    .top { padding-top: 28px; }
-    .crumbs { margin-bottom: 32px; }
-    .cat { padding-top: 56px; }
-    .ch { grid-template-columns: 36px minmax(0, 1fr) auto; }
+    .top {
+      padding-top: 28px;
+    }
+    .crumbs {
+      margin-bottom: 32px;
+    }
+    .cat {
+      padding-top: 56px;
+    }
+    .ch {
+      grid-template-columns: 36px minmax(0, 1fr) auto;
+    }
   }
 </style>

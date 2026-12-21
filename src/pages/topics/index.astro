@@ -11,30 +11,45 @@ const minor = all.filter(([, r]) => r.length < MIN_INDEXED).sort((a, b) => a[0].
 const max = major[0]?.[1].length ?? 1;
 const tagged = repos.filter((r) => r.topics.length).length;
 ---
+
 <Base
   title="Topics: browse every project by tag | Hubbard Labs"
-  description={`Browse ${repos.length} Hubbard Labs projects by topic: ${major.slice(0, 6).map(([t]) => topicLabel(t)).join(', ')} and ${all.length - 6} more.`}
-  ld={[breadcrumbs([['Hubbard Labs', '/'], ['Topics', '/topics/']])]}
+  description={`Browse ${repos.length} Hubbard Labs projects by topic: ${major
+    .slice(0, 6)
+    .map(([t]) => topicLabel(t))
+    .join(', ')} and ${all.length - 6} more.`}
+  ld={[
+    breadcrumbs([
+      ['Hubbard Labs', '/'],
+      ['Topics', '/topics/'],
+    ]),
+  ]}
   pageType="CollectionPage"
 >
   <section class="wrap top">
     <nav class="crumbs mono" aria-label="Breadcrumb">
-      <a href="/">Home</a><span>/</span><span aria-current="page">Topics</span>
+      <a href="/">Home</a>
+      <span>/</span>
+      <span aria-current="page">Topics</span>
     </nav>
     <h1 data-reveal>Topics</h1>
-    <p class="lead" data-reveal style="--d:.08s">
+    <p class="lead" data-reveal style="--d: 0.08s">
       {all.length} tags across {tagged} projects, straight from GitHub. Pick one to see everything in the lab that shares it.
     </p>
   </section>
 
   <section class="wrap major" aria-labelledby="major-h">
-    <h2 id="major-h" class="sh" data-reveal>Most used</h2>
+    <h2 id="major-h" class="sh" data-reveal>
+      Most used
+    </h2>
     <ol class="bars">
       {major.map(([t, r], k) => (
         <li data-reveal style={`--d:${Math.min(k, 10) * 0.02}s`}>
           <a href={topicUrl(t)}>
             <span class="bn">{topicLabel(t)}</span>
-            <span class="bb" aria-hidden="true"><i style={`width:${(r.length / max) * 100}%`}></i></span>
+            <span class="bb" aria-hidden="true">
+              <i style={`width:${(r.length / max) * 100}%`}></i>
+            </span>
             <span class="bc mono">{r.length}</span>
           </a>
         </li>
@@ -43,42 +58,149 @@ const tagged = repos.filter((r) => r.topics.length).length;
   </section>
 
   <section class="wrap minor" aria-labelledby="minor-h">
-    <h2 id="minor-h" class="sh" data-reveal>Everything else</h2>
+    <h2 id="minor-h" class="sh" data-reveal>
+      Everything else
+    </h2>
     <ul class="chips">
       {minor.map(([t, r]) => (
-        <li><a href={topicUrl(t)}>{topicLabel(t)}{r.length > 1 && <span>{r.length}</span>}</a></li>
+        <li>
+          <a href={topicUrl(t)}>
+            {topicLabel(t)}
+            {r.length > 1 && <span>{r.length}</span>}
+          </a>
+        </li>
       ))}
     </ul>
   </section>
 </Base>
 
 <style>
-  .top { padding-top: 48px; padding-bottom: 56px; border-bottom: 1px solid var(--titanium); }
-  .crumbs { display: flex; flex-wrap: wrap; gap: 10px; font-size: 12px; color: var(--steel); margin-bottom: 56px; }
-  .crumbs a { color: var(--steel); text-decoration: none; }
-  .crumbs a:hover { color: var(--titanium); }
-  .crumbs span[aria-current] { color: var(--titanium); }
-  h1 { font-size: clamp(56px, 10vw, 150px); font-weight: 800; letter-spacing: -0.055em; line-height: 0.9; margin-bottom: 28px; }
-  .lead { font-size: clamp(18px, 2vw, 24px); line-height: 1.5; color: #d1d5db; max-width: 52ch; }
-  .sh { font: 500 12px var(--mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--steel); padding: 56px 0 16px; border-bottom: 1px solid var(--concrete); }
-  .bars { list-style: none; }
-  .bars a { display: grid; grid-template-columns: minmax(0, 260px) minmax(0, 1fr) 48px; gap: 24px; align-items: center; padding: 14px 0;
-    border-bottom: 1px solid var(--concrete); text-decoration: none; }
-  .bn { font-weight: 700; font-size: 17px; letter-spacing: -0.01em; transition: color 0.2s; }
-  .bb { height: 6px; background: var(--charcoal); }
-  .bb i { display: block; height: 100%; background: #3f3f46; transition: background-color 0.25s; }
-  .bc { text-align: right; font-size: 13px; color: var(--steel); }
-  .bars a:hover .bn { color: var(--cobalt); }
-  .bars a:hover .bb i { background: var(--titanium); }
-  .chips { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; padding-top: 24px; }
-  .chips a { display: inline-flex; gap: 8px; align-items: baseline; font: 13px var(--mono); padding: 8px 11px; border: 1px solid var(--concrete); color: #c7cbd1;
-    text-decoration: none; transition: border-color 0.2s, color 0.2s; }
-  .chips a:hover { border-color: var(--titanium); color: var(--titanium); }
-  .chips span { color: #7d8390; font-size: 11px; }
+  .top {
+    padding-top: 48px;
+    padding-bottom: 56px;
+    border-bottom: 1px solid var(--titanium);
+  }
+  .crumbs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-size: 12px;
+    color: var(--steel);
+    margin-bottom: 56px;
+  }
+  .crumbs a {
+    color: var(--steel);
+    text-decoration: none;
+  }
+  .crumbs a:hover {
+    color: var(--titanium);
+  }
+  .crumbs span[aria-current] {
+    color: var(--titanium);
+  }
+  h1 {
+    font-size: clamp(56px, 10vw, 150px);
+    font-weight: 800;
+    letter-spacing: -0.055em;
+    line-height: 0.9;
+    margin-bottom: 28px;
+  }
+  .lead {
+    font-size: clamp(18px, 2vw, 24px);
+    line-height: 1.5;
+    color: #d1d5db;
+    max-width: 52ch;
+  }
+  .sh {
+    font: 500 12px var(--mono);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--steel);
+    padding: 56px 0 16px;
+    border-bottom: 1px solid var(--concrete);
+  }
+  .bars {
+    list-style: none;
+  }
+  .bars a {
+    display: grid;
+    grid-template-columns: minmax(0, 260px) minmax(0, 1fr) 48px;
+    gap: 24px;
+    align-items: center;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--concrete);
+    text-decoration: none;
+  }
+  .bn {
+    font-weight: 700;
+    font-size: 17px;
+    letter-spacing: -0.01em;
+    transition: color 0.2s;
+  }
+  .bb {
+    height: 6px;
+    background: var(--charcoal);
+  }
+  .bb i {
+    display: block;
+    height: 100%;
+    background: #3f3f46;
+    transition: background-color 0.25s;
+  }
+  .bc {
+    text-align: right;
+    font-size: 13px;
+    color: var(--steel);
+  }
+  .bars a:hover .bn {
+    color: var(--cobalt);
+  }
+  .bars a:hover .bb i {
+    background: var(--titanium);
+  }
+  .chips {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding-top: 24px;
+  }
+  .chips a {
+    display: inline-flex;
+    gap: 8px;
+    align-items: baseline;
+    font: 13px var(--mono);
+    padding: 8px 11px;
+    border: 1px solid var(--concrete);
+    color: #c7cbd1;
+    text-decoration: none;
+    transition:
+      border-color 0.2s,
+      color 0.2s;
+  }
+  .chips a:hover {
+    border-color: var(--titanium);
+    color: var(--titanium);
+  }
+  .chips span {
+    color: #7d8390;
+    font-size: 11px;
+  }
   @media (max-width: 860px) {
-    .top { padding-top: 28px; padding-bottom: 40px; }
-    .crumbs { margin-bottom: 32px; }
-    .bars a { grid-template-columns: minmax(0, 1fr) 40px; gap: 6px 16px; }
-    .bb { grid-column: 1 / -1; grid-row: 2; }
+    .top {
+      padding-top: 28px;
+      padding-bottom: 40px;
+    }
+    .crumbs {
+      margin-bottom: 32px;
+    }
+    .bars a {
+      grid-template-columns: minmax(0, 1fr) 40px;
+      gap: 6px 16px;
+    }
+    .bb {
+      grid-column: 1 / -1;
+      grid-row: 2;
+    }
   }
 </style>

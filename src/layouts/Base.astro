@@ -27,8 +27,16 @@ interface Props {
   markdown?: string;
 }
 const {
-  title, description, image = '/og.png', imageAlt = 'Hubbard Labs', noindex = false, ld = [], preloader = false,
-  pageType = 'WebPage', page = {}, markdown,
+  title,
+  description,
+  image = '/og.png',
+  imageAlt = 'Hubbard Labs',
+  noindex = false,
+  ld = [],
+  preloader = false,
+  pageType = 'WebPage',
+  page = {},
+  markdown,
 } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const ogImage = new URL(image, Astro.site);
@@ -58,8 +66,42 @@ const robots = noindex ? 'noindex, follow' : 'index, follow, max-snippet:-1, max
 // Analytics only on real production builds, never in `astro dev`.
 const ga = import.meta.env.PROD ? site.ga4 : null;
 // EEA, UK and Switzerland start with analytics storage denied (no cookies).
-const consentRegions = ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IS','IE','IT','LV','LI','LT','LU','MT','NL','NO','PL','PT','RO','SK','SI','ES','SE','GB','CH'];
+const consentRegions = [
+  'AT',
+  'BE',
+  'BG',
+  'HR',
+  'CY',
+  'CZ',
+  'DK',
+  'EE',
+  'FI',
+  'FR',
+  'DE',
+  'GR',
+  'HU',
+  'IS',
+  'IE',
+  'IT',
+  'LV',
+  'LI',
+  'LT',
+  'LU',
+  'MT',
+  'NL',
+  'NO',
+  'PL',
+  'PT',
+  'RO',
+  'SK',
+  'SI',
+  'ES',
+  'SE',
+  'GB',
+  'CH',
+];
 ---
+
 <!doctype html>
 <html lang="en" class="no-js">
   <head>
@@ -87,21 +129,27 @@ const consentRegions = ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','
     <link rel="alternate" type="application/rss+xml" title="Hubbard Labs: new projects" href="/feed.xml" />
     {markdown && <link rel="alternate" type="text/markdown" href={markdown} />}
     <script type="application/ld+json" set:html={graph} />
-    <script is:inline>document.documentElement.classList.remove('no-js');</script>
+    <script is:inline>
+      document.documentElement.classList.remove('no-js');
+    </script>
     <slot name="head" />
     {ga && (
       <>
         <link rel="preconnect" href="https://www.googletagmanager.com" />
         <script is:inline define:vars={{ ga, consentRegions }}>
           window.dataLayer = window.dataLayer || [];
-          function gtag() { dataLayer.push(arguments); }
+          function gtag() {
+            dataLayer.push(arguments);
+          }
           window.gtag = gtag;
           // Advertising is always off. Analytics cookies are on by default,
           // off in the EEA, UK and Switzerland, and off for any visitor whose
           // browser sends Global Privacy Control.
           var gpc = navigator.globalPrivacyControl === true;
           gtag('consent', 'default', {
-            ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied',
+            ad_storage: 'denied',
+            ad_user_data: 'denied',
+            ad_personalization: 'denied',
             analytics_storage: gpc ? 'denied' : 'granted',
           });
           gtag('consent', 'default', { analytics_storage: 'denied', region: consentRegions });
@@ -122,7 +170,9 @@ const consentRegions = ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','
           ['pointerdown', 'keydown', 'touchstart', 'scroll'].forEach(function (e) {
             addEventListener(e, load, { once: true, passive: true });
           });
-          addEventListener('load', function () { setTimeout(load, 3500); });
+          addEventListener('load', function () {
+            setTimeout(load, 3500);
+          });
         </script>
       </>
     )}
@@ -130,7 +180,9 @@ const consentRegions = ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','
   <body>
     {preloader && <Preloader />}
     <div class="grid-bg" aria-hidden="true"></div>
-    <a class="skip" href="#main">Skip to content</a>
+    <a class="skip" href="#main">
+      Skip to content
+    </a>
     <Header />
     <main id="main">
       <slot />
@@ -147,7 +199,7 @@ const consentRegions = ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','
             }
           }
         },
-        { rootMargin: '0px 0px -8% 0px', threshold: 0.08 }
+        { rootMargin: '0px 0px -8% 0px', threshold: 0.08 },
       );
       const gate: Promise<unknown> = (window as any).__hlExit ?? Promise.resolve();
       gate.then(() => document.querySelectorAll('[data-reveal]').forEach((el) => io.observe(el)));
@@ -161,13 +213,24 @@ const consentRegions = ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','
             else v.pause();
           }
         },
-        { threshold: 0.25 }
+        { threshold: 0.25 },
       );
       document.querySelectorAll<HTMLVideoElement>('video[data-autoplay]').forEach((v) => vio.observe(v));
     </script>
     <style>
-      .skip { position: absolute; left: -999px; top: 8px; z-index: 100; background: var(--titanium); color: var(--void); padding: 10px 14px; font: 600 13px var(--mono); }
-      .skip:focus { left: 8px; }
+      .skip {
+        position: absolute;
+        left: -999px;
+        top: 8px;
+        z-index: 100;
+        background: var(--titanium);
+        color: var(--void);
+        padding: 10px 14px;
+        font: 600 13px var(--mono);
+      }
+      .skip:focus {
+        left: 8px;
+      }
     </style>
   </body>
 </html>

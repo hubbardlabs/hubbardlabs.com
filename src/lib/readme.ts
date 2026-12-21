@@ -91,8 +91,14 @@ export function readmeNotes(repo: string, githubUrl: string, description = ''): 
       if (!kept.length && h.depth === 1) continue; // the README's title; the page has its own h1
       if (skipDepth && h.depth > skipDepth) continue;
       skipDepth = 0;
-      if (BOILERPLATE.test(strip(h.text))) { skipDepth = h.depth; continue; }
-      if (count >= SOFT_LIMIT) { truncated = true; break; }
+      if (BOILERPLATE.test(strip(h.text))) {
+        skipDepth = h.depth;
+        continue;
+      }
+      if (count >= SOFT_LIMIT) {
+        truncated = true;
+        break;
+      }
     } else if (skipDepth) continue;
 
     if (t.type === 'space' || t.type === 'hr' || t.type === 'html') continue;
@@ -102,11 +108,19 @@ export function readmeNotes(repo: string, githubUrl: string, description = ''): 
     if (t.type === 'blockquote' && !text) continue;
     if (!lead && (t.type === 'paragraph' || t.type === 'blockquote') && words(text) >= 8) lead = text;
     // The page already leads with the repo description; don't say it twice.
-    const norm = (x: string) => x.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
-    if (description && !kept.some((k) => k.type !== 'heading') && norm(text) && norm(description).startsWith(norm(text).slice(0, 60))) continue;
+    const norm = (x: string) =>
+      x
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, ' ')
+        .trim();
+    if (description && !kept.some((k) => k.type !== 'heading') && norm(text) && norm(description).startsWith(norm(text).slice(0, 60)))
+      continue;
     count += words(text);
     kept.push(t);
-    if (count >= HARD_LIMIT) { truncated = true; break; }
+    if (count >= HARD_LIMIT) {
+      truncated = true;
+      break;
+    }
   }
 
   if (!kept.length) return null;

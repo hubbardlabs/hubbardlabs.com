@@ -10,6 +10,7 @@ const blurbs: Record<string, string> = {
   '/legal/disclaimer/': 'Experimental software, no professional advice, and no affiliation with the projects we port.',
 };
 ---
+
 <Legal
   title="Legal"
   path="/legal/"
@@ -22,22 +23,66 @@ const blurbs: Record<string, string> = {
         <a href={l.href}>
           <span class="t">{l.title}</span>
           <span class="d">{blurbs[l.href]}</span>
-          <span class="ar" aria-hidden="true">→</span>
+          <span class="ar" aria-hidden="true">
+            →
+          </span>
         </a>
       </li>
     ))}
   </ul>
-  <p class="note">For anything these pages don't answer, email <a href={`mailto:${legal.email}`}>{legal.email}</a>.</p>
+  <p class="note">
+    For anything these pages don't answer, email <a href={`mailto:${legal.email}`}>{legal.email}</a>.
+  </p>
 </Legal>
 
 <style>
-  .cards { list-style: none; padding: 0; display: grid; gap: 12px; }
-  .cards a { display: grid; grid-template-columns: minmax(0, 1fr) 24px; gap: 6px 16px; padding: 20px 22px; background: var(--charcoal);
-    border: 1px solid var(--concrete); border-top: 2px solid var(--concrete); text-decoration: none; transition: border-top-color 0.25s; }
-  .cards a:hover { border-top-color: var(--titanium); }
-  .t { font-family: var(--sans, inherit); font-weight: 800; font-size: 20px; letter-spacing: -0.02em; color: var(--titanium); }
-  .d { grid-column: 1; color: #c7cbd1; font-size: 15px; line-height: 1.55; }
-  .ar { grid-column: 2; grid-row: 1 / span 2; align-self: center; color: var(--steel); transition: transform 0.3s var(--ease), color 0.2s; }
-  .cards a:hover .ar { transform: translateX(5px); color: var(--cobalt); }
-  .note { margin-top: 28px; }
+  .cards {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: 12px;
+  }
+  .cards a {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 24px;
+    gap: 6px 16px;
+    padding: 20px 22px;
+    background: var(--charcoal);
+    border: 1px solid var(--concrete);
+    border-top: 2px solid var(--concrete);
+    text-decoration: none;
+    transition: border-top-color 0.25s;
+  }
+  .cards a:hover {
+    border-top-color: var(--titanium);
+  }
+  .t {
+    font-family: var(--sans, inherit);
+    font-weight: 800;
+    font-size: 20px;
+    letter-spacing: -0.02em;
+    color: var(--titanium);
+  }
+  .d {
+    grid-column: 1;
+    color: #c7cbd1;
+    font-size: 15px;
+    line-height: 1.55;
+  }
+  .ar {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    align-self: center;
+    color: var(--steel);
+    transition:
+      transform 0.3s var(--ease),
+      color 0.2s;
+  }
+  .cards a:hover .ar {
+    transform: translateX(5px);
+    color: var(--cobalt);
+  }
+  .note {
+    margin-top: 28px;
+  }
 </style>

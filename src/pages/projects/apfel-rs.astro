@@ -15,7 +15,14 @@ const install = [
   { id: 'run', label: 'first run', cmd: 'apfel "Explain Rust zero-cost abstractions"' },
 ];
 
-const marquee = ['2.30 MB binary', '50,779 req/s on MLX', 'no network calls', 'OpenAI + Ollama APIs', 'MCP over stdio', '131K context on MLX'];
+const marquee = [
+  '2.30 MB binary',
+  '50,779 req/s on MLX',
+  'no network calls',
+  'OpenAI + Ollama APIs',
+  'MCP over stdio',
+  '131K context on MLX',
+];
 
 const bigNums = [
   { v: 2.3, d: 2, u: 'MB', l: 'release binary', was: '20.75 MB in Swift apfel' },
@@ -36,27 +43,71 @@ const table = [
 ];
 
 const features = [
-  { t: 'Structured output', d: 'Hand it a JSON Schema and get JSON back. $defs references resolve per RFC 6901, with up to two repair retries.', c: 'apfel --schema contact.json -f email.txt "Extract the sender"' },
-  { t: 'Batch pipelines', d: 'Stream JSONL through it. Every line gets a fresh session, so one record never leaks into the next.', c: 'cat data.jsonl | apfel --batch | jq' },
-  { t: 'MCP tools', d: 'Attach Model Context Protocol servers over stdio. Tools are discovered automatically and subprocesses run with a scrubbed environment.', c: 'apfel --mcp-config mcp.json "What changed today?"' },
-  { t: 'Vision', d: 'Pass an image and Apple Vision handles OCR and labeling before the model sees it.', c: 'apfel --image receipt.png "Total and date?"' },
-  { t: 'Context strategies', d: 'Five ways to fit a long conversation into the window: sliding-window, newest-first, oldest-first, summarize and strict.', c: null },
-  { t: 'Exit codes you can script', d: '--code exits 7 when no code block comes back. --require-complete exits 8 when the answer was truncated.', c: 'apfel --code "Write fizzbuzz in Rust"; echo $?' },
-  { t: 'Hardened server', d: 'DNS-rebinding and CSRF protection, Origin header checks and constant-time bearer token comparison.', c: null },
+  {
+    t: 'Structured output',
+    d: 'Hand it a JSON Schema and get JSON back. $defs references resolve per RFC 6901, with up to two repair retries.',
+    c: 'apfel --schema contact.json -f email.txt "Extract the sender"',
+  },
+  {
+    t: 'Batch pipelines',
+    d: 'Stream JSONL through it. Every line gets a fresh session, so one record never leaks into the next.',
+    c: 'cat data.jsonl | apfel --batch | jq',
+  },
+  {
+    t: 'MCP tools',
+    d: 'Attach Model Context Protocol servers over stdio. Tools are discovered automatically and subprocesses run with a scrubbed environment.',
+    c: 'apfel --mcp-config mcp.json "What changed today?"',
+  },
+  {
+    t: 'Vision',
+    d: 'Pass an image and Apple Vision handles OCR and labeling before the model sees it.',
+    c: 'apfel --image receipt.png "Total and date?"',
+  },
+  {
+    t: 'Context strategies',
+    d: 'Five ways to fit a long conversation into the window: sliding-window, newest-first, oldest-first, summarize and strict.',
+    c: null,
+  },
+  {
+    t: 'Exit codes you can script',
+    d: '--code exits 7 when no code block comes back. --require-complete exits 8 when the answer was truncated.',
+    c: 'apfel --code "Write fizzbuzz in Rust"; echo $?',
+  },
+  {
+    t: 'Hardened server',
+    d: 'DNS-rebinding and CSRF protection, Origin header checks and constant-time bearer token comparison.',
+    c: null,
+  },
   { t: 'LoRA adapters', d: 'Load a fine-tuned adapter on top of the on-device model.', c: 'apfel --adapter ./my-adapter "…"' },
 ];
 
 const flags = [
-  ['<PROMPT>', 'One-shot prompt'], ['--stream', 'Stream tokens as they arrive'], ['-f, --file <PATH>', 'Text, PDF or image input'],
-  ['--chat', 'REPL with /info and /clear'], ['--serve, --port', 'Run the local HTTP daemon'], ['--engine mlx, -m', 'Use MLX open weights'],
-  ['--schema <path|json>', 'JSON Schema output'], ['--batch', 'JSONL in, JSONL out'], ['--mcp-server, --mcp-config', 'Attach MCP tools'],
-  ['--image <PATH>', 'Vision OCR and labels'], ['--max-tokens, --stop', 'Bound the answer'], ['--count-tokens, --benchmark', 'Measure'],
-  ['--adapter <PATH>', 'Load a LoRA adapter'], ['--install-completions', 'Shell completions'],
+  ['<PROMPT>', 'One-shot prompt'],
+  ['--stream', 'Stream tokens as they arrive'],
+  ['-f, --file <PATH>', 'Text, PDF or image input'],
+  ['--chat', 'REPL with /info and /clear'],
+  ['--serve, --port', 'Run the local HTTP daemon'],
+  ['--engine mlx, -m', 'Use MLX open weights'],
+  ['--schema <path|json>', 'JSON Schema output'],
+  ['--batch', 'JSONL in, JSONL out'],
+  ['--mcp-server, --mcp-config', 'Attach MCP tools'],
+  ['--image <PATH>', 'Vision OCR and labels'],
+  ['--max-tokens, --stop', 'Bound the answer'],
+  ['--count-tokens, --benchmark', 'Measure'],
+  ['--adapter <PATH>', 'Load a LoRA adapter'],
+  ['--install-completions', 'Shell completions'],
 ];
 
 const exits = [
-  ['0', 'success'], ['1', 'runtime error'], ['2', 'usage error'], ['3', 'guardrail triggered'], ['4', 'context overflow (strict)'],
-  ['5', 'model unavailable'], ['6', 'rate limited'], ['7', 'no code returned (--code)'], ['8', 'truncated (--require-complete)'],
+  ['0', 'success'],
+  ['1', 'runtime error'],
+  ['2', 'usage error'],
+  ['3', 'guardrail triggered'],
+  ['4', 'context overflow (strict)'],
+  ['5', 'model unavailable'],
+  ['6', 'rate limited'],
+  ['7', 'no code returned (--code)'],
+  ['8', 'truncated (--require-complete)'],
 ];
 
 const links = [
@@ -87,8 +138,10 @@ reply = client.chat.completions.create(
 )
 print(reply.choices[0].message.content)`;
 const name = 'apfel-rs';
-const desc = "apfel-rs is a native Rust CLI and local server for Apple's on-device FoundationModels: a 2.3 MB binary with OpenAI- and Ollama-compatible APIs.";
+const desc =
+  "apfel-rs is a native Rust CLI and local server for Apple's on-device FoundationModels: a 2.3 MB binary with OpenAI- and Ollama-compatible APIs.";
 ---
+
 <Base
   title="apfel-rs: Apple's on-device AI in native Rust | Hubbard Labs"
   description={desc}
@@ -100,41 +153,83 @@ const desc = "apfel-rs is a native Rust CLI and local server for Apple's on-devi
   markdown="/projects/apfel-rs.md"
 >
   <link slot="head" rel="preload" as="image" href="/media/apfel-rs/apfel-hero.webp" fetchpriority="high" />
-  <div class="progress" aria-hidden="true"><span id="prog"></span></div>
+  <div class="progress" aria-hidden="true">
+    <span id="prog"></span>
+  </div>
 
   <!-- HERO -->
   <section class="hero">
     <div class="wrap">
       <nav class="crumbs mono" aria-label="Breadcrumb">
-        <a href="/projects/">Projects</a><span>/</span><a href={lineUrl(shelf.id)}>{shelf.title}</a><span>/</span><span aria-current="page">apfel-rs</span>
+        <a href="/projects/">Projects</a>
+        <span>/</span>
+        <a href={lineUrl(shelf.id)}>{shelf.title}</a>
+        <span>/</span>
+        <span aria-current="page">apfel-rs</span>
       </nav>
-      <p class="pill"><span class="pulse"></span>Beta · v0.1.2 · still cooking</p>
-      <h1 class="split" aria-label={name}>{[...name].map((ch, k) => <span aria-hidden="true" style={`--i:${k}`}>{ch}</span>)}</h1>
+      <p class="pill">
+        <span class="pulse"></span>Beta · v0.1.2 · still cooking
+      </p>
+      <h1 class="split" aria-label={name}>
+        {[...name].map((ch, k) => (
+          <span aria-hidden="true" style={`--i:${k}`}>
+            {ch}
+          </span>
+        ))}
+      </h1>
       <div class="hero-grid">
         <div>
-          <p class="tag" data-reveal>The free AI already on your Mac, in native Rust.</p>
-          <p class="lead" data-reveal style="--d:.08s">A CLI and local daemon for Apple's on-device FoundationModels. One small binary, OpenAI- and Ollama-compatible APIs, and the model never leaves your machine.</p>
+          <p class="tag" data-reveal>
+            The free AI already on your Mac, in native Rust.
+          </p>
+          <p class="lead" data-reveal style="--d: 0.08s">
+            A CLI and local daemon for Apple's on-device FoundationModels. One small binary, OpenAI- and Ollama-compatible APIs, and the
+            model never leaves your machine.
+          </p>
         </div>
         <div class="hero-copy">
-          <div class="install" data-reveal style="--d:.16s">
+          <div class="install" data-reveal style="--d: 0.16s">
             <div class="itabs" role="tablist" aria-label="Install">
               {install.map((x, k) => (
-                <button role="tab" class:list={['itab', { on: k === 0 }]} aria-selected={k === 0 ? 'true' : 'false'} data-cmd={x.cmd}>{x.label}</button>
+                <button role="tab" class:list={['itab', { on: k === 0 }]} aria-selected={k === 0 ? 'true' : 'false'} data-cmd={x.cmd}>
+                  {x.label}
+                </button>
               ))}
             </div>
             <div class="icmd">
-              <code><span class="ps">$</span> <span id="cmd">{install[0].cmd}</span></code>
-              <button class="copy" id="copy" type="button" aria-label="Copy command">Copy</button>
+              <code>
+                <span class="ps">$</span> <span id="cmd">{install[0].cmd}</span>
+              </code>
+              <button class="copy" id="copy" type="button" aria-label="Copy command">
+                Copy
+              </button>
             </div>
           </div>
-          <p class="req mono" data-reveal style="--d:.22s">Apple Silicon (M1+) · macOS 26+ · Apple Intelligence on</p>
+          <p class="req mono" data-reveal style="--d: 0.22s">
+            Apple Silicon (M1+) · macOS 26+ · Apple Intelligence on
+          </p>
         </div>
       </div>
     </div>
     <div class="stage">
       <div class="frame" id="frame">
-        <div class="fbar"><i></i><i></i><i></i><span class="mono">apfel-rs // hero.mp4 · rendered with rastercut</span></div>
-        <video autoplay muted loop playsinline preload="auto" poster="/media/apfel-rs/apfel-hero.webp" width="1920" height="1080" id="herovid">
+        <div class="fbar">
+          <i></i>
+          <i></i>
+          <i></i>
+          <span class="mono">apfel-rs // hero.mp4 · rendered with rastercut</span>
+        </div>
+        <video
+          autoplay
+          muted
+          loop
+          playsinline
+          preload="auto"
+          poster="/media/apfel-rs/apfel-hero.webp"
+          width="1920"
+          height="1080"
+          id="herovid"
+        >
           <source src="/media/apfel-rs/apfel-hero.mp4" type="video/mp4" />
         </video>
       </div>
@@ -145,43 +240,89 @@ const desc = "apfel-rs is a native Rust CLI and local server for Apple's on-devi
   <div class="mq">
     <p class="sr-only">{marquee.join(', ')}</p>
     <div class="mq-run" aria-hidden="true">
-      {[0, 1].map(() => <div class="mq-set">{marquee.map((m) => <span>{m}<b>✕</b></span>)}</div>)}
+      {[0, 1].map(() => (
+        <div class="mq-set">
+          {marquee.map((m) => (
+            <span>
+              {m}
+              <b>✕</b>
+            </span>
+          ))}
+        </div>
+      ))}
     </div>
   </div>
 
   <!-- WHY -->
   <section class="wrap why" aria-labelledby="why-h">
-    <h2 id="why-h" class="sec" data-reveal><span class="sn mono">01 //</span>Why it exists</h2>
+    <h2 id="why-h" class="sec" data-reveal>
+      <span class="sn mono">01 //</span>Why it exists
+    </h2>
     <div class="why-grid">
-      <div data-reveal><p class="wn mono">A</p><h3>Already on your Mac</h3><p>Apple ships a capable language model with macOS. apfel-rs puts it on the command line and on localhost, and the default engine has no weights to download.</p></div>
-      <div data-reveal style="--d:.08s"><p class="wn mono">B</p><h3>Rewritten in Rust</h3><p>A Rust reimplementation of the Swift <a href="https://github.com/Arthur-Ficial/apfel">apfel</a>. The server moved to axum and tokio, and the release binary went from 20.75 MB to 2.30 MB.</p></div>
-      <div data-reveal style="--d:.16s"><p class="wn mono">C</p><h3>Private by default</h3><p>Inference runs on the device: no network calls and no telemetry. The daemon listens on 127.0.0.1 only.</p></div>
+      <div data-reveal>
+        <p class="wn mono">A</p>
+        <h3>Already on your Mac</h3>
+        <p>
+          Apple ships a capable language model with macOS. apfel-rs puts it on the command line and on localhost, and the default engine has
+          no weights to download.
+        </p>
+      </div>
+      <div data-reveal style="--d: 0.08s">
+        <p class="wn mono">B</p>
+        <h3>Rewritten in Rust</h3>
+        <p>
+          A Rust reimplementation of the Swift <a href="https://github.com/Arthur-Ficial/apfel">apfel</a>. The server moved to axum and
+          tokio, and the release binary went from 20.75 MB to 2.30 MB.
+        </p>
+      </div>
+      <div data-reveal style="--d: 0.16s">
+        <p class="wn mono">C</p>
+        <h3>Private by default</h3>
+        <p>Inference runs on the device: no network calls and no telemetry. The daemon listens on 127.0.0.1 only.</p>
+      </div>
     </div>
   </section>
 
   <!-- ARCHITECTURE -->
   <section class="wrap arch" aria-labelledby="arch-h">
-    <h2 id="arch-h" class="sec" data-reveal><span class="sn mono">02 //</span>Two engines, one binary</h2>
+    <h2 id="arch-h" class="sec" data-reveal>
+      <span class="sn mono">02 //</span>Two engines, one binary
+    </h2>
     <div class="arch-grid">
       <figure class="vid" data-reveal>
         <video data-autoplay muted loop playsinline preload="none" poster="/media/apfel-rs/apfel-arch.webp" width="1920" height="1080">
           <source src="/media/apfel-rs/apfel-arch.mp4" type="video/mp4" />
         </video>
-        <figcaption class="mono">Requests enter through the CLI or axum, pass through the Rust core and a Swift C-ABI bridge, then run on the Neural Engine or the Metal GPU.</figcaption>
+        <figcaption class="mono">
+          Requests enter through the CLI or axum, pass through the Rust core and a Swift C-ABI bridge, then run on the Neural Engine or the
+          Metal GPU.
+        </figcaption>
       </figure>
       <div class="engines">
         <div class="eng" data-reveal>
-          <p class="label"><b>Default</b> · Apple Neural Engine</p>
+          <p class="label">
+            <b>Default</b> · Apple Neural Engine
+          </p>
           <h3>FoundationModels</h3>
           <p>Apple's on-device model, with P-core priority. Nothing to download.</p>
-          <p class="ctx"><span class="mono">context</span><strong>4,096–8,192</strong><span class="mono">tokens</span></p>
+          <p class="ctx">
+            <span class="mono">context</span>
+            <strong>4,096–8,192</strong>
+            <span class="mono">tokens</span>
+          </p>
           <pre><code>apfel "Summarize this diff" -f change.patch</code></pre>
         </div>
-        <div class="eng" data-reveal style="--d:.08s">
-          <p class="label"><b>--engine mlx</b> · Metal GPU</p>
+        <div class="eng" data-reveal style="--d: 0.08s">
+          <p class="label">
+            <b>--engine mlx</b> · Metal GPU
+          </p>
           <h3>MLX open weights</h3>
           <p>Any Hugging Face or local MLX model, through Apple's MLX.</p>
-          <p class="ctx"><span class="mono">context</span><strong>32,768–131,072</strong><span class="mono">tokens</span></p>
+          <p class="ctx">
+            <span class="mono">context</span>
+            <strong>32,768–131,072</strong>
+            <span class="mono">tokens</span>
+          </p>
           <pre><code>apfel --engine mlx \
   -m mlx-community/Qwen2.5-Coder-7B-Instruct-4bit \
   "Write an async worker pool"</code></pre>
@@ -192,34 +333,62 @@ const desc = "apfel-rs is a native Rust CLI and local server for Apple's on-devi
 
   <!-- API -->
   <section class="wrap api" aria-labelledby="api-h">
-    <h2 id="api-h" class="sec" data-reveal><span class="sn mono">03 //</span>Speaks the APIs your tools already use</h2>
+    <h2 id="api-h" class="sec" data-reveal>
+      <span class="sn mono">03 //</span>Speaks the APIs your tools already use
+    </h2>
     <div class="api-grid">
       <div data-reveal>
-        <p class="api-lead">Point any OpenAI client at <code class="ic">http://127.0.0.1:8080/v1</code>. Any string works as the API key. Ollama clients work too.</p>
+        <p class="api-lead">
+          Point any OpenAI client at <code class="ic">http://127.0.0.1:8080/v1</code>. Any string works as the API key. Ollama clients work
+          too.
+        </p>
         <div class="routes">
           <p class="label">OpenAI-compatible</p>
           <ul>
-            <li><span>POST</span>/v1/chat/completions<em>SSE</em></li>
-            <li><span>POST</span>/v1/responses</li>
-            <li><span>GET</span>/v1/models</li>
-            <li><span>GET</span>/health</li>
+            <li>
+              <span>POST</span>/v1/chat/completions<em>SSE</em>
+            </li>
+            <li>
+              <span>POST</span>/v1/responses
+            </li>
+            <li>
+              <span>GET</span>/v1/models
+            </li>
+            <li>
+              <span>GET</span>/health
+            </li>
           </ul>
           <p class="label">Ollama-compatible</p>
           <ul>
-            <li><span>POST</span>/api/chat<em>NDJSON</em></li>
-            <li><span>POST</span>/api/generate<em>NDJSON</em></li>
-            <li><span>GET</span>/api/version · /api/show · /api/ps</li>
+            <li>
+              <span>POST</span>/api/chat<em>NDJSON</em>
+            </li>
+            <li>
+              <span>POST</span>/api/generate<em>NDJSON</em>
+            </li>
+            <li>
+              <span>GET</span>/api/version · /api/show · /api/ps
+            </li>
           </ul>
         </div>
-        <p class="hint mono">Homebrew's service runs the daemon at login on 127.0.0.1:32185. <code class="ic">apfel --serve --port 8080</code> picks the port yourself.</p>
+        <p class="hint mono">
+          Homebrew's service runs the daemon at login on 127.0.0.1:32185. <code class="ic">apfel --serve --port 8080</code> picks the port
+          yourself.
+        </p>
       </div>
-      <div class="code" data-reveal style="--d:.08s">
+      <div class="code" data-reveal style="--d: 0.08s">
         <div class="ctabs">
           <div class="ctl" role="tablist" aria-label="Example">
-            <button role="tab" class="ctab on" aria-selected="true" data-p="curl">curl</button>
-            <button role="tab" class="ctab" aria-selected="false" data-p="py">Python · openai</button>
+            <button role="tab" class="ctab on" aria-selected="true" data-p="curl">
+              curl
+            </button>
+            <button role="tab" class="ctab" aria-selected="false" data-p="py">
+              Python · openai
+            </button>
           </div>
-          <button class="copy2" type="button" data-copy>Copy</button>
+          <button class="copy2" type="button" data-copy>
+            Copy
+          </button>
         </div>
         <pre class="cp" data-pane="curl"><code>{curl}</code></pre>
         <pre class="cp" data-pane="py" hidden><code>{py}</code></pre>
@@ -230,11 +399,18 @@ const desc = "apfel-rs is a native Rust CLI and local server for Apple's on-devi
   <!-- BENCHMARKS -->
   <section class="bench" aria-labelledby="bench-h">
     <div class="wrap">
-      <h2 id="bench-h" class="sec" data-reveal><span class="sn mono">04 //</span>Small, fast and steady</h2>
+      <h2 id="bench-h" class="sec" data-reveal>
+        <span class="sn mono">04 //</span>Small, fast and steady
+      </h2>
       <div class="nums">
         {bigNums.map((n, k) => (
           <div class="num" data-reveal style={`--d:${k * 0.06}s`}>
-            <p class="nv"><span data-to={n.v} data-dec={n.d}>{n.v.toLocaleString('en-US', { minimumFractionDigits: n.d })}</span><small>{n.u}</small></p>
+            <p class="nv">
+              <span data-to={n.v} data-dec={n.d}>
+                {n.v.toLocaleString('en-US', { minimumFractionDigits: n.d })}
+              </span>
+              <small>{n.u}</small>
+            </p>
             <p class="nl">{n.l}</p>
             <p class="nw mono">was {n.was}</p>
           </div>
@@ -246,20 +422,42 @@ const desc = "apfel-rs is a native Rust CLI and local server for Apple's on-devi
             <source src="/media/apfel-rs/apfel-bench.mp4" type="video/mp4" />
           </video>
         </figure>
-        <div class="tbl scroll" data-reveal style="--d:.08s">
+        <div class="tbl scroll" data-reveal style="--d: 0.08s">
           <table>
-            <thead><tr><th scope="col">Metric</th><th scope="col">Swift apfel</th><th scope="col">apfel-rs</th><th scope="col">apfel-rs · MLX</th></tr></thead>
-            <tbody>{table.map((r) => <tr><th scope="row">{r[0]}</th><td data-l="Swift apfel">{r[1]}</td><td data-l="apfel-rs">{r[2]}</td><td data-l="+ MLX">{r[3]}</td></tr>)}</tbody>
+            <thead>
+              <tr>
+                <th scope="col">Metric</th>
+                <th scope="col">Swift apfel</th>
+                <th scope="col">apfel-rs</th>
+                <th scope="col">apfel-rs · MLX</th>
+              </tr>
+            </thead>
+            <tbody>
+              {table.map((r) => (
+                <tr>
+                  <th scope="row">{r[0]}</th>
+                  <td data-l="Swift apfel">{r[1]}</td>
+                  <td data-l="apfel-rs">{r[2]}</td>
+                  <td data-l="+ MLX">{r[3]}</td>
+                </tr>
+              ))}
+            </tbody>
           </table>
         </div>
       </div>
-      <p class="fine mono">Numbers are author-reported from <a href="https://github.com/bhubbard/apfel-rs/blob/main/BENCHMARKS.md">BENCHMARKS.md</a>. Generation speed is about the same either way (34.4 tok/s in Rust vs 35.9 in Swift): the model is the bottleneck, so the gains are in the server, memory and preflight.</p>
+      <p class="fine mono">
+        Numbers are author-reported from <a href="https://github.com/bhubbard/apfel-rs/blob/main/BENCHMARKS.md">BENCHMARKS.md</a>.
+        Generation speed is about the same either way (34.4 tok/s in Rust vs 35.9 in Swift): the model is the bottleneck, so the gains are
+        in the server, memory and preflight.
+      </p>
     </div>
   </section>
 
   <!-- FEATURES -->
   <section class="wrap feats" aria-labelledby="feats-h">
-    <h2 id="feats-h" class="sec" data-reveal><span class="sn mono">05 //</span>Built for pipelines</h2>
+    <h2 id="feats-h" class="sec" data-reveal>
+      <span class="sn mono">05 //</span>Built for pipelines
+    </h2>
     <ul class="fgrid">
       {features.map((f, k) => (
         <li data-reveal style={`--d:${(k % 4) * 0.05}s`}>
@@ -273,15 +471,31 @@ const desc = "apfel-rs is a native Rust CLI and local server for Apple's on-devi
 
   <!-- REFERENCE -->
   <section class="wrap ref" aria-labelledby="ref-h">
-    <h2 id="ref-h" class="sec" data-reveal><span class="sn mono">06 //</span>Reference</h2>
+    <h2 id="ref-h" class="sec" data-reveal>
+      <span class="sn mono">06 //</span>Reference
+    </h2>
     <div class="ref-grid">
       <div data-reveal>
         <p class="label">Flags</p>
-        <dl class="flags">{flags.map(([f, d]) => <div><dt>{f}</dt><dd>{d}</dd></div>)}</dl>
+        <dl class="flags">
+          {flags.map(([f, d]) => (
+            <div>
+              <dt>{f}</dt>
+              <dd>{d}</dd>
+            </div>
+          ))}
+        </dl>
       </div>
-      <div data-reveal style="--d:.08s">
+      <div data-reveal style="--d: 0.08s">
         <p class="label">Exit codes</p>
-        <dl class="exits">{exits.map(([c, d]) => <div><dt>{c}</dt><dd>{d}</dd></div>)}</dl>
+        <dl class="exits">
+          {exits.map(([c, d]) => (
+            <div>
+              <dt>{c}</dt>
+              <dd>{d}</dd>
+            </div>
+          ))}
+        </dl>
       </div>
     </div>
   </section>
@@ -289,207 +503,901 @@ const desc = "apfel-rs is a native Rust CLI and local server for Apple's on-devi
   <!-- STATUS + GET IT -->
   <section class="wrap end">
     <div class="status" data-reveal>
-      <p class="pill"><span class="pulse"></span>Lab status</p>
+      <p class="pill">
+        <span class="pulse"></span>Lab status
+      </p>
       <h2>Beta, and still cooking.</h2>
-      <p>apfel-rs works today, but it is a lab project. Flags and defaults can change between releases, and the benchmark figures are the author's own. If something breaks, open an issue on GitHub.</p>
-      <p class="mono small">Last push {fmtDate(repo.pushedAt)} · {repo.license} license · Rust</p>
+      <p>
+        apfel-rs works today, but it is a lab project. Flags and defaults can change between releases, and the benchmark figures are the
+        author's own. If something breaks, open an issue on GitHub.
+      </p>
+      <p class="mono small">
+        Last push {fmtDate(repo.pushedAt)} · {repo.license} license · Rust
+      </p>
     </div>
-    <div class="get" data-reveal style="--d:.08s">
+    <div class="get" data-reveal style="--d: 0.08s">
       <p class="label">Get it</p>
-      <ul>{links.map((x) => <li><a href={x.h}><span>{x.l}</span><span aria-hidden="true">↗</span></a></li>)}</ul>
+      <ul>
+        {links.map((x) => (
+          <li>
+            <a href={x.h}>
+              <span>{x.l}</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+          </li>
+        ))}
+      </ul>
     </div>
   </section>
 
   <nav class="wrap pn" aria-label="Previous and next on this bench">
-    <a href={`/projects/${prev.name}/`}><span class="label">← Previous on {shelf.title}</span><span class="mono">{prev.title}</span></a>
-    <a href={`/projects/${next.name}/`} class="nx"><span class="label">Next →</span><span class="mono">{next.title}</span></a>
+    <a href={`/projects/${prev.name}/`}>
+      <span class="label">← Previous on {shelf.title}</span>
+      <span class="mono">{prev.title}</span>
+    </a>
+    <a href={`/projects/${next.name}/`} class="nx">
+      <span class="label">Next →</span>
+      <span class="mono">{next.title}</span>
+    </a>
   </nav>
 </Base>
 
 <style>
-  .progress { position: fixed; top: 68px; left: 0; right: 0; height: 2px; z-index: 49; pointer-events: none; }
-  .progress span { display: block; height: 100%; background: var(--cobalt); transform-origin: left; transform: scaleX(0); }
+  .progress {
+    position: fixed;
+    top: 68px;
+    left: 0;
+    right: 0;
+    height: 2px;
+    z-index: 49;
+    pointer-events: none;
+  }
+  .progress span {
+    display: block;
+    height: 100%;
+    background: var(--cobalt);
+    transform-origin: left;
+    transform: scaleX(0);
+  }
 
-  .hero { overflow: hidden; }
-  .crumbs { display: flex; flex-wrap: wrap; gap: 10px; font-size: 12px; color: var(--steel); padding-top: 40px; margin-bottom: 48px; }
-  .crumbs a { color: var(--steel); text-decoration: none; }
-  .crumbs a:hover { color: var(--titanium); }
-  .crumbs span[aria-current] { color: var(--titanium); }
-  .hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 56px; align-items: end; margin-top: 40px; }
-  h1 { font: 800 clamp(64px, 15vw, 232px)/0.85 var(--mono); letter-spacing: -0.075em; margin: 26px 0 0 -0.04em; white-space: nowrap; }
-  .split span { display: inline-block; animation: rise 1.1s var(--ease) both; animation-delay: calc(var(--i) * 45ms + 120ms); }
-  @keyframes rise { from { transform: translateY(0.6em) rotate(6deg); opacity: 0; filter: blur(8px); } to { transform: none; opacity: 1; filter: none; } }
-  .tag { font-size: clamp(22px, 2.3vw, 30px); font-weight: 800; letter-spacing: -0.03em; line-height: 1.15; }
-  .lead { margin-top: 14px; color: #c7cbd1; font-size: 17px; line-height: 1.6; max-width: 46ch; }
-  .install { border: 1px solid var(--concrete); background: var(--charcoal); }
-  .itabs { display: flex; border-bottom: 1px solid var(--concrete); }
-  .itab { height: 40px; padding: 0 16px; background: none; border: 0; border-right: 1px solid var(--concrete); color: var(--steel); font: 500 12px var(--mono); cursor: pointer; }
-  .itab.on { color: var(--titanium); box-shadow: inset 0 -2px 0 var(--cobalt); }
-  .icmd { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 16px; }
-  .icmd code { font-size: 14px; overflow-x: auto; white-space: nowrap; }
-  .ps { color: var(--cobalt); }
-  .copy, .copy2 { flex: none; height: 32px; padding: 0 12px; border: 1px solid var(--concrete); background: var(--void); color: var(--titanium); font: 500 11px var(--mono); cursor: pointer; letter-spacing: 0.06em; text-transform: uppercase; }
-  .copy:hover, .copy2:hover { border-color: var(--titanium); }
-  .req { margin-top: 14px; font-size: 12px; color: var(--steel); }
+  .hero {
+    overflow: hidden;
+  }
+  .crumbs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-size: 12px;
+    color: var(--steel);
+    padding-top: 40px;
+    margin-bottom: 48px;
+  }
+  .crumbs a {
+    color: var(--steel);
+    text-decoration: none;
+  }
+  .crumbs a:hover {
+    color: var(--titanium);
+  }
+  .crumbs span[aria-current] {
+    color: var(--titanium);
+  }
+  .hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 56px;
+    align-items: end;
+    margin-top: 40px;
+  }
+  h1 {
+    font: 800 clamp(64px, 15vw, 232px)/0.85 var(--mono);
+    letter-spacing: -0.075em;
+    margin: 26px 0 0 -0.04em;
+    white-space: nowrap;
+  }
+  .split span {
+    display: inline-block;
+    animation: rise 1.1s var(--ease) both;
+    animation-delay: calc(var(--i) * 45ms + 120ms);
+  }
+  @keyframes rise {
+    from {
+      transform: translateY(0.6em) rotate(6deg);
+      opacity: 0;
+      filter: blur(8px);
+    }
+    to {
+      transform: none;
+      opacity: 1;
+      filter: none;
+    }
+  }
+  .tag {
+    font-size: clamp(22px, 2.3vw, 30px);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.15;
+  }
+  .lead {
+    margin-top: 14px;
+    color: #c7cbd1;
+    font-size: 17px;
+    line-height: 1.6;
+    max-width: 46ch;
+  }
+  .install {
+    border: 1px solid var(--concrete);
+    background: var(--charcoal);
+  }
+  .itabs {
+    display: flex;
+    border-bottom: 1px solid var(--concrete);
+  }
+  .itab {
+    height: 40px;
+    padding: 0 16px;
+    background: none;
+    border: 0;
+    border-right: 1px solid var(--concrete);
+    color: var(--steel);
+    font: 500 12px var(--mono);
+    cursor: pointer;
+  }
+  .itab.on {
+    color: var(--titanium);
+    box-shadow: inset 0 -2px 0 var(--cobalt);
+  }
+  .icmd {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 16px;
+  }
+  .icmd code {
+    font-size: 14px;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+  .ps {
+    color: var(--cobalt);
+  }
+  .copy,
+  .copy2 {
+    flex: none;
+    height: 32px;
+    padding: 0 12px;
+    border: 1px solid var(--concrete);
+    background: var(--void);
+    color: var(--titanium);
+    font: 500 11px var(--mono);
+    cursor: pointer;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .copy:hover,
+  .copy2:hover {
+    border-color: var(--titanium);
+  }
+  .req {
+    margin-top: 14px;
+    font-size: 12px;
+    color: var(--steel);
+  }
 
-  .stage { perspective: 1800px; padding: 64px var(--gutter) 0; max-width: calc(var(--max) + 120px); margin: 0 auto; }
-  .frame { --rx: 0deg; --sc: 1; transform: rotateX(var(--rx)) scale(var(--sc)); transform-origin: 50% 0; border: 1px solid var(--concrete);
-    background: var(--charcoal); box-shadow: 0 60px 120px -40px rgba(96, 165, 250, 0.22), 0 30px 60px -30px #000; will-change: transform; }
-  .fbar { height: 40px; display: flex; align-items: center; gap: 8px; padding: 0 14px; border-bottom: 1px solid var(--concrete); }
-  .fbar i { width: 10px; height: 10px; border-radius: 50%; background: var(--concrete); }
-  .fbar span { margin-left: 10px; font-size: 11px; color: #7d8390; letter-spacing: 0.04em; }
-  .frame video { width: 100%; height: auto; aspect-ratio: 16 / 9; background: var(--void); }
+  .stage {
+    perspective: 1800px;
+    padding: 64px var(--gutter) 0;
+    max-width: calc(var(--max) + 120px);
+    margin: 0 auto;
+  }
+  .frame {
+    --rx: 0deg;
+    --sc: 1;
+    transform: rotateX(var(--rx)) scale(var(--sc));
+    transform-origin: 50% 0;
+    border: 1px solid var(--concrete);
+    background: var(--charcoal);
+    box-shadow:
+      0 60px 120px -40px rgba(96, 165, 250, 0.22),
+      0 30px 60px -30px #000;
+    will-change: transform;
+  }
+  .fbar {
+    height: 40px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0 14px;
+    border-bottom: 1px solid var(--concrete);
+  }
+  .fbar i {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--concrete);
+  }
+  .fbar span {
+    margin-left: 10px;
+    font-size: 11px;
+    color: #7d8390;
+    letter-spacing: 0.04em;
+  }
+  .frame video {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    background: var(--void);
+  }
 
-  .mq { margin-top: 96px; border-top: 1px solid var(--concrete); border-bottom: 1px solid var(--concrete); overflow: hidden; padding: 26px 0; }
-  .mq-run { display: flex; width: max-content; animation: mq 40s linear infinite; }
-  .mq-set { display: flex; }
-  .mq-set span { font-size: clamp(32px, 4.6vw, 64px); font-weight: 800; letter-spacing: -0.04em; white-space: nowrap; padding: 0 0.35em;
-    color: #63636d; transition: color 0.3s; }
-  .mq-set span:nth-child(3n + 1) { color: var(--titanium); }
-  .mq-set span:hover { color: var(--cobalt); }
-  .mq-set b { color: var(--cobalt); font-size: 0.45em; margin-left: 0.7em; vertical-align: 0.4em; }
-  @keyframes mq { to { transform: translateX(-50%); } }
+  .mq {
+    margin-top: 96px;
+    border-top: 1px solid var(--concrete);
+    border-bottom: 1px solid var(--concrete);
+    overflow: hidden;
+    padding: 26px 0;
+  }
+  .mq-run {
+    display: flex;
+    width: max-content;
+    animation: mq 40s linear infinite;
+  }
+  .mq-set {
+    display: flex;
+  }
+  .mq-set span {
+    font-size: clamp(32px, 4.6vw, 64px);
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    white-space: nowrap;
+    padding: 0 0.35em;
+    color: #63636d;
+    transition: color 0.3s;
+  }
+  .mq-set span:nth-child(3n + 1) {
+    color: var(--titanium);
+  }
+  .mq-set span:hover {
+    color: var(--cobalt);
+  }
+  .mq-set b {
+    color: var(--cobalt);
+    font-size: 0.45em;
+    margin-left: 0.7em;
+    vertical-align: 0.4em;
+  }
+  @keyframes mq {
+    to {
+      transform: translateX(-50%);
+    }
+  }
 
-  .sec { display: flex; align-items: baseline; gap: 18px; flex-wrap: wrap; font-size: clamp(34px, 4.8vw, 64px); font-weight: 800; letter-spacing: -0.045em;
-    line-height: 1; padding-bottom: 22px; border-bottom: 1px solid var(--titanium); margin-bottom: 40px; }
-  .sn { font-size: 14px; font-weight: 500; color: var(--cobalt); letter-spacing: 0; }
-  section.wrap, .bench { padding-top: 128px; }
+  .sec {
+    display: flex;
+    align-items: baseline;
+    gap: 18px;
+    flex-wrap: wrap;
+    font-size: clamp(34px, 4.8vw, 64px);
+    font-weight: 800;
+    letter-spacing: -0.045em;
+    line-height: 1;
+    padding-bottom: 22px;
+    border-bottom: 1px solid var(--titanium);
+    margin-bottom: 40px;
+  }
+  .sn {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--cobalt);
+    letter-spacing: 0;
+  }
+  section.wrap,
+  .bench {
+    padding-top: 128px;
+  }
 
-  .why-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; }
-  .wn { color: var(--cobalt); font-size: 13px; margin-bottom: 18px; }
-  .why h3 { font-size: 24px; font-weight: 800; letter-spacing: -0.025em; margin-bottom: 10px; }
-  .why p:not(.wn) { color: #c7cbd1; }
-  .why a { text-decoration-color: var(--concrete); text-underline-offset: 3px; }
+  .why-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 40px;
+  }
+  .wn {
+    color: var(--cobalt);
+    font-size: 13px;
+    margin-bottom: 18px;
+  }
+  .why h3 {
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    margin-bottom: 10px;
+  }
+  .why p:not(.wn) {
+    color: #c7cbd1;
+  }
+  .why a {
+    text-decoration-color: var(--concrete);
+    text-underline-offset: 3px;
+  }
 
-  .vid { border: 1px solid var(--concrete); background: var(--charcoal); }
-  .vid video { width: 100%; height: auto; aspect-ratio: 16 / 9; }
-  .vid figcaption { padding: 14px 16px; border-top: 1px solid var(--concrete); font-size: 12px; color: var(--steel); line-height: 1.6; }
-  .arch-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 32px; align-items: start; }
-  .engines { display: grid; gap: 16px; }
-  .eng { background: var(--charcoal); border: 1px solid var(--concrete); padding: 24px; }
-  .eng h3 { font-size: 26px; font-weight: 800; letter-spacing: -0.03em; margin: 10px 0 6px; }
-  .eng > p:not(.label):not(.ctx) { color: #c7cbd1; font-size: 15px; }
-  .ctx { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; margin: 16px 0; }
-  .ctx strong { font-size: clamp(22px, 6vw, 30px); white-space: nowrap; font-weight: 800; letter-spacing: -0.03em; }
-  .ctx span { font-size: 11px; color: var(--steel); text-transform: uppercase; letter-spacing: 0.08em; }
-  pre { background: var(--void); border: 1px solid var(--concrete); padding: 14px 16px; font-size: 13px; line-height: 1.6; color: #e5e7eb; }
+  .vid {
+    border: 1px solid var(--concrete);
+    background: var(--charcoal);
+  }
+  .vid video {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+  }
+  .vid figcaption {
+    padding: 14px 16px;
+    border-top: 1px solid var(--concrete);
+    font-size: 12px;
+    color: var(--steel);
+    line-height: 1.6;
+  }
+  .arch-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    gap: 32px;
+    align-items: start;
+  }
+  .engines {
+    display: grid;
+    gap: 16px;
+  }
+  .eng {
+    background: var(--charcoal);
+    border: 1px solid var(--concrete);
+    padding: 24px;
+  }
+  .eng h3 {
+    font-size: 26px;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    margin: 10px 0 6px;
+  }
+  .eng > p:not(.label):not(.ctx) {
+    color: #c7cbd1;
+    font-size: 15px;
+  }
+  .ctx {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 10px;
+    margin: 16px 0;
+  }
+  .ctx strong {
+    font-size: clamp(22px, 6vw, 30px);
+    white-space: nowrap;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+  }
+  .ctx span {
+    font-size: 11px;
+    color: var(--steel);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+  pre {
+    background: var(--void);
+    border: 1px solid var(--concrete);
+    padding: 14px 16px;
+    font-size: 13px;
+    line-height: 1.6;
+    color: #e5e7eb;
+  }
 
-  .api-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 40px; align-items: start; }
-  .api-lead { font-size: 19px; line-height: 1.55; color: #d1d5db; margin-bottom: 28px; }
-  .ic { font-size: 0.85em; background: var(--charcoal); border: 1px solid var(--concrete); padding: 2px 6px; color: var(--titanium); }
-  .routes ul { list-style: none; margin: 10px 0 24px; }
-  .routes li { display: flex; align-items: baseline; gap: 14px; padding: 12px 0; border-bottom: 1px solid var(--concrete); font: 14px var(--mono); transition: padding-left 0.3s var(--ease), color 0.2s; }
-  .routes li:hover { padding-left: 8px; color: var(--cobalt); }
-  .routes li span { width: 44px; flex: none; color: var(--steel); font-size: 11px; }
-  .routes li em { margin-left: auto; font-style: normal; font-size: 11px; color: var(--cobalt); border: 1px solid rgba(96, 165, 250, 0.4); padding: 2px 6px; }
-  .hint { font-size: 12px; color: var(--steel); line-height: 1.7; }
-  .code { border: 1px solid var(--concrete); background: var(--charcoal); }
-  .ctabs { display: flex; align-items: center; border-bottom: 1px solid var(--concrete); }
-  .ctl { display: flex; align-self: stretch; }
-  .ctab { height: 42px; padding: 0 16px; border: 0; border-right: 1px solid var(--concrete); background: none; color: var(--steel); font: 500 12px var(--mono); cursor: pointer; }
-  .ctab.on { color: var(--titanium); box-shadow: inset 0 -2px 0 var(--cobalt); }
-  .copy2 { margin-left: auto; margin-right: 8px; }
-  .code pre { border: 0; background: none; padding: 22px; }
+  .api-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    gap: 40px;
+    align-items: start;
+  }
+  .api-lead {
+    font-size: 19px;
+    line-height: 1.55;
+    color: #d1d5db;
+    margin-bottom: 28px;
+  }
+  .ic {
+    font-size: 0.85em;
+    background: var(--charcoal);
+    border: 1px solid var(--concrete);
+    padding: 2px 6px;
+    color: var(--titanium);
+  }
+  .routes ul {
+    list-style: none;
+    margin: 10px 0 24px;
+  }
+  .routes li {
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--concrete);
+    font: 14px var(--mono);
+    transition:
+      padding-left 0.3s var(--ease),
+      color 0.2s;
+  }
+  .routes li:hover {
+    padding-left: 8px;
+    color: var(--cobalt);
+  }
+  .routes li span {
+    width: 44px;
+    flex: none;
+    color: var(--steel);
+    font-size: 11px;
+  }
+  .routes li em {
+    margin-left: auto;
+    font-style: normal;
+    font-size: 11px;
+    color: var(--cobalt);
+    border: 1px solid rgba(96, 165, 250, 0.4);
+    padding: 2px 6px;
+  }
+  .hint {
+    font-size: 12px;
+    color: var(--steel);
+    line-height: 1.7;
+  }
+  .code {
+    border: 1px solid var(--concrete);
+    background: var(--charcoal);
+  }
+  .ctabs {
+    display: flex;
+    align-items: center;
+    border-bottom: 1px solid var(--concrete);
+  }
+  .ctl {
+    display: flex;
+    align-self: stretch;
+  }
+  .ctab {
+    height: 42px;
+    padding: 0 16px;
+    border: 0;
+    border-right: 1px solid var(--concrete);
+    background: none;
+    color: var(--steel);
+    font: 500 12px var(--mono);
+    cursor: pointer;
+  }
+  .ctab.on {
+    color: var(--titanium);
+    box-shadow: inset 0 -2px 0 var(--cobalt);
+  }
+  .copy2 {
+    margin-left: auto;
+    margin-right: 8px;
+  }
+  .code pre {
+    border: 0;
+    background: none;
+    padding: 22px;
+  }
 
-  .bench { background: linear-gradient(180deg, transparent, var(--charcoal) 30%, var(--charcoal) 80%, transparent); padding-bottom: 32px; }
-  .nums { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--concrete); margin-bottom: 40px; }
-  .num { padding: 28px 20px 28px 0; border-right: 1px solid var(--concrete); }
-  .num:not(:first-child) { padding-left: 20px; }
-  .num:last-child { border-right: 0; }
-  .nv { font-size: clamp(40px, 5vw, 72px); font-weight: 800; letter-spacing: -0.05em; line-height: 1; font-variant-numeric: tabular-nums; }
-  .nv small { font-size: 0.32em; letter-spacing: 0; color: var(--cobalt); margin-left: 6px; font-weight: 600; }
-  .nl { margin-top: 12px; font-weight: 600; }
-  .nw { margin-top: 4px; font-size: 12px; color: var(--steel); }
-  .bench-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; align-items: start; }
-  .scroll { overflow-x: auto; }
-  table { width: 100%; border-collapse: collapse; font: 13px var(--mono); }
-  th, td { text-align: right; padding: 12px 10px; border-bottom: 1px solid var(--concrete); white-space: nowrap; }
-  th[scope='row'], thead th:first-child { text-align: left; font-family: var(--display); font-weight: 600; font-size: 14px; white-space: normal; }
-  thead th { font-size: 11px; color: var(--steel); letter-spacing: 0.06em; text-transform: uppercase; font-weight: 500; border-bottom-color: var(--titanium); }
-  td:last-child { color: var(--cobalt); }
-  tbody tr:hover { background: rgba(255, 255, 255, 0.02); }
-  .fine { margin-top: 24px; font-size: 12px; color: var(--steel); line-height: 1.7; max-width: 100ch; }
-  .fine a { color: var(--titanium); }
+  .bench {
+    background: linear-gradient(180deg, transparent, var(--charcoal) 30%, var(--charcoal) 80%, transparent);
+    padding-bottom: 32px;
+  }
+  .nums {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    border-top: 1px solid var(--concrete);
+    margin-bottom: 40px;
+  }
+  .num {
+    padding: 28px 20px 28px 0;
+    border-right: 1px solid var(--concrete);
+  }
+  .num:not(:first-child) {
+    padding-left: 20px;
+  }
+  .num:last-child {
+    border-right: 0;
+  }
+  .nv {
+    font-size: clamp(40px, 5vw, 72px);
+    font-weight: 800;
+    letter-spacing: -0.05em;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+  }
+  .nv small {
+    font-size: 0.32em;
+    letter-spacing: 0;
+    color: var(--cobalt);
+    margin-left: 6px;
+    font-weight: 600;
+  }
+  .nl {
+    margin-top: 12px;
+    font-weight: 600;
+  }
+  .nw {
+    margin-top: 4px;
+    font-size: 12px;
+    color: var(--steel);
+  }
+  .bench-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 32px;
+    align-items: start;
+  }
+  .scroll {
+    overflow-x: auto;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font: 13px var(--mono);
+  }
+  th,
+  td {
+    text-align: right;
+    padding: 12px 10px;
+    border-bottom: 1px solid var(--concrete);
+    white-space: nowrap;
+  }
+  th[scope='row'],
+  thead th:first-child {
+    text-align: left;
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: 14px;
+    white-space: normal;
+  }
+  thead th {
+    font-size: 11px;
+    color: var(--steel);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    font-weight: 500;
+    border-bottom-color: var(--titanium);
+  }
+  td:last-child {
+    color: var(--cobalt);
+  }
+  tbody tr:hover {
+    background: rgba(255, 255, 255, 0.02);
+  }
+  .fine {
+    margin-top: 24px;
+    font-size: 12px;
+    color: var(--steel);
+    line-height: 1.7;
+    max-width: 100ch;
+  }
+  .fine a {
+    color: var(--titanium);
+  }
 
-  .fgrid { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; background: var(--concrete); border: 1px solid var(--concrete); }
-  .fgrid li { background: var(--void); padding: 26px 22px; display: flex; flex-direction: column; gap: 10px; transition: background-color 0.3s; }
-  .fgrid li:hover { background: var(--charcoal); }
-  .fgrid h3 { font-size: 19px; font-weight: 800; letter-spacing: -0.02em; }
-  .fgrid p { color: var(--steel); font-size: 14px; line-height: 1.55; flex: 1; }
-  .fgrid pre { font-size: 12px; padding: 10px 12px; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .fgrid {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1px;
+    background: var(--concrete);
+    border: 1px solid var(--concrete);
+  }
+  .fgrid li {
+    background: var(--void);
+    padding: 26px 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    transition: background-color 0.3s;
+  }
+  .fgrid li:hover {
+    background: var(--charcoal);
+  }
+  .fgrid h3 {
+    font-size: 19px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+  .fgrid p {
+    color: var(--steel);
+    font-size: 14px;
+    line-height: 1.55;
+    flex: 1;
+  }
+  .fgrid pre {
+    font-size: 12px;
+    padding: 10px 12px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
 
-  .ref-grid { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 48px; }
-  .flags, .exits { margin-top: 14px; border-top: 1px solid var(--concrete); }
-  .flags { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 32px; }
-  .flags div, .exits div { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 12px; padding: 11px 0; border-bottom: 1px solid var(--concrete); font-size: 13px; }
-  .exits div { grid-template-columns: 40px minmax(0, 1fr); }
-  dt { font-family: var(--mono); color: var(--titanium); overflow-wrap: anywhere; }
-  .exits dt { color: var(--cobalt); }
-  dd { color: var(--steel); }
+  .ref-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    gap: 48px;
+  }
+  .flags,
+  .exits {
+    margin-top: 14px;
+    border-top: 1px solid var(--concrete);
+  }
+  .flags {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 32px;
+  }
+  .flags div,
+  .exits div {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    gap: 12px;
+    padding: 11px 0;
+    border-bottom: 1px solid var(--concrete);
+    font-size: 13px;
+  }
+  .exits div {
+    grid-template-columns: 40px minmax(0, 1fr);
+  }
+  dt {
+    font-family: var(--mono);
+    color: var(--titanium);
+    overflow-wrap: anywhere;
+  }
+  .exits dt {
+    color: var(--cobalt);
+  }
+  dd {
+    color: var(--steel);
+  }
 
-  .end { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 40px; align-items: stretch; }
-  .status { background: var(--charcoal); border: 1px solid var(--concrete); border-left: 3px solid var(--titanium); padding: 36px; }
-  .status h2 { font-size: clamp(30px, 3.6vw, 48px); font-weight: 800; letter-spacing: -0.04em; margin: 20px 0 14px; line-height: 1.05; }
-  .status p:not(.pill) { color: #c7cbd1; max-width: 56ch; }
-  .status .small { margin-top: 20px; font-size: 12px; color: var(--steel); }
-  .get ul { list-style: none; margin-top: 12px; border-top: 1px solid var(--titanium); }
-  .get a { display: flex; justify-content: space-between; padding: 16px 0; border-bottom: 1px solid var(--concrete); text-decoration: none; font-size: 18px; font-weight: 600;
-    transition: padding-left 0.3s var(--ease), color 0.2s; }
-  .get a:hover { padding-left: 10px; color: var(--cobalt); }
+  .end {
+    display: grid;
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+    gap: 40px;
+    align-items: stretch;
+  }
+  .status {
+    background: var(--charcoal);
+    border: 1px solid var(--concrete);
+    border-left: 3px solid var(--titanium);
+    padding: 36px;
+  }
+  .status h2 {
+    font-size: clamp(30px, 3.6vw, 48px);
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    margin: 20px 0 14px;
+    line-height: 1.05;
+  }
+  .status p:not(.pill) {
+    color: #c7cbd1;
+    max-width: 56ch;
+  }
+  .status .small {
+    margin-top: 20px;
+    font-size: 12px;
+    color: var(--steel);
+  }
+  .get ul {
+    list-style: none;
+    margin-top: 12px;
+    border-top: 1px solid var(--titanium);
+  }
+  .get a {
+    display: flex;
+    justify-content: space-between;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--concrete);
+    text-decoration: none;
+    font-size: 18px;
+    font-weight: 600;
+    transition:
+      padding-left 0.3s var(--ease),
+      color 0.2s;
+  }
+  .get a:hover {
+    padding-left: 10px;
+    color: var(--cobalt);
+  }
 
-  .pn { display: grid; grid-template-columns: 1fr 1fr; margin-top: 112px; border-top: 1px solid var(--concrete); border-bottom: 1px solid var(--concrete); }
-  .pn a { display: flex; flex-direction: column; gap: 8px; padding: 28px 0; text-decoration: none; }
-  .pn a .mono { font-family: inherit; font-size: clamp(17px, 2vw, 24px); font-weight: 700; letter-spacing: -0.02em; transition: color 0.2s; }
-  .pn a:hover .mono { color: var(--cobalt); }
-  .pn .nx { text-align: right; align-items: flex-end; border-left: 1px solid var(--concrete); }
+  .pn {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    margin-top: 112px;
+    border-top: 1px solid var(--concrete);
+    border-bottom: 1px solid var(--concrete);
+  }
+  .pn a {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 28px 0;
+    text-decoration: none;
+  }
+  .pn a .mono {
+    font-family: inherit;
+    font-size: clamp(17px, 2vw, 24px);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    transition: color 0.2s;
+  }
+  .pn a:hover .mono {
+    color: var(--cobalt);
+  }
+  .pn .nx {
+    text-align: right;
+    align-items: flex-end;
+    border-left: 1px solid var(--concrete);
+  }
 
   @media (max-width: 1080px) {
-    .fgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .arch-grid, .api-grid, .bench-grid { grid-template-columns: 1fr; }
+    .fgrid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .arch-grid,
+    .api-grid,
+    .bench-grid {
+      grid-template-columns: 1fr;
+    }
   }
   @media (max-width: 860px) {
-    .crumbs { padding-top: 28px; margin-bottom: 32px; }
-    .hero-grid { grid-template-columns: 1fr; gap: 24px; margin-top: 28px; }
-    h1 { font-size: 19vw; margin-top: 18px; }
-    .stage { padding-top: 36px; }
-    .fbar span { display: none; }
-    .mq { margin-top: 64px; padding: 18px 0; }
-    .sec { font-size: clamp(32px, 9.5vw, 48px); gap: 10px; margin-bottom: 28px; }
-    .sn { flex-basis: 100%; }
-    .eng pre, .fgrid pre { white-space: pre-wrap; overflow-wrap: anywhere; }
-    .code pre { font-size: 12px; padding: 16px; }
-    .api-lead { font-size: 17px; }
-    .routes li { font-size: 13px; }
-    .nv { font-size: clamp(34px, 10.5vw, 48px); }
-    .num { padding-right: 12px; }
-    .num:not(:first-child) { padding-left: 12px; }
-    .num:nth-child(3) { padding-left: 0; }
+    .crumbs {
+      padding-top: 28px;
+      margin-bottom: 32px;
+    }
+    .hero-grid {
+      grid-template-columns: 1fr;
+      gap: 24px;
+      margin-top: 28px;
+    }
+    h1 {
+      font-size: 19vw;
+      margin-top: 18px;
+    }
+    .stage {
+      padding-top: 36px;
+    }
+    .fbar span {
+      display: none;
+    }
+    .mq {
+      margin-top: 64px;
+      padding: 18px 0;
+    }
+    .sec {
+      font-size: clamp(32px, 9.5vw, 48px);
+      gap: 10px;
+      margin-bottom: 28px;
+    }
+    .sn {
+      flex-basis: 100%;
+    }
+    .eng pre,
+    .fgrid pre {
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+    .code pre {
+      font-size: 12px;
+      padding: 16px;
+    }
+    .api-lead {
+      font-size: 17px;
+    }
+    .routes li {
+      font-size: 13px;
+    }
+    .nv {
+      font-size: clamp(34px, 10.5vw, 48px);
+    }
+    .num {
+      padding-right: 12px;
+    }
+    .num:not(:first-child) {
+      padding-left: 12px;
+    }
+    .num:nth-child(3) {
+      padding-left: 0;
+    }
     /* benchmark table becomes one card per metric */
-    table, tbody, tr, th, td { display: block; }
-    thead { display: none; }
-    tbody tr { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px 10px; padding: 14px 0; border-bottom: 1px solid var(--concrete); }
-    tbody th[scope='row'] { grid-column: 1 / -1; padding: 0; border: 0; font-size: 15px; }
-    tbody td { padding: 0; border: 0; text-align: left; white-space: normal; font-size: 12.5px; }
-    tbody td::before { content: attr(data-l); display: block; font-size: 10px; color: #7d8390; letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 2px; }
-    .tbl { overflow: visible; }
-    .status { padding: 28px 22px; }
-    .get a { font-size: 17px; }
-    .why-grid { grid-template-columns: 1fr; gap: 32px; }
-    .nums { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .num:nth-child(2) { border-right: 0; }
-    .num:nth-child(3) { padding-left: 0; }
-    .num:nth-child(-n + 2) { border-bottom: 1px solid var(--concrete); }
-    .ref-grid, .end { grid-template-columns: 1fr; }
-    .flags { grid-template-columns: 1fr; }
-    section.wrap, .bench { padding-top: 96px; }
+    table,
+    tbody,
+    tr,
+    th,
+    td {
+      display: block;
+    }
+    thead {
+      display: none;
+    }
+    tbody tr {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px 10px;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--concrete);
+    }
+    tbody th[scope='row'] {
+      grid-column: 1 / -1;
+      padding: 0;
+      border: 0;
+      font-size: 15px;
+    }
+    tbody td {
+      padding: 0;
+      border: 0;
+      text-align: left;
+      white-space: normal;
+      font-size: 12.5px;
+    }
+    tbody td::before {
+      content: attr(data-l);
+      display: block;
+      font-size: 10px;
+      color: #7d8390;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 2px;
+    }
+    .tbl {
+      overflow: visible;
+    }
+    .status {
+      padding: 28px 22px;
+    }
+    .get a {
+      font-size: 17px;
+    }
+    .why-grid {
+      grid-template-columns: 1fr;
+      gap: 32px;
+    }
+    .nums {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .num:nth-child(2) {
+      border-right: 0;
+    }
+    .num:nth-child(3) {
+      padding-left: 0;
+    }
+    .num:nth-child(-n + 2) {
+      border-bottom: 1px solid var(--concrete);
+    }
+    .ref-grid,
+    .end {
+      grid-template-columns: 1fr;
+    }
+    .flags {
+      grid-template-columns: 1fr;
+    }
+    section.wrap,
+    .bench {
+      padding-top: 96px;
+    }
   }
   @media (max-width: 560px) {
-    .fgrid { grid-template-columns: 1fr; }
-    .status { padding: 26px 22px; }
+    .fgrid {
+      grid-template-columns: 1fr;
+    }
+    .status {
+      padding: 26px 22px;
+    }
   }
   @media (prefers-reduced-motion: reduce) {
-    .mq-run { animation: none; }
-    .frame { --rx: 0deg !important; --sc: 1 !important; }
+    .mq-run {
+      animation: none;
+    }
+    .frame {
+      --rx: 0deg !important;
+      --sc: 1 !important;
+    }
   }
 </style>
 
@@ -500,13 +1408,20 @@ const desc = "apfel-rs is a native Rust CLI and local server for Apple's on-devi
   const cmd = document.getElementById('cmd')!;
   document.querySelectorAll<HTMLButtonElement>('.itab').forEach((b, _, all) =>
     b.addEventListener('click', () => {
-      all.forEach((x) => { x.classList.toggle('on', x === b); x.setAttribute('aria-selected', String(x === b)); });
+      all.forEach((x) => {
+        x.classList.toggle('on', x === b);
+        x.setAttribute('aria-selected', String(x === b));
+      });
       cmd.textContent = b.dataset.cmd!;
-    })
+    }),
   );
   async function copy(text: string, btn: HTMLButtonElement) {
-    try { await navigator.clipboard.writeText(text); btn.textContent = 'Copied'; }
-    catch { btn.textContent = 'Select & copy'; }
+    try {
+      await navigator.clipboard.writeText(text);
+      btn.textContent = 'Copied';
+    } catch {
+      btn.textContent = 'Select & copy';
+    }
     setTimeout(() => (btn.textContent = 'Copy'), 1600);
   }
   const copyBtn = document.getElementById('copy') as HTMLButtonElement;
@@ -515,10 +1430,15 @@ const desc = "apfel-rs is a native Rust CLI and local server for Apple's on-devi
   // Code tabs
   const ctabs = document.querySelectorAll<HTMLButtonElement>('.ctab');
   const panes = document.querySelectorAll<HTMLElement>('.cp');
-  ctabs.forEach((b) => b.addEventListener('click', () => {
-    ctabs.forEach((x) => { x.classList.toggle('on', x === b); x.setAttribute('aria-selected', String(x === b)); });
-    panes.forEach((p) => (p.hidden = p.dataset.pane !== b.dataset.p));
-  }));
+  ctabs.forEach((b) =>
+    b.addEventListener('click', () => {
+      ctabs.forEach((x) => {
+        x.classList.toggle('on', x === b);
+        x.setAttribute('aria-selected', String(x === b));
+      });
+      panes.forEach((p) => (p.hidden = p.dataset.pane !== b.dataset.p));
+    }),
+  );
   const copy2 = document.querySelector<HTMLButtonElement>('[data-copy]')!;
   copy2.addEventListener('click', () => {
     const p = Array.from(panes).find((x) => !x.hidden);
@@ -533,30 +1453,50 @@ const desc = "apfel-rs is a native Rust CLI and local server for Apple's on-devi
     ticking = false;
     const h = document.documentElement;
     prog.style.transform = `scaleX(${h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight)})`;
-    if (reduce || innerWidth < 700) { frame.style.setProperty('--rx', '0deg'); frame.style.setProperty('--sc', '1'); return; }
+    if (reduce || innerWidth < 700) {
+      frame.style.setProperty('--rx', '0deg');
+      frame.style.setProperty('--sc', '1');
+      return;
+    }
     const r = frame.getBoundingClientRect();
     const p = Math.min(1, Math.max(0, 1 - (r.top - innerHeight * 0.18) / (innerHeight * 0.6)));
     frame.style.setProperty('--rx', `${(1 - p) * 18}deg`);
     frame.style.setProperty('--sc', String(0.9 + p * 0.1));
   };
-  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
+  addEventListener(
+    'scroll',
+    () => {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(onScroll);
+      }
+    },
+    { passive: true },
+  );
   onScroll();
 
   // Benchmark numbers count up when they arrive
-  const nio = new IntersectionObserver((entries) => {
-    for (const e of entries) {
-      if (!e.isIntersecting) continue;
-      nio.unobserve(e.target);
-      if (reduce) continue;
-      const el = e.target as HTMLElement, to = +el.dataset.to!, dec = +el.dataset.dec!;
-      const t0 = performance.now(), dur = 1600;
-      const f = (now: number) => {
-        const p = Math.min(1, (now - t0) / dur), k = p >= 1 ? 1 : 1 - Math.pow(2, -10 * p);
-        el.textContent = (to * k).toLocaleString('en-US', { minimumFractionDigits: dec, maximumFractionDigits: dec });
-        if (p < 1) requestAnimationFrame(f);
-      };
-      requestAnimationFrame(f);
-    }
-  }, { threshold: 0.5 });
+  const nio = new IntersectionObserver(
+    (entries) => {
+      for (const e of entries) {
+        if (!e.isIntersecting) continue;
+        nio.unobserve(e.target);
+        if (reduce) continue;
+        const el = e.target as HTMLElement,
+          to = +el.dataset.to!,
+          dec = +el.dataset.dec!;
+        const t0 = performance.now(),
+          dur = 1600;
+        const f = (now: number) => {
+          const p = Math.min(1, (now - t0) / dur),
+            k = p >= 1 ? 1 : 1 - Math.pow(2, -10 * p);
+          el.textContent = (to * k).toLocaleString('en-US', { minimumFractionDigits: dec, maximumFractionDigits: dec });
+          if (p < 1) requestAnimationFrame(f);
+        };
+        requestAnimationFrame(f);
+      }
+    },
+    { threshold: 0.5 },
+  );
   document.querySelectorAll('[data-to]').forEach((el) => nio.observe(el));
 </script>

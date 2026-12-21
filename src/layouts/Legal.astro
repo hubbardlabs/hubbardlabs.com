@@ -14,29 +14,63 @@ interface Props {
   summary?: string;
 }
 const { title, description, path, summary } = Astro.props;
-const crumbs: [string, string][] = path === '/legal/' ? [['Hubbard Labs', '/'], ['Legal', '/legal/']] : [['Hubbard Labs', '/'], ['Legal', '/legal/'], [title, path]];
+const crumbs: [string, string][] =
+  path === '/legal/'
+    ? [
+        ['Hubbard Labs', '/'],
+        ['Legal', '/legal/'],
+      ]
+    : [
+        ['Hubbard Labs', '/'],
+        ['Legal', '/legal/'],
+        [title, path],
+      ];
 ---
-<Base title={path === '/legal/' ? 'Legal notices and policies | Hubbard Labs' : `${title} | Hubbard Labs legal`} {description} ld={[breadcrumbs(crumbs)]}>
+
+<Base
+  title={path === '/legal/' ? 'Legal notices and policies | Hubbard Labs' : `${title} | Hubbard Labs legal`}
+  {description}
+  ld={[breadcrumbs(crumbs)]}
+>
   <section class="wrap top">
     <nav class="crumbs mono" aria-label="Breadcrumb">
-      <a href="/">Home</a><span>/</span>
-      {path === '/legal/' ? <span aria-current="page">Legal</span> : <><a href="/legal/">Legal</a><span>/</span><span aria-current="page">{title}</span></>}
+      <a href="/">Home</a>
+      <span>/</span>
+      {path === '/legal/' ? (
+        <span aria-current="page">Legal</span>
+      ) : (
+        <>
+          <a href="/legal/">Legal</a>
+          <span>/</span>
+          <span aria-current="page">{title}</span>
+        </>
+      )}
     </nav>
     <h1>{title}</h1>
     {summary && <p class="lead">{summary}</p>}
-    <p class="date mono">Last updated <time datetime={legal.updated}>{fmtLegalDate(legal.updated)}</time></p>
+    <p class="date mono">
+      Last updated <time datetime={legal.updated}>{fmtLegalDate(legal.updated)}</time>
+    </p>
   </section>
 
   <div class:list={['wrap body', { solo: path === '/legal/' }]}>
-    {path !== '/legal/' && <nav class="side mono" aria-label="Legal">
-      <p class="label">Legal</p>
-      <ul>
-        {legalPages.map((l) => (
-          <li><a href={l.href} aria-current={l.href === path ? 'page' : undefined}>{l.title}</a></li>
-        ))}
-      </ul>
-      <p class="contact">Questions: <a href={`mailto:${legal.email}`}>{legal.email}</a></p>
-    </nav>}
+    {path !== '/legal/' && (
+      <nav class="side mono" aria-label="Legal">
+        <p class="label">Legal</p>
+        <ul>
+          {legalPages.map((l) => (
+            <li>
+              <a href={l.href} aria-current={l.href === path ? 'page' : undefined}>
+                {l.title}
+              </a>
+            </li>
+          ))}
+        </ul>
+        <p class="contact">
+          Questions: <a href={`mailto:${legal.email}`}>{legal.email}</a>
+        </p>
+      </nav>
+    )}
     <article class="legal">
       <slot />
     </article>
@@ -44,48 +78,204 @@ const crumbs: [string, string][] = path === '/legal/' ? [['Hubbard Labs', '/'], 
 </Base>
 
 <style>
-  .top { padding-top: 48px; padding-bottom: 48px; border-bottom: 1px solid var(--concrete); }
-  .crumbs { display: flex; flex-wrap: wrap; gap: 10px; font-size: 12px; color: var(--steel); margin-bottom: 56px; }
-  .crumbs a { color: var(--steel); text-decoration: none; }
-  .crumbs a:hover { color: var(--titanium); }
-  .crumbs span[aria-current] { color: var(--titanium); }
-  h1 { font-size: clamp(44px, 7vw, 96px); font-weight: 800; letter-spacing: -0.05em; line-height: 0.95; margin-bottom: 24px; }
-  .lead { font-size: clamp(18px, 1.8vw, 22px); line-height: 1.5; color: #d1d5db; max-width: 56ch; }
-  .date { margin-top: 24px; font-size: 12px; color: var(--steel); letter-spacing: 0.02em; }
+  .top {
+    padding-top: 48px;
+    padding-bottom: 48px;
+    border-bottom: 1px solid var(--concrete);
+  }
+  .crumbs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-size: 12px;
+    color: var(--steel);
+    margin-bottom: 56px;
+  }
+  .crumbs a {
+    color: var(--steel);
+    text-decoration: none;
+  }
+  .crumbs a:hover {
+    color: var(--titanium);
+  }
+  .crumbs span[aria-current] {
+    color: var(--titanium);
+  }
+  h1 {
+    font-size: clamp(44px, 7vw, 96px);
+    font-weight: 800;
+    letter-spacing: -0.05em;
+    line-height: 0.95;
+    margin-bottom: 24px;
+  }
+  .lead {
+    font-size: clamp(18px, 1.8vw, 22px);
+    line-height: 1.5;
+    color: #d1d5db;
+    max-width: 56ch;
+  }
+  .date {
+    margin-top: 24px;
+    font-size: 12px;
+    color: var(--steel);
+    letter-spacing: 0.02em;
+  }
 
-  .body { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 72px; padding-top: 56px; align-items: start; }
-  .body.solo { grid-template-columns: minmax(0, 1fr); }
-  .side { position: sticky; top: 96px; font-size: 13px; }
-  .side ul { list-style: none; margin-top: 12px; border-left: 1px solid var(--concrete); }
-  .side li a { display: block; padding: 8px 0 8px 16px; margin-left: -1px; border-left: 2px solid transparent; color: var(--steel); text-decoration: none; }
-  .side li a:hover { color: var(--titanium); }
-  .side li a[aria-current] { color: var(--titanium); border-left-color: var(--cobalt); }
-  .contact { margin-top: 28px; color: var(--steel); line-height: 1.6; overflow-wrap: anywhere; }
-  .contact a { color: var(--titanium); }
+  .body {
+    display: grid;
+    grid-template-columns: 240px minmax(0, 1fr);
+    gap: 72px;
+    padding-top: 56px;
+    align-items: start;
+  }
+  .body.solo {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .side {
+    position: sticky;
+    top: 96px;
+    font-size: 13px;
+  }
+  .side ul {
+    list-style: none;
+    margin-top: 12px;
+    border-left: 1px solid var(--concrete);
+  }
+  .side li a {
+    display: block;
+    padding: 8px 0 8px 16px;
+    margin-left: -1px;
+    border-left: 2px solid transparent;
+    color: var(--steel);
+    text-decoration: none;
+  }
+  .side li a:hover {
+    color: var(--titanium);
+  }
+  .side li a[aria-current] {
+    color: var(--titanium);
+    border-left-color: var(--cobalt);
+  }
+  .contact {
+    margin-top: 28px;
+    color: var(--steel);
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+  }
+  .contact a {
+    color: var(--titanium);
+  }
 
-  .legal { max-width: 72ch; color: #d1d5db; font-size: 16.5px; line-height: 1.75; }
-  .legal :global(h2) { font-size: 26px; font-weight: 800; letter-spacing: -0.025em; color: var(--titanium); margin: 2.4em 0 0.7em; line-height: 1.2; scroll-margin-top: 96px; }
-  .legal :global(h2:first-child) { margin-top: 0; }
-  .legal :global(h3) { font: 600 13px var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--titanium); margin: 2em 0 0.6em; }
-  .legal :global(p + p), .legal :global(p + ul), .legal :global(ul + p), .legal :global(p + .tbl), .legal :global(.tbl + p) { margin-top: 1em; }
-  .legal :global(ul:not([class])) { padding-left: 1.3em; }
-  .legal :global(li + li) { margin-top: 0.45em; }
-  .legal :global(li::marker) { color: var(--steel); }
-  .legal :global(a) { color: var(--titanium); text-decoration-color: var(--cobalt); text-underline-offset: 3px; overflow-wrap: anywhere; }
-  .legal :global(strong) { color: var(--titanium); }
-  .legal :global(code) { font: 0.88em var(--mono); background: var(--charcoal); border: 1px solid var(--concrete); padding: 1px 5px; }
-  .legal :global(.tbl) { overflow-x: auto; border: 1px solid var(--concrete); }
-  .legal :global(table) { border-collapse: collapse; width: 100%; font-size: 14.5px; line-height: 1.5; }
-  .legal :global(th), .legal :global(td) { text-align: left; padding: 12px 14px; border-bottom: 1px solid var(--concrete); vertical-align: top; }
-  .legal :global(th) { font: 600 11px var(--mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--steel); background: var(--charcoal); }
-  .legal :global(tr:last-child td) { border-bottom: 0; }
-  .legal :global(.caps) { text-transform: uppercase; font-size: 0.92em; letter-spacing: 0.01em; }
+  .legal {
+    max-width: 72ch;
+    color: #d1d5db;
+    font-size: 16.5px;
+    line-height: 1.75;
+  }
+  .legal :global(h2) {
+    font-size: 26px;
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    color: var(--titanium);
+    margin: 2.4em 0 0.7em;
+    line-height: 1.2;
+    scroll-margin-top: 96px;
+  }
+  .legal :global(h2:first-child) {
+    margin-top: 0;
+  }
+  .legal :global(h3) {
+    font: 600 13px var(--mono);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--titanium);
+    margin: 2em 0 0.6em;
+  }
+  .legal :global(p + p),
+  .legal :global(p + ul),
+  .legal :global(ul + p),
+  .legal :global(p + .tbl),
+  .legal :global(.tbl + p) {
+    margin-top: 1em;
+  }
+  .legal :global(ul:not([class])) {
+    padding-left: 1.3em;
+  }
+  .legal :global(li + li) {
+    margin-top: 0.45em;
+  }
+  .legal :global(li::marker) {
+    color: var(--steel);
+  }
+  .legal :global(a) {
+    color: var(--titanium);
+    text-decoration-color: var(--cobalt);
+    text-underline-offset: 3px;
+    overflow-wrap: anywhere;
+  }
+  .legal :global(strong) {
+    color: var(--titanium);
+  }
+  .legal :global(code) {
+    font: 0.88em var(--mono);
+    background: var(--charcoal);
+    border: 1px solid var(--concrete);
+    padding: 1px 5px;
+  }
+  .legal :global(.tbl) {
+    overflow-x: auto;
+    border: 1px solid var(--concrete);
+  }
+  .legal :global(table) {
+    border-collapse: collapse;
+    width: 100%;
+    font-size: 14.5px;
+    line-height: 1.5;
+  }
+  .legal :global(th),
+  .legal :global(td) {
+    text-align: left;
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--concrete);
+    vertical-align: top;
+  }
+  .legal :global(th) {
+    font: 600 11px var(--mono);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--steel);
+    background: var(--charcoal);
+  }
+  .legal :global(tr:last-child td) {
+    border-bottom: 0;
+  }
+  .legal :global(.caps) {
+    text-transform: uppercase;
+    font-size: 0.92em;
+    letter-spacing: 0.01em;
+  }
 
   @media (max-width: 900px) {
-    .top { padding-top: 28px; padding-bottom: 36px; }
-    .crumbs { margin-bottom: 32px; }
-    .body { grid-template-columns: 1fr; gap: 40px; padding-top: 36px; }
-    .side { position: static; order: 2; border-top: 1px solid var(--concrete); padding-top: 28px; }
-    .legal { font-size: 16px; }
+    .top {
+      padding-top: 28px;
+      padding-bottom: 36px;
+    }
+    .crumbs {
+      margin-bottom: 32px;
+    }
+    .body {
+      grid-template-columns: 1fr;
+      gap: 40px;
+      padding-top: 36px;
+    }
+    .side {
+      position: static;
+      order: 2;
+      border-top: 1px solid var(--concrete);
+      padding-top: 28px;
+    }
+    .legal {
+      font-size: 16px;
+    }
   }
 </style>

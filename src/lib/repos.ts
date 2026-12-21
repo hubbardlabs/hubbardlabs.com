@@ -30,7 +30,10 @@ export interface Shelf extends Category {
 export function shelves(): Shelf[] {
   const placed = new Set<string>();
   const out: Shelf[] = categories.map((c, i) => {
-    const items = c.repos.map((n) => byName.get(n)).filter((r): r is Repo => !!r).sort(byRank);
+    const items = c.repos
+      .map((n) => byName.get(n))
+      .filter((r): r is Repo => !!r)
+      .sort(byRank);
     items.forEach((r) => placed.add(r.name));
     return { ...c, index: i + 1, items };
   });

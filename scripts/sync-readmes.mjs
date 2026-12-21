@@ -33,7 +33,7 @@ await Promise.all(
         got++;
       } else missing.push(name);
     }
-  })
+  }),
 );
 
 console.log(`Wrote ${got} READMEs.${missing.length ? ` No README: ${missing.sort((a, b) => a.localeCompare(b)).join(', ')}` : ''}`);

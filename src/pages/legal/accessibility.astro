@@ -2,6 +2,7 @@
 import Legal from '../../layouts/Legal.astro';
 import { legal, fmtLegalDate } from '../../data/legal';
 ---
+
 <Legal
   title="Accessibility Statement"
   path="/legal/accessibility/"
@@ -16,13 +17,32 @@ import { legal, fmtLegalDate } from '../../data/legal';
 
   <h2 id="measures">What we've done</h2>
   <ul>
-    <li><strong>Structure:</strong> semantic HTML, one main heading per page, labelled navigation landmarks, breadcrumbs, and a "Skip to content" link.</li>
-    <li><strong>Keyboard:</strong> every link, menu, tab and control works with a keyboard, with a visible focus outline. The mobile menu closes with Escape.</li>
-    <li><strong>Colour and contrast:</strong> text meets WCAG AA contrast ratios against the site's dark background.</li>
-    <li><strong>Motion:</strong> if your device is set to reduce motion, the loading screen, logo animation, scroll effects and autoplaying videos are turned off.</li>
-    <li><strong>Media:</strong> the motion videos have no sound and are illustrations. Everything they show is also written out in text on the same page.</li>
-    <li><strong>Text and zoom:</strong> text resizes with browser settings, and pages reflow on small screens and at 200% zoom without horizontal scrolling.</li>
-    <li><strong>Fonts:</strong> self-hosted, with legible fallbacks if they fail to load.</li>
+    <li>
+      <strong>Structure:</strong> semantic HTML, one main heading per page, labelled navigation landmarks, breadcrumbs, and a "Skip to
+      content" link.
+    </li>
+    <li>
+      <strong>Keyboard:</strong> every link, menu, tab and control works with a keyboard, with a visible focus outline. The mobile menu
+      closes with Escape.
+    </li>
+    <li>
+      <strong>Colour and contrast:</strong> text meets WCAG AA contrast ratios against the site's dark background.
+    </li>
+    <li>
+      <strong>Motion:</strong> if your device is set to reduce motion, the loading screen, logo animation, scroll effects and autoplaying
+      videos are turned off.
+    </li>
+    <li>
+      <strong>Media:</strong> the motion videos have no sound and are illustrations. Everything they show is also written out in text on the
+      same page.
+    </li>
+    <li>
+      <strong>Text and zoom:</strong> text resizes with browser settings, and pages reflow on small screens and at 200% zoom without
+      horizontal scrolling.
+    </li>
+    <li>
+      <strong>Fonts:</strong> self-hosted, with legible fallbacks if they fail to load.
+    </li>
   </ul>
 
   <h2 id="testing">How we test</h2>
@@ -35,21 +55,23 @@ import { legal, fmtLegalDate } from '../../data/legal';
   <h2 id="limitations">Known limitations</h2>
   <ul>
     <li>
-      <strong>Field notes from GitHub:</strong> project pages include text taken from each project's README. Those files are written for GitHub,
-      so some tables or code samples may be less easy to navigate than the rest of the site. The full README is always linked.
+      <strong>Field notes from GitHub:</strong> project pages include text taken from each project's README. Those files are written for
+      GitHub, so some tables or code samples may be less easy to navigate than the rest of the site. The full README is always linked.
     </li>
     <li>
       <strong>Decorative animation:</strong> the logo animation and loading screen are decorative and hidden from screen readers.
     </li>
     <li>
-      <strong>External sites:</strong> GitHub, package registries and other linked sites have their own accessibility, which we don't control.
+      <strong>External sites:</strong> GitHub, package registries and other linked sites have their own accessibility, which we don't
+      control.
     </li>
   </ul>
 
   <h2 id="feedback">Feedback and help</h2>
   <p>
     If something on the site doesn't work for you, or you need content in a different format, email
-    <a href={`mailto:${legal.email}`}>{legal.email}</a>. Tell us the page address and what went wrong. We aim to reply within five business days.
+    <a href={`mailto:${legal.email}`}>{legal.email}</a>. Tell us the page address and what went wrong. We aim to reply within five business
+    days.
   </p>
 
   <h2 id="review">Review</h2>

@@ -7,7 +7,10 @@
 import { ratings } from '../data/picks';
 import { featured, stages } from '../data/categories';
 
-interface Rankable { name: string; homepage: string | null }
+interface Rankable {
+  name: string;
+  homepage: string | null;
+}
 
 const readmes = import.meta.glob<string>('../data/readmes/*.md', { query: '?raw', import: 'default', eager: true });
 const words = (name: string) => readmes[`../data/readmes/${name}.md`]?.split(/\s+/).filter(Boolean).length ?? 0;
@@ -40,12 +43,20 @@ export const byRank = <T extends Rankable>(a: T, b: T) =>
 const PICK_COUNT = 18;
 let pickSet: Set<string> | undefined;
 export function isPick(r: Rankable, all: Rankable[]): boolean {
-  pickSet ??= new Set([...all].sort(byRank).slice(0, PICK_COUNT).map((x) => x.name));
+  pickSet ??= new Set(
+    [...all]
+      .sort(byRank)
+      .slice(0, PICK_COUNT)
+      .map((x) => x.name),
+  );
   return pickSet.has(r.name);
 }
 
 /** The projects with a written reason, best first: the home page's Lab picks. */
 export const labPicks = <T extends Rankable>(all: T[], n = 6) =>
-  all.filter((r) => ratings[r.name]?.note && !featured.includes(r.name)).sort(byRank).slice(0, n);
+  all
+    .filter((r) => ratings[r.name]?.note && !featured.includes(r.name))
+    .sort(byRank)
+    .slice(0, n);
 
 export const pickNote = (name: string) => ratings[name]?.note;

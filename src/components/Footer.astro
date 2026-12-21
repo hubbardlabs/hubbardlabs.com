@@ -2,10 +2,14 @@
 import { legalPages } from '../data/legal';
 const year = new Date().getFullYear();
 ---
+
 <footer class="ft">
   <div class="wrap top">
     <div>
-      <p class="lead">Hubbard Labs is the experiment bench of <a href="https://brandonhubbard.com/">Brandon Hubbard</a>, an independent web, edge and applied AI engineering studio in Los Angeles.</p>
+      <p class="lead">
+        Hubbard Labs is the experiment bench of <a href="https://brandonhubbard.com/">Brandon Hubbard</a>, an independent web, edge and
+        applied AI engineering studio in Los Angeles.
+      </p>
     </div>
     <nav class="cols" aria-label="Footer">
       <div>
@@ -22,11 +26,15 @@ const year = new Date().getFullYear();
       </div>
       <div>
         <p class="label">Legal</p>
-        {legalPages.map((l) => <a href={l.href}>{l.short}</a>)}
+        {legalPages.map((l) => (
+          <a href={l.href}>{l.short}</a>
+        ))}
       </div>
     </nav>
   </div>
-  <div class="giant" aria-hidden="true">HUBBARD LABS</div>
+  <div class="giant" aria-hidden="true">
+    HUBBARD LABS
+  </div>
   <div class="wrap base">
     <span>© {year} Hubbard Labs · Los Angeles, CA</span>
     <span>Everything here is in the lab: expect sharp edges.</span>
@@ -34,26 +42,88 @@ const year = new Date().getFullYear();
 </footer>
 
 <style>
-  .ft { border-top: 1px solid var(--concrete); margin-top: 120px; overflow: hidden; }
-  .top { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 48px; padding-top: 64px; padding-bottom: 40px; }
-  .lead { font-size: 20px; line-height: 1.5; color: var(--steel); max-width: 34ch; }
-  .lead a { color: var(--titanium); text-decoration-color: var(--concrete); text-underline-offset: 4px; }
-  .cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
-  .cols a { display: block; padding: 6px 0; color: var(--titanium); text-decoration: none; font-size: 15px; }
-  .cols a:hover { color: var(--cobalt); }
-  .cols .label { margin-bottom: 10px; }
-  .giant {
-    font-weight: 800; font-size: 12.6vw; line-height: 0.78; letter-spacing: -0.06em; white-space: nowrap;
-    text-align: center; padding-top: 24px; user-select: none;
-    color: transparent; background: linear-gradient(180deg, rgba(255, 255, 255, 0.075) 0%, rgba(255, 255, 255, 0.03) 55%, rgba(255, 255, 255, 0) 96%);
-    -webkit-background-clip: text; background-clip: text;
+  .ft {
+    border-top: 1px solid var(--concrete);
+    margin-top: 120px;
+    overflow: hidden;
   }
-  .base { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding-top: 24px; padding-bottom: 28px;
-    font: 12px var(--mono); color: var(--steel); border-top: 1px solid var(--concrete); }
+  .top {
+    display: grid;
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+    gap: 48px;
+    padding-top: 64px;
+    padding-bottom: 40px;
+  }
+  .lead {
+    font-size: 20px;
+    line-height: 1.5;
+    color: var(--steel);
+    max-width: 34ch;
+  }
+  .lead a {
+    color: var(--titanium);
+    text-decoration-color: var(--concrete);
+    text-underline-offset: 4px;
+  }
+  .cols {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+  }
+  .cols a {
+    display: block;
+    padding: 6px 0;
+    color: var(--titanium);
+    text-decoration: none;
+    font-size: 15px;
+  }
+  .cols a:hover {
+    color: var(--cobalt);
+  }
+  .cols .label {
+    margin-bottom: 10px;
+  }
+  .giant {
+    font-weight: 800;
+    font-size: 12.6vw;
+    line-height: 0.78;
+    letter-spacing: -0.06em;
+    white-space: nowrap;
+    text-align: center;
+    padding-top: 24px;
+    user-select: none;
+    color: transparent;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.075) 0%, rgba(255, 255, 255, 0.03) 55%, rgba(255, 255, 255, 0) 96%);
+    -webkit-background-clip: text;
+    background-clip: text;
+  }
+  .base {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    padding-top: 24px;
+    padding-bottom: 28px;
+    font: 12px var(--mono);
+    color: var(--steel);
+    border-top: 1px solid var(--concrete);
+  }
   @media (max-width: 760px) {
-    .top { grid-template-columns: 1fr; gap: 36px; padding-top: 48px; }
-    .lead { font-size: 18px; }
-    .cols { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 32px; }
-    .base { flex-direction: column; gap: 6px; }
+    .top {
+      grid-template-columns: 1fr;
+      gap: 36px;
+      padding-top: 48px;
+    }
+    .lead {
+      font-size: 18px;
+    }
+    .cols {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      row-gap: 32px;
+    }
+    .base {
+      flex-direction: column;
+      gap: 6px;
+    }
   }
 </style>
