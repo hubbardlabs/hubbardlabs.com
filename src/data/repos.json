@@ -10,10 +10,10 @@
    "ragdoll",
    "rust"
   ],
-  "stars": 4,
+  "stars": 6,
   "pushedAt": "2026-11-01T21:43:55Z",
   "createdAt": "2026-09-26T05:06:03Z",
-  "homepage": "https://code.brandonhubbard.com/active-ragdoll-rs/",
+  "homepage": "https://docs.hubbardlabs.com/active-ragdoll-rs/",
   "url": "https://github.com/bhubbard/active-ragdoll-rs",
   "license": "Apache-2.0"
  },
@@ -32,7 +32,7 @@
   "stars": 0,
   "pushedAt": "2026-11-01T21:43:55Z",
   "createdAt": "2026-09-26T06:03:27Z",
-  "homepage": "https://code.brandonhubbard.com/aesir-utils-rs/",
+  "homepage": "https://docs.hubbardlabs.com/aesir-utils-rs/",
   "url": "https://github.com/bhubbard/aesir-utils-rs",
   "license": null
  },
@@ -44,7 +44,7 @@
   "stars": 0,
   "pushedAt": "2026-11-01T21:43:55Z",
   "createdAt": "2026-10-08T06:08:38Z",
-  "homepage": "https://code.brandonhubbard.com/agentarena-rs/",
+  "homepage": "https://docs.hubbardlabs.com/agentarena-rs/",
   "url": "https://github.com/bhubbard/agentarena-rs",
   "license": "NOASSERTION"
  },
@@ -60,7 +60,7 @@
   "stars": 1,
   "pushedAt": "2026-11-01T21:43:58Z",
   "createdAt": "2025-09-18T17:31:22Z",
-  "homepage": "https://code.brandonhubbard.com/animated-gradient-cover-block/",
+  "homepage": "https://docs.hubbardlabs.com/animated-gradient-cover-block/",
   "url": "https://github.com/bhubbard/animated-gradient-cover-block",
   "license": "GPL-3.0"
  },
@@ -78,9 +78,9 @@
    "rust"
   ],
   "stars": 2,
-  "pushedAt": "2026-12-03T00:38:35Z",
+  "pushedAt": "2026-12-30T01:09:05Z",
   "createdAt": "2026-09-24T05:58:24Z",
-  "homepage": "https://code.brandonhubbard.com/apfel-rs/",
+  "homepage": "https://docs.hubbardlabs.com/apfel-rs/",
   "url": "https://github.com/bhubbard/apfel-rs",
   "license": "MIT"
  },
@@ -96,7 +96,7 @@
   "stars": 0,
   "pushedAt": "2026-12-01T08:09:55Z",
   "createdAt": "2026-08-22T21:57:41Z",
-  "homepage": "https://code.brandonhubbard.com/astro-client-directive-ai/",
+  "homepage": "https://docs.hubbardlabs.com/astro-client-directive-ai/",
   "url": "https://github.com/bhubbard/astro-client-directive-ai",
   "license": "MIT"
  },
@@ -117,7 +117,7 @@
   "stars": 0,
   "pushedAt": "2026-12-01T08:10:38Z",
   "createdAt": "2026-09-19T05:55:48Z",
-  "homepage": "https://code.brandonhubbard.com/astro-compress-rs/",
+  "homepage": "https://docs.hubbardlabs.com/astro-compress-rs/",
   "url": "https://github.com/bhubbard/astro-compress-rs",
   "license": "MIT"
  },
@@ -133,7 +133,7 @@
   "stars": 0,
   "pushedAt": "2026-12-01T08:13:07Z",
   "createdAt": "2026-08-22T21:57:56Z",
-  "homepage": "https://code.brandonhubbard.com/astro-dev-audit-nano/",
+  "homepage": "https://docs.hubbardlabs.com/astro-dev-audit-nano/",
   "url": "https://github.com/bhubbard/astro-dev-audit-nano",
   "license": "MIT"
  },
@@ -149,7 +149,7 @@
   "stars": 0,
   "pushedAt": "2026-12-01T08:10:16Z",
   "createdAt": "2026-08-22T21:58:34Z",
-  "homepage": "https://code.brandonhubbard.com/astro-dev-broken-anchor-healer/",
+  "homepage": "https://docs.hubbardlabs.com/astro-dev-broken-anchor-healer/",
   "url": "https://github.com/bhubbard/astro-dev-broken-anchor-healer",
   "license": "MIT"
  },
@@ -166,7 +166,7 @@
   "stars": 0,
   "pushedAt": "2026-12-01T08:10:28Z",
   "createdAt": "2026-08-22T21:58:20Z",
-  "homepage": "https://code.brandonhubbard.com/astro-dev-content-linter/",
+  "homepage": "https://docs.hubbardlabs.com/astro-dev-content-linter/",
   "url": "https://github.com/bhubbard/astro-dev-content-linter",
   "license": "MIT"
  },
@@ -182,7 +182,7 @@
   "stars": 0,
   "pushedAt": "2026-12-01T08:10:41Z",
   "createdAt": "2026-08-22T21:58:01Z",
-  "homepage": "https://code.brandonhubbard.com/astro-dev-copy-optimizer/",
+  "homepage": "https://docs.hubbardlabs.com/astro-dev-copy-optimizer/",
   "url": "https://github.com/bhubbard/astro-dev-copy-optimizer",
   "license": "MIT"
  },
@@ -199,7 +199,7 @@
   "stars": 0,
   "pushedAt": "2026-12-01T08:13:23Z",
   "createdAt": "2026-08-22T21:58:16Z",
-  "homepage": "https://code.brandonhubbard.com/astro-dev-i18n-coverage/",
+  "homepage": "https://docs.hubbardlabs.com/astro-dev-i18n-coverage/",
   "url": "https://github.com/bhubbard/astro-dev-i18n-coverage",
   "license": "MIT"
  },
@@ -215,7 +215,7 @@
   "stars": 0,
   "pushedAt": "2026-12-01T08:11:01Z",
   "createdAt": "2026-08-22T21:58:39Z",
-  "homepage": "https://code.brandonhubbard.com/astro-dev-island-hydration-advisor/",
+  "homepage": "https://docs.hubbardlabs.com/astro-dev-island-hydration-advisor/",
   "url": "https://github.com/bhubbard/astro-dev-island-hydration-advisor",
   "license": "MIT"
  },
@@ -231,7 +231,7 @@
   "stars": 0,
   "pushedAt": "2026-12-01T08:11:14Z",
   "createdAt": "2026-08-22T21:58:29Z",
-  "homepage": "https://code.brandonhubbard.com/astro-dev-mock-generator/",
+  "homepage": "https://docs.hubbardlabs.com/astro-dev-mock-generator/",
   "url": "https://github.com/bhubbard/astro-dev-mock-generator",
   "license": "MIT"
  },
@@ -247,7 +247,7 @@
   "stars": 0,
   "pushedAt": "2026-12-01T08:11:26Z",
   "createdAt": "2026-08-22T21:58:25Z",
-  "homepage": "https://code.brandonhubbard.com/astro-dev-schema-scaffolder/",
+  "homepage": "https://docs.hubbardlabs.com/astro-dev-schema-scaffolder/",
   "url": "https://github.com/bhubbard/astro-dev-schema-scaffolder",
   "license": "MIT"
  },
@@ -264,7 +264,7 @@
   "stars": 0,
   "pushedAt": "2026-12-01T08:13:36Z",
   "createdAt": "2026-08-22T21:58:06Z",
-  "homepage": "https://code.brandonhubbard.com/astro-og-smart-crop/",
+  "homepage": "https://docs.hubbardlabs.com/astro-og-smart-crop/",
   "url": "https://github.com/bhubbard/astro-og-smart-crop",
   "license": "MIT"
  },
@@ -281,7 +281,7 @@
   "stars": 0,
   "pushedAt": "2026-12-01T08:13:48Z",
   "createdAt": "2026-08-22T21:57:52Z",
-  "homepage": "https://code.brandonhubbard.com/astro-prefetch-ai-brief/",
+  "homepage": "https://docs.hubbardlabs.com/astro-prefetch-ai-brief/",
   "url": "https://github.com/bhubbard/astro-prefetch-ai-brief",
   "license": "MIT"
  },
@@ -297,7 +297,7 @@
   "stars": 0,
   "pushedAt": "2026-12-01T08:14:29Z",
   "createdAt": "2026-08-22T21:57:46Z",
-  "homepage": "https://code.brandonhubbard.com/astro-rehype-nano-code/",
+  "homepage": "https://docs.hubbardlabs.com/astro-rehype-nano-code/",
   "url": "https://github.com/bhubbard/astro-rehype-nano-code",
   "license": "MIT"
  },
@@ -314,7 +314,7 @@
   "stars": 0,
   "pushedAt": "2026-12-01T08:14:37Z",
   "createdAt": "2026-08-22T21:58:10Z",
-  "homepage": "https://code.brandonhubbard.com/astro-schema-ld-verifier/",
+  "homepage": "https://docs.hubbardlabs.com/astro-schema-ld-verifier/",
   "url": "https://github.com/bhubbard/astro-schema-ld-verifier",
   "license": "MIT"
  },
@@ -331,19 +331,19 @@
   "stars": 0,
   "pushedAt": "2026-12-01T08:57:53Z",
   "createdAt": "2026-09-27T03:56:57Z",
-  "homepage": "https://code.brandonhubbard.com/auge-rs/",
+  "homepage": "https://docs.hubbardlabs.com/auge-rs/",
   "url": "https://github.com/bhubbard/auge-rs",
   "license": "MIT"
  },
  {
   "name": "auto-editor-rs",
-  "description": "High-performance, pure Rust port of WyattBlue/auto-editor \u2014 automatic video & audio editing by acoustic loudness, motion analysis, and NLE timeline export.",
+  "description": "High-performance, pure Rust port of WyattBlue/auto-editor — automatic video & audio editing by acoustic loudness, motion analysis, and NLE timeline export.",
   "language": "Rust",
   "topics": [],
   "stars": 1,
   "pushedAt": "2026-11-01T21:47:38Z",
   "createdAt": "2026-10-30T19:30:42Z",
-  "homepage": "https://code.brandonhubbard.com/auto-editor-rs/",
+  "homepage": "https://docs.hubbardlabs.com/auto-editor-rs/",
   "url": "https://github.com/bhubbard/auto-editor-rs",
   "license": "Unlicense"
  },
@@ -355,7 +355,7 @@
   "stars": 2,
   "pushedAt": "2026-11-06T06:13:10Z",
   "createdAt": "2026-10-08T03:58:49Z",
-  "homepage": "https://code.brandonhubbard.com/blender-rs/",
+  "homepage": "https://docs.hubbardlabs.com/blender-rs/",
   "url": "https://github.com/bhubbard/blender-rs",
   "license": null
  },
@@ -376,7 +376,7 @@
   "stars": 0,
   "pushedAt": "2026-11-01T21:44:11Z",
   "createdAt": "2026-10-04T18:14:36Z",
-  "homepage": "https://code.brandonhubbard.com/box3d-rs/",
+  "homepage": "https://docs.hubbardlabs.com/box3d-rs/",
   "url": "https://github.com/bhubbard/box3d-rs",
   "license": "MIT"
  },
@@ -394,7 +394,7 @@
   "stars": 0,
   "pushedAt": "2026-11-01T21:44:12Z",
   "createdAt": "2026-09-26T04:29:32Z",
-  "homepage": "https://code.brandonhubbard.com/bullet3-rs/",
+  "homepage": "https://docs.hubbardlabs.com/bullet3-rs/",
   "url": "https://github.com/bhubbard/bullet3-rs",
   "license": "NOASSERTION"
  },
@@ -406,7 +406,7 @@
   "stars": 0,
   "pushedAt": "2026-11-01T21:44:12Z",
   "createdAt": "2026-10-04T19:11:09Z",
-  "homepage": "https://code.brandonhubbard.com/clearwater-rs/",
+  "homepage": "https://docs.hubbardlabs.com/clearwater-rs/",
   "url": "https://github.com/bhubbard/clearwater-rs",
   "license": "MIT"
  },
@@ -428,7 +428,7 @@
   "stars": 0,
   "pushedAt": "2026-11-01T21:44:13Z",
   "createdAt": "2026-08-22T22:02:43Z",
-  "homepage": "https://code.brandonhubbard.com/clippy-cf-reporter/",
+  "homepage": "https://docs.hubbardlabs.com/clippy-cf-reporter/",
   "url": "https://github.com/bhubbard/clippy-cf-reporter",
   "license": "MIT"
  },
@@ -450,7 +450,7 @@
   "stars": 0,
   "pushedAt": "2026-11-01T21:44:14Z",
   "createdAt": "2026-09-27T04:22:29Z",
-  "homepage": "https://code.brandonhubbard.com/comfyui-ltxvideo-mlx-rs/",
+  "homepage": "https://docs.hubbardlabs.com/comfyui-ltxvideo-mlx-rs/",
   "url": "https://github.com/bhubbard/comfyui-ltxvideo-mlx-rs",
   "license": "NOASSERTION"
  },
@@ -481,7 +481,7 @@
   "stars": 0,
   "pushedAt": "2026-11-01T21:44:15Z",
   "createdAt": "2026-09-26T05:28:26Z",
-  "homepage": "https://code.brandonhubbard.com/defy-rs/",
+  "homepage": "https://docs.hubbardlabs.com/defy-rs/",
   "url": "https://github.com/bhubbard/defy-rs",
   "license": null
  },
@@ -493,7 +493,7 @@
   "stars": 0,
   "pushedAt": "2026-11-01T21:44:16Z",
   "createdAt": "2026-10-01T15:26:31Z",
-  "homepage": "https://code.brandonhubbard.com/desktop-rs/",
+  "homepage": "https://docs.hubbardlabs.com/desktop-rs/",
   "url": "https://github.com/bhubbard/desktop-rs",
   "license": "NOASSERTION"
  },
@@ -512,7 +512,7 @@
   "stars": 0,
   "pushedAt": "2026-11-01T21:44:17Z",
   "createdAt": "2026-09-26T05:38:40Z",
-  "homepage": "https://code.brandonhubbard.com/detour-crowd-rs/",
+  "homepage": "https://docs.hubbardlabs.com/detour-crowd-rs/",
   "url": "https://github.com/bhubbard/detour-crowd-rs",
   "license": "NOASSERTION"
  },
@@ -530,13 +530,13 @@
   "stars": 0,
   "pushedAt": "2026-11-01T21:44:17Z",
   "createdAt": "2026-09-26T06:26:43Z",
-  "homepage": "https://code.brandonhubbard.com/dialogger-rs/",
+  "homepage": "https://docs.hubbardlabs.com/dialogger-rs/",
   "url": "https://github.com/bhubbard/dialogger-rs",
   "license": "NOASSERTION"
  },
  {
   "name": "docetl-rs",
-  "description": "Pure-Rust port of ucbepic/docetl \u2014 declarative LLM map-reduce engine",
+  "description": "Pure-Rust port of ucbepic/docetl — declarative LLM map-reduce engine",
   "language": "Rust",
   "topics": [],
   "stars": 0,
@@ -564,7 +564,7 @@
   "language": "Python",
   "topics": [],
   "stars": 0,
-  "pushedAt": "2026-12-11T18:34:35Z",
+  "pushedAt": "2026-12-25T18:34:17Z",
   "createdAt": "2026-11-06T04:39:18Z",
   "homepage": "",
   "url": "https://github.com/bhubbard/elephant-goldfish-model-rs",
@@ -578,13 +578,13 @@
   "stars": 0,
   "pushedAt": "2026-11-01T21:44:17Z",
   "createdAt": "2026-10-05T05:32:03Z",
-  "homepage": "https://code.brandonhubbard.com/ffmpeg-skill-rs/",
+  "homepage": "https://docs.hubbardlabs.com/ffmpeg-skill-rs/",
   "url": "https://github.com/bhubbard/ffmpeg-skill-rs",
   "license": "MIT"
  },
  {
   "name": "flareguard",
-  "description": "Unified Cloudflare Security Guardian \u2014 AST secret scanning and edge policy engine",
+  "description": "Unified Cloudflare Security Guardian — AST secret scanning and edge policy engine",
   "language": "Rust",
   "topics": [
    "ast",
@@ -603,7 +603,7 @@
   "stars": 0,
   "pushedAt": "2026-11-01T21:44:18Z",
   "createdAt": "2026-08-23T18:59:32Z",
-  "homepage": "https://code.brandonhubbard.com/flareguard/",
+  "homepage": "https://docs.hubbardlabs.com/flareguard/",
   "url": "https://github.com/bhubbard/flareguard",
   "license": "MIT"
  },
@@ -626,7 +626,7 @@
   "stars": 0,
   "pushedAt": "2026-12-01T08:29:01Z",
   "createdAt": "2026-08-24T02:07:20Z",
-  "homepage": "https://code.brandonhubbard.com/flarelint/",
+  "homepage": "https://docs.hubbardlabs.com/flarelint/",
   "url": "https://github.com/bhubbard/flarelint",
   "license": "Apache-2.0"
  },
@@ -651,13 +651,13 @@
   "stars": 0,
   "pushedAt": "2026-11-01T21:44:18Z",
   "createdAt": "2026-08-24T02:05:36Z",
-  "homepage": "https://code.brandonhubbard.com/flareops/",
+  "homepage": "https://docs.hubbardlabs.com/flareops/",
   "url": "https://github.com/bhubbard/flareops",
   "license": "MIT"
  },
  {
   "name": "flareperf",
-  "description": "Unified Cloudflare Edge Performance Guardian \u2014 Bundle analyzer and cold-start profiler",
+  "description": "Unified Cloudflare Edge Performance Guardian — Bundle analyzer and cold-start profiler",
   "language": "Rust",
   "topics": [
    "ast",
@@ -676,7 +676,7 @@
   "stars": 0,
   "pushedAt": "2026-12-01T08:09:12Z",
   "createdAt": "2026-08-23T19:55:27Z",
-  "homepage": "https://code.brandonhubbard.com/flareperf/",
+  "homepage": "https://docs.hubbardlabs.com/flareperf/",
   "url": "https://github.com/bhubbard/flareperf",
   "license": "MIT"
  },
@@ -688,7 +688,7 @@
   "stars": 0,
   "pushedAt": "2026-11-01T21:44:20Z",
   "createdAt": "2026-10-05T15:48:26Z",
-  "homepage": "https://code.brandonhubbard.com/freevideo-rs/",
+  "homepage": "https://docs.hubbardlabs.com/freevideo-rs/",
   "url": "https://github.com/bhubbard/freevideo-rs",
   "license": "Apache-2.0"
  },
@@ -707,7 +707,7 @@
   "stars": 0,
   "pushedAt": "2026-11-01T21:44:21Z",
   "createdAt": "2026-09-26T06:29:10Z",
-  "homepage": "https://code.brandonhubbard.com/gambetta-netcode-rs/",
+  "homepage": "https://docs.hubbardlabs.com/gambetta-netcode-rs/",
   "url": "https://github.com/bhubbard/gambetta-netcode-rs",
   "license": "NOASSERTION"
  },
@@ -719,13 +719,13 @@
   "stars": 0,
   "pushedAt": "2026-11-01T21:44:22Z",
   "createdAt": "2026-10-04T21:58:12Z",
-  "homepage": "https://code.brandonhubbard.com/generate-glb-rs/",
+  "homepage": "https://docs.hubbardlabs.com/generate-glb-rs/",
   "url": "https://github.com/bhubbard/generate-glb-rs",
   "license": "MIT"
  },
  {
   "name": "genie-worksheets-rs",
-  "description": "Pure-Rust port of stanford-oval/genie-worksheets \u2014 conversational task worksheets",
+  "description": "Pure-Rust port of stanford-oval/genie-worksheets — conversational task worksheets",
   "language": "Rust",
   "topics": [],
   "stars": 0,
@@ -752,7 +752,7 @@
   "description": "Pure Rust fork of Goldman Sachs gs_quant/skills with offline pricing, scenarios, volatility, and backtesting engine",
   "language": "Rust",
   "topics": [],
-  "stars": 0,
+  "stars": 1,
   "pushedAt": "2026-11-25T05:58:23Z",
   "createdAt": "2026-11-23T17:50:51Z",
   "homepage": "",
@@ -773,7 +773,7 @@
   "stars": 0,
   "pushedAt": "2026-11-01T21:44:22Z",
   "createdAt": "2026-09-27T06:54:50Z",
-  "homepage": "https://code.brandonhubbard.com/handbrake-rs/",
+  "homepage": "https://docs.hubbardlabs.com/handbrake-rs/",
   "url": "https://github.com/bhubbard/handbrake-rs",
   "license": "NOASSERTION"
  },
@@ -805,7 +805,7 @@
   "stars": 0,
   "pushedAt": "2026-11-05T17:24:57Z",
   "createdAt": "2026-09-24T15:17:13Z",
-  "homepage": "https://code.brandonhubbard.com/homebrew-tap/",
+  "homepage": "https://docs.hubbardlabs.com/homebrew-tap/",
   "url": "https://github.com/bhubbard/homebrew-tap",
   "license": null
  },
@@ -838,7 +838,7 @@
   "stars": 0,
   "pushedAt": "2026-11-01T21:44:23Z",
   "createdAt": "2026-10-04T19:13:04Z",
-  "homepage": "https://code.brandonhubbard.com/hunyuan3d-rs/",
+  "homepage": "https://docs.hubbardlabs.com/hunyuan3d-rs/",
   "url": "https://github.com/bhubbard/hunyuan3d-rs",
   "license": "Apache-2.0"
  },
@@ -850,19 +850,19 @@
   "stars": 0,
   "pushedAt": "2026-11-25T02:23:06Z",
   "createdAt": "2026-11-24T22:51:56Z",
-  "homepage": "https://code.brandonhubbard.com/juicefs-rs/",
+  "homepage": "https://docs.hubbardlabs.com/juicefs-rs/",
   "url": "https://github.com/bhubbard/juicefs-rs",
   "license": null
  },
  {
   "name": "kubeezcut-rs",
-  "description": "High-performance, pure Rust port of KubeezMedia/KubeezCut \u2014 modern non-linear video editing (NLE) engine, WebGPU shader effects, keyframe Bezier animation, and headless render export.",
+  "description": "High-performance, pure Rust port of KubeezMedia/KubeezCut — modern non-linear video editing (NLE) engine, WebGPU shader effects, keyframe Bezier animation, and headless render export.",
   "language": "Rust",
   "topics": [],
   "stars": 1,
   "pushedAt": "2026-11-01T21:44:26Z",
   "createdAt": "2026-10-30T19:51:16Z",
-  "homepage": "https://code.brandonhubbard.com/kubeezcut-rs/",
+  "homepage": "https://docs.hubbardlabs.com/kubeezcut-rs/",
   "url": "https://github.com/bhubbard/kubeezcut-rs",
   "license": "MIT"
  },
@@ -887,7 +887,7 @@
   "stars": 1,
   "pushedAt": "2026-11-01T21:44:27Z",
   "createdAt": "2026-07-28T18:30:21Z",
-  "homepage": "https://code.brandonhubbard.com/kumo-drift-checks/",
+  "homepage": "https://docs.hubbardlabs.com/kumo-drift-checks/",
   "url": "https://github.com/bhubbard/kumo-drift-checks",
   "license": null
  },
@@ -899,7 +899,7 @@
   "stars": 0,
   "pushedAt": "2026-11-01T21:44:27Z",
   "createdAt": "2026-10-06T20:53:39Z",
-  "homepage": "https://code.brandonhubbard.com/latentsync-rs/",
+  "homepage": "https://docs.hubbardlabs.com/latentsync-rs/",
   "url": "https://github.com/bhubbard/latentsync-rs",
   "license": "Apache-2.0"
  },
@@ -911,13 +911,13 @@
   "stars": 0,
   "pushedAt": "2026-11-20T21:05:58Z",
   "createdAt": "2026-11-20T15:00:23Z",
-  "homepage": "https://code.brandonhubbard.com/littlebit-rs/",
+  "homepage": "https://docs.hubbardlabs.com/littlebit-rs/",
   "url": "https://github.com/bhubbard/littlebit-rs",
   "license": "NOASSERTION"
  },
  {
   "name": "llmcer-rs",
-  "description": "Pure-Rust port of ZJU-DAILY/LLMCER \u2014 parallelized LLM entity resolution",
+  "description": "Pure-Rust port of ZJU-DAILY/LLMCER — parallelized LLM entity resolution",
   "language": "Rust",
   "topics": [],
   "stars": 0,
@@ -929,7 +929,7 @@
  },
  {
   "name": "lmql-rs",
-  "description": "Pure-Rust port of eth-sri/lmql \u2014 constraint-guided LLM query language",
+  "description": "Pure-Rust port of eth-sri/lmql — constraint-guided LLM query language",
   "language": "Rust",
   "topics": [],
   "stars": 0,
@@ -947,7 +947,7 @@
   "stars": 0,
   "pushedAt": "2026-11-01T21:44:28Z",
   "createdAt": "2026-10-08T02:34:16Z",
-  "homepage": "https://code.brandonhubbard.com/longcat-video-rs/",
+  "homepage": "https://docs.hubbardlabs.com/longcat-video-rs/",
   "url": "https://github.com/bhubbard/longcat-video-rs",
   "license": "MIT"
  },
@@ -966,7 +966,7 @@
   "stars": 0,
   "pushedAt": "2026-11-01T21:44:28Z",
   "createdAt": "2026-09-27T05:48:06Z",
-  "homepage": "https://code.brandonhubbard.com/lossless-cut-rs/",
+  "homepage": "https://docs.hubbardlabs.com/lossless-cut-rs/",
   "url": "https://github.com/bhubbard/lossless-cut-rs",
   "license": "NOASSERTION"
  },
@@ -984,7 +984,7 @@
   "stars": 0,
   "pushedAt": "2026-11-01T21:44:29Z",
   "createdAt": "2026-09-27T05:44:23Z",
-  "homepage": "https://code.brandonhubbard.com/lux-rs/",
+  "homepage": "https://docs.hubbardlabs.com/lux-rs/",
   "url": "https://github.com/bhubbard/lux-rs",
   "license": "NOASSERTION"
  },
@@ -996,13 +996,13 @@
   "stars": 0,
   "pushedAt": "2026-11-01T21:44:29Z",
   "createdAt": "2026-10-04T17:49:25Z",
-  "homepage": "https://code.brandonhubbard.com/lyra-rs/",
+  "homepage": "https://docs.hubbardlabs.com/lyra-rs/",
   "url": "https://github.com/bhubbard/lyra-rs",
   "license": "Apache-2.0"
  },
  {
   "name": "matchgpt-rs",
-  "description": "Pure-Rust port of wbsg-uni-mannheim/MatchGPT \u2014 LLM entity matching",
+  "description": "Pure-Rust port of wbsg-uni-mannheim/MatchGPT — LLM entity matching",
   "language": "Rust",
   "topics": [],
   "stars": 0,
@@ -1027,7 +1027,7 @@
   "stars": 0,
   "pushedAt": "2026-11-01T21:44:30Z",
   "createdAt": "2026-09-27T06:26:39Z",
-  "homepage": "https://code.brandonhubbard.com/mflux-rs/",
+  "homepage": "https://docs.hubbardlabs.com/mflux-rs/",
   "url": "https://github.com/bhubbard/mflux-rs",
   "license": "NOASSERTION"
  },
@@ -1045,13 +1045,13 @@
   "stars": 0,
   "pushedAt": "2026-11-01T21:44:31Z",
   "createdAt": "2026-09-26T06:09:02Z",
-  "homepage": "https://code.brandonhubbard.com/minimal-hud-rs/",
+  "homepage": "https://docs.hubbardlabs.com/minimal-hud-rs/",
   "url": "https://github.com/bhubbard/minimal-hud-rs",
   "license": "NOASSERTION"
  },
  {
   "name": "minions-rs",
-  "description": "Pure-Rust port of HazyResearch/minions \u2014 local-cloud LLM collaboration protocol",
+  "description": "Pure-Rust port of HazyResearch/minions — local-cloud LLM collaboration protocol",
   "language": "Rust",
   "topics": [],
   "stars": 0,
@@ -1076,7 +1076,7 @@
   "stars": 1,
   "pushedAt": "2026-11-01T21:44:31Z",
   "createdAt": "2026-09-27T07:00:40Z",
-  "homepage": "https://code.brandonhubbard.com/mlt-rs/",
+  "homepage": "https://docs.hubbardlabs.com/mlt-rs/",
   "url": "https://github.com/bhubbard/mlt-rs",
   "license": "NOASSERTION"
  },
@@ -1095,7 +1095,7 @@
   "stars": 0,
   "pushedAt": "2026-11-01T21:44:32Z",
   "createdAt": "2026-09-27T06:04:10Z",
-  "homepage": "https://code.brandonhubbard.com/mlx-audio-rs/",
+  "homepage": "https://docs.hubbardlabs.com/mlx-audio-rs/",
   "url": "https://github.com/bhubbard/mlx-audio-rs",
   "license": "NOASSERTION"
  },
@@ -1133,7 +1133,7 @@
   "stars": 0,
   "pushedAt": "2026-11-01T21:44:33Z",
   "createdAt": "2026-09-27T06:34:38Z",
-  "homepage": "https://code.brandonhubbard.com/mlx-embeddings-rs/",
+  "homepage": "https://docs.hubbardlabs.com/mlx-embeddings-rs/",
   "url": "https://github.com/bhubbard/mlx-embeddings-rs",
   "license": "NOASSERTION"
  },
@@ -1158,7 +1158,7 @@
   "stars": 0,
   "pushedAt": "2026-11-01T21:44:33Z",
   "createdAt": "2026-09-27T04:17:53Z",
-  "homepage": "https://code.brandonhubbard.com/mlx-gen-rs/",
+  "homepage": "https://docs.hubbardlabs.com/mlx-gen-rs/",
   "url": "https://github.com/bhubbard/mlx-gen-rs",
   "license": "NOASSERTION"
  },
@@ -1176,7 +1176,7 @@
   "stars": 0,
   "pushedAt": "2026-11-01T21:44:34Z",
   "createdAt": "2026-09-27T04:33:30Z",
-  "homepage": "https://code.brandonhubbard.com/mlx-video-rs/",
+  "homepage": "https://docs.hubbardlabs.com/mlx-video-rs/",
   "url": "https://github.com/bhubbard/mlx-video-rs",
   "license": "MIT"
  },
@@ -1188,19 +1188,19 @@
   "stars": 0,
   "pushedAt": "2026-12-17T16:36:23Z",
   "createdAt": "2026-10-06T20:53:34Z",
-  "homepage": "https://code.brandonhubbard.com/musetalk-rs/",
+  "homepage": "https://docs.hubbardlabs.com/musetalk-rs/",
   "url": "https://github.com/bhubbard/musetalk-rs",
   "license": "NOASSERTION"
  },
  {
   "name": "nanoswarm-rs",
-  "description": "\ud83d\udc1d 100% on-device autonomous AI agent swarm in native Rust (<30MB RAM, 5.8\u00b5s SIMD routing)",
+  "description": "🐝 100% on-device autonomous AI agent swarm in native Rust (<30MB RAM, 5.8µs SIMD routing)",
   "language": "Rust",
   "topics": [],
   "stars": 0,
   "pushedAt": "2026-11-01T21:44:34Z",
   "createdAt": "2026-10-05T02:50:16Z",
-  "homepage": "https://code.brandonhubbard.com/nanoswarm-rs/",
+  "homepage": "https://docs.hubbardlabs.com/nanoswarm-rs/",
   "url": "https://github.com/bhubbard/nanoswarm-rs",
   "license": "MIT"
  },
@@ -1224,7 +1224,7 @@
   "stars": 0,
   "pushedAt": "2026-11-01T21:46:48Z",
   "createdAt": "2026-10-08T07:05:01Z",
-  "homepage": "https://code.brandonhubbard.com/neteq-rs/",
+  "homepage": "https://docs.hubbardlabs.com/neteq-rs/",
   "url": "https://github.com/bhubbard/neteq-rs",
   "license": "BSD-3-Clause"
  },
@@ -1242,7 +1242,7 @@
   "stars": 1,
   "pushedAt": "2026-11-01T21:44:36Z",
   "createdAt": "2026-09-27T07:08:29Z",
-  "homepage": "https://code.brandonhubbard.com/olive-rs/",
+  "homepage": "https://docs.hubbardlabs.com/olive-rs/",
   "url": "https://github.com/bhubbard/olive-rs",
   "license": "NOASSERTION"
  },
@@ -1251,7 +1251,7 @@
   "description": "",
   "language": "Rust",
   "topics": [],
-  "stars": 0,
+  "stars": 1,
   "pushedAt": "2026-11-02T03:28:07Z",
   "createdAt": "2026-11-02T03:13:07Z",
   "homepage": "",
@@ -1284,7 +1284,7 @@
   "stars": 0,
   "pushedAt": "2026-11-01T21:44:36Z",
   "createdAt": "2026-09-26T22:57:24Z",
-  "homepage": "https://code.brandonhubbard.com/open-generative-ai-rs/",
+  "homepage": "https://docs.hubbardlabs.com/open-generative-ai-rs/",
   "url": "https://github.com/bhubbard/open-generative-ai-rs",
   "license": "MIT"
  },
@@ -1299,16 +1299,16 @@
    "rust",
    "video-generation"
   ],
-  "stars": 2,
+  "stars": 3,
   "pushedAt": "2026-11-01T21:44:37Z",
   "createdAt": "2026-09-26T23:03:03Z",
-  "homepage": "https://code.brandonhubbard.com/open-higgsfield-ai-rs/",
+  "homepage": "https://docs.hubbardlabs.com/open-higgsfield-ai-rs/",
   "url": "https://github.com/bhubbard/open-higgsfield-ai-rs",
   "license": "MIT"
  },
  {
   "name": "openbar",
-  "description": "Free, open-source, self-hosted US attorney & state bar license verification engine in pure Rust \u2014 served from one memory-mapped .pack file",
+  "description": "Free, open-source, self-hosted US attorney & state bar license verification engine in pure Rust — served from one memory-mapped .pack file",
   "language": "Rust",
   "topics": [],
   "stars": 0,
@@ -1320,7 +1320,7 @@
  },
  {
   "name": "opencite",
-  "description": "Free, open-source, self-hosted legal citation verifier, Bluebook parser & case law citation graph in pure Rust \u2014 served from one memory-mapped .pack file",
+  "description": "Free, open-source, self-hosted legal citation verifier, Bluebook parser & case law citation graph in pure Rust — served from one memory-mapped .pack file",
   "language": "Rust",
   "topics": [],
   "stars": 2,
@@ -1332,7 +1332,7 @@
  },
  {
   "name": "opencrash",
-  "description": "Free, open-source, self-hosted traffic collision, dangerous intersection hazard & police report jurisdiction engine in pure Rust \u2014 served from one memory-mapped .pack file",
+  "description": "Free, open-source, self-hosted traffic collision, dangerous intersection hazard & police report jurisdiction engine in pure Rust — served from one memory-mapped .pack file",
   "language": "Rust",
   "topics": [],
   "stars": 0,
@@ -1344,13 +1344,13 @@
  },
  {
   "name": "openmontage-rs",
-  "description": "Open-source, agentic video production system in Rust \u2014 pipelines, shot composition, timeline editing, and audio mixing",
+  "description": "Open-source, agentic video production system in Rust — pipelines, shot composition, timeline editing, and audio mixing",
   "language": "Python",
   "topics": [],
   "stars": 0,
   "pushedAt": "2026-11-14T05:38:16Z",
   "createdAt": "2026-10-08T04:24:08Z",
-  "homepage": "https://code.brandonhubbard.com/openmontage-rs/",
+  "homepage": "https://docs.hubbardlabs.com/openmontage-rs/",
   "url": "https://github.com/bhubbard/openmontage-rs",
   "license": "AGPL-3.0"
  },
@@ -1368,25 +1368,25 @@
   "stars": 1,
   "pushedAt": "2026-11-01T21:44:38Z",
   "createdAt": "2026-09-26T05:25:47Z",
-  "homepage": "https://code.brandonhubbard.com/openrw-rs/",
+  "homepage": "https://docs.hubbardlabs.com/openrw-rs/",
   "url": "https://github.com/bhubbard/openrw-rs",
   "license": null
  },
  {
   "name": "opensource-clipping-rs",
-  "description": "High-performance, pure Rust port of NaufalRizqullah/opensource-clipping \u2014 AI auto-clipper for viral shorts with smart face-tracking, kinetic karaoke subtitles, audio ducking, and auto-hook curation.",
+  "description": "High-performance, pure Rust port of NaufalRizqullah/opensource-clipping — AI auto-clipper for viral shorts with smart face-tracking, kinetic karaoke subtitles, audio ducking, and auto-hook curation.",
   "language": "Rust",
   "topics": [],
   "stars": 0,
   "pushedAt": "2026-11-01T21:44:38Z",
   "createdAt": "2026-10-30T19:33:09Z",
-  "homepage": "https://code.brandonhubbard.com/opensource-clipping-rs/",
+  "homepage": "https://docs.hubbardlabs.com/opensource-clipping-rs/",
   "url": "https://github.com/bhubbard/opensource-clipping-rs",
   "license": "MIT"
  },
  {
   "name": "openstatute",
-  "description": "Free, open-source, self-hosted US Code, eCFR & 50-state statutory lookup engine in pure Rust \u2014 served from one memory-mapped .pack file",
+  "description": "Free, open-source, self-hosted US Code, eCFR & 50-state statutory lookup engine in pure Rust — served from one memory-mapped .pack file",
   "language": "Rust",
   "topics": [],
   "stars": 0,
@@ -1398,7 +1398,7 @@
  },
  {
   "name": "openvenue",
-  "description": "Free, open-source, self-hosted legal venue, court jurisdiction & Statute of Limitations engine in pure Rust \u2014 served from one memory-mapped .pack file",
+  "description": "Free, open-source, self-hosted legal venue, court jurisdiction & Statute of Limitations engine in pure Rust — served from one memory-mapped .pack file",
   "language": "Rust",
   "topics": [],
   "stars": 0,
@@ -1422,7 +1422,7 @@
   "stars": 2,
   "pushedAt": "2026-11-01T21:44:40Z",
   "createdAt": "2026-09-28T05:08:07Z",
-  "homepage": "https://code.brandonhubbard.com/paperclip-rs/",
+  "homepage": "https://docs.hubbardlabs.com/paperclip-rs/",
   "url": "https://github.com/bhubbard/paperclip-rs",
   "license": "NOASSERTION"
  },
@@ -1440,7 +1440,7 @@
   "stars": 0,
   "pushedAt": "2026-11-01T21:44:40Z",
   "createdAt": "2026-09-27T16:07:37Z",
-  "homepage": "https://code.brandonhubbard.com/partikel/",
+  "homepage": "https://docs.hubbardlabs.com/partikel/",
   "url": "https://github.com/bhubbard/partikel",
   "license": "MIT"
  },
@@ -1458,7 +1458,7 @@
   "stars": 0,
   "pushedAt": "2026-11-01T21:44:42Z",
   "createdAt": "2026-01-28T16:29:33Z",
-  "homepage": "https://code.brandonhubbard.com/plugin-updater-cf-worker/",
+  "homepage": "https://docs.hubbardlabs.com/plugin-updater-cf-worker/",
   "url": "https://github.com/bhubbard/plugin-updater-cf-worker",
   "license": null
  },
@@ -1477,7 +1477,7 @@
   "stars": 0,
   "pushedAt": "2026-11-01T21:44:42Z",
   "createdAt": "2026-09-26T06:30:29Z",
-  "homepage": "https://code.brandonhubbard.com/poormans-camera-rs/",
+  "homepage": "https://docs.hubbardlabs.com/poormans-camera-rs/",
   "url": "https://github.com/bhubbard/poormans-camera-rs",
   "license": "MIT"
  },
@@ -1493,7 +1493,7 @@
   "stars": 0,
   "pushedAt": "2026-11-01T21:44:44Z",
   "createdAt": "2025-09-18T17:28:47Z",
-  "homepage": "https://code.brandonhubbard.com/post-navigation-block/",
+  "homepage": "https://docs.hubbardlabs.com/post-navigation-block/",
   "url": "https://github.com/bhubbard/post-navigation-block",
   "license": "GPL-3.0"
  },
@@ -1514,13 +1514,13 @@
   "stars": 1,
   "pushedAt": "2026-11-01T21:44:44Z",
   "createdAt": "2025-09-06T16:44:43Z",
-  "homepage": "https://code.brandonhubbard.com/pressable-cli/",
+  "homepage": "https://docs.hubbardlabs.com/pressable-cli/",
   "url": "https://github.com/bhubbard/pressable-cli",
   "license": "MIT"
  },
  {
   "name": "qserve-rs",
-  "description": "Pure-Rust port of mit-han-lab/qserve \u2014 W4A8KV4 QoQ quantization and serving",
+  "description": "Pure-Rust port of mit-han-lab/qserve — W4A8KV4 QoQ quantization and serving",
   "language": "Rust",
   "topics": [],
   "stars": 0,
@@ -1532,7 +1532,7 @@
  },
  {
   "name": "qtip-rs",
-  "description": "Pure-Rust port of Cornell-RelaxML/qtip \u2014 trellis-coded 2-bit quantization",
+  "description": "Pure-Rust port of Cornell-RelaxML/qtip — trellis-coded 2-bit quantization",
   "language": "Rust",
   "topics": [],
   "stars": 0,
@@ -1544,7 +1544,7 @@
  },
  {
   "name": "quip-sharp-rs",
-  "description": "Pure-Rust port of Cornell-RelaxML/quip-sharp \u2014 2-bit E8P lattice quantization",
+  "description": "Pure-Rust port of Cornell-RelaxML/quip-sharp — 2-bit E8P lattice quantization",
   "language": "Rust",
   "topics": [],
   "stars": 0,
@@ -1568,7 +1568,7 @@
   "stars": 0,
   "pushedAt": "2026-11-01T21:44:44Z",
   "createdAt": "2026-09-26T06:06:11Z",
-  "homepage": "https://code.brandonhubbard.com/radial-menu-rs/",
+  "homepage": "https://docs.hubbardlabs.com/radial-menu-rs/",
   "url": "https://github.com/bhubbard/radial-menu-rs",
   "license": null
  },
@@ -1580,7 +1580,7 @@
   "stars": 0,
   "pushedAt": "2026-11-01T21:44:44Z",
   "createdAt": "2026-10-05T05:25:31Z",
-  "homepage": "https://code.brandonhubbard.com/rea-rs/",
+  "homepage": "https://docs.hubbardlabs.com/rea-rs/",
   "url": "https://github.com/bhubbard/rea-rs",
   "license": "MIT"
  },
@@ -1604,7 +1604,7 @@
   "stars": 0,
   "pushedAt": "2026-11-01T21:44:46Z",
   "createdAt": "2026-10-06T20:11:51Z",
-  "homepage": "https://code.brandonhubbard.com/sadtalker-rs/",
+  "homepage": "https://docs.hubbardlabs.com/sadtalker-rs/",
   "url": "https://github.com/bhubbard/sadtalker-rs",
   "license": "NOASSERTION"
  },
@@ -1623,7 +1623,7 @@
   "stars": 0,
   "pushedAt": "2026-11-01T21:44:46Z",
   "createdAt": "2026-09-26T06:30:55Z",
-  "homepage": "https://code.brandonhubbard.com/sdf-math-rs/",
+  "homepage": "https://docs.hubbardlabs.com/sdf-math-rs/",
   "url": "https://github.com/bhubbard/sdf-math-rs",
   "license": "NOASSERTION"
  },
@@ -1645,7 +1645,7 @@
   "stars": 0,
   "pushedAt": "2026-11-01T21:44:45Z",
   "createdAt": "2026-08-25T06:10:01Z",
-  "homepage": "https://code.brandonhubbard.com/searchphone/",
+  "homepage": "https://docs.hubbardlabs.com/searchphone/",
   "url": "https://github.com/bhubbard/searchphone",
   "license": "MIT"
  },
@@ -1661,7 +1661,7 @@
   "stars": 0,
   "pushedAt": "2026-11-01T21:44:47Z",
   "createdAt": "2025-09-18T17:28:04Z",
-  "homepage": "https://code.brandonhubbard.com/sensitive-image-block/",
+  "homepage": "https://docs.hubbardlabs.com/sensitive-image-block/",
   "url": "https://github.com/bhubbard/sensitive-image-block",
   "license": "GPL-3.0"
  },
@@ -1680,7 +1680,7 @@
   "stars": 2,
   "pushedAt": "2026-11-01T21:44:48Z",
   "createdAt": "2026-09-26T06:34:48Z",
-  "homepage": "https://code.brandonhubbard.com/sfxr-rs/",
+  "homepage": "https://docs.hubbardlabs.com/sfxr-rs/",
   "url": "https://github.com/bhubbard/sfxr-rs",
   "license": "NOASSERTION"
  },
@@ -1707,10 +1707,10 @@
    "rust",
    "vehicle-dynamics"
   ],
-  "stars": 0,
+  "stars": 1,
   "pushedAt": "2026-11-01T21:44:48Z",
   "createdAt": "2026-09-26T05:30:09Z",
-  "homepage": "https://code.brandonhubbard.com/simplecar2-rs/",
+  "homepage": "https://docs.hubbardlabs.com/simplecar2-rs/",
   "url": "https://github.com/bhubbard/simplecar2-rs",
   "license": "NOASSERTION"
  },
@@ -1728,7 +1728,7 @@
   "stars": 0,
   "pushedAt": "2026-11-01T21:44:51Z",
   "createdAt": "2025-08-01T17:33:11Z",
-  "homepage": "https://code.brandonhubbard.com/sitemap-scan/",
+  "homepage": "https://docs.hubbardlabs.com/sitemap-scan/",
   "url": "https://github.com/bhubbard/sitemap-scan",
   "license": "GPL-3.0"
  },
@@ -1750,13 +1750,13 @@
   "stars": 1,
   "pushedAt": "2026-12-18T06:29:24Z",
   "createdAt": "2026-04-14T18:17:29Z",
-  "homepage": "https://code.brandonhubbard.com/skills/",
+  "homepage": "https://docs.hubbardlabs.com/skills/",
   "url": "https://github.com/bhubbard/skills",
   "license": "MIT"
  },
  {
   "name": "skypilot-rs",
-  "description": "Pure-Rust port of skypilot-org/skypilot \u2014 multi-cloud compute broker",
+  "description": "Pure-Rust port of skypilot-org/skypilot — multi-cloud compute broker",
   "language": "Rust",
   "topics": [],
   "stars": 0,
@@ -1768,7 +1768,7 @@
  },
  {
   "name": "storm-rs",
-  "description": "Pure-Rust port of stanford-oval/storm \u2014 multi-agent knowledge curation pipeline",
+  "description": "Pure-Rust port of stanford-oval/storm — multi-agent knowledge curation pipeline",
   "language": "Rust",
   "topics": [],
   "stars": 0,
@@ -1793,7 +1793,7 @@
   "stars": 0,
   "pushedAt": "2026-11-01T21:44:50Z",
   "createdAt": "2026-09-26T05:30:59Z",
-  "homepage": "https://code.brandonhubbard.com/sumo-rs/",
+  "homepage": "https://docs.hubbardlabs.com/sumo-rs/",
   "url": "https://github.com/bhubbard/sumo-rs",
   "license": "NOASSERTION"
  },
@@ -1811,13 +1811,13 @@
   "stars": 0,
   "pushedAt": "2026-11-01T21:44:50Z",
   "createdAt": "2026-09-26T06:26:53Z",
-  "homepage": "https://code.brandonhubbard.com/tactical-ai-rs/",
+  "homepage": "https://docs.hubbardlabs.com/tactical-ai-rs/",
   "url": "https://github.com/bhubbard/tactical-ai-rs",
   "license": "MIT"
  },
  {
   "name": "thunderkittens-rs",
-  "description": "Pure-Rust port of HazyResearch/ThunderKittens \u2014 tile primitives & FlashAttention",
+  "description": "Pure-Rust port of HazyResearch/ThunderKittens — tile primitives & FlashAttention",
   "language": "Rust",
   "topics": [],
   "stars": 0,
@@ -1844,9 +1844,9 @@
    "timesfm"
   ],
   "stars": 4,
-  "pushedAt": "2026-11-01T21:44:51Z",
+  "pushedAt": "2026-12-30T01:09:06Z",
   "createdAt": "2026-09-24T16:54:58Z",
-  "homepage": "https://code.brandonhubbard.com/timesfm-rs/",
+  "homepage": "https://docs.hubbardlabs.com/timesfm-rs/",
   "url": "https://github.com/bhubbard/timesfm-rs",
   "license": "Apache-2.0"
  },
@@ -1864,7 +1864,7 @@
   "stars": 0,
   "pushedAt": "2026-11-01T21:44:52Z",
   "createdAt": "2026-09-26T05:32:38Z",
-  "homepage": "https://code.brandonhubbard.com/tlab-vehicle-physics-rs/",
+  "homepage": "https://docs.hubbardlabs.com/tlab-vehicle-physics-rs/",
   "url": "https://github.com/bhubbard/tlab-vehicle-physics-rs",
   "license": "NOASSERTION"
  },
@@ -1876,7 +1876,7 @@
   "stars": 0,
   "pushedAt": "2026-11-01T21:44:52Z",
   "createdAt": "2026-10-06T20:19:41Z",
-  "homepage": "https://code.brandonhubbard.com/toontalker-rs/",
+  "homepage": "https://docs.hubbardlabs.com/toontalker-rs/",
   "url": "https://github.com/bhubbard/toontalker-rs",
   "license": null
  },
@@ -1897,7 +1897,7 @@
   "stars": 0,
   "pushedAt": "2026-11-01T21:44:53Z",
   "createdAt": "2026-09-27T03:55:59Z",
-  "homepage": "https://code.brandonhubbard.com/translate-rs/",
+  "homepage": "https://docs.hubbardlabs.com/translate-rs/",
   "url": "https://github.com/bhubbard/translate-rs",
   "license": "MIT"
  },
@@ -1916,7 +1916,7 @@
   "stars": 1,
   "pushedAt": "2026-12-01T18:30:09Z",
   "createdAt": "2026-11-20T15:02:03Z",
-  "homepage": "https://code.brandonhubbard.com/tufazip-rs/",
+  "homepage": "https://docs.hubbardlabs.com/tufazip-rs/",
   "url": "https://github.com/bhubbard/tufazip-rs",
   "license": "MIT"
  },
@@ -1934,7 +1934,7 @@
   "stars": 0,
   "pushedAt": "2026-11-01T21:44:53Z",
   "createdAt": "2026-05-16T16:49:18Z",
-  "homepage": "https://code.brandonhubbard.com/unlighthouse-rs/",
+  "homepage": "https://docs.hubbardlabs.com/unlighthouse-rs/",
   "url": "https://github.com/bhubbard/unlighthouse-rs",
   "license": "MIT"
  },
@@ -1946,7 +1946,7 @@
   "stars": 0,
   "pushedAt": "2026-11-01T21:49:15Z",
   "createdAt": "2026-10-07T05:27:33Z",
-  "homepage": "https://code.brandonhubbard.com/upscayl-rs/",
+  "homepage": "https://docs.hubbardlabs.com/upscayl-rs/",
   "url": "https://github.com/bhubbard/upscayl-rs",
   "license": "MIT"
  },
@@ -1964,7 +1964,7 @@
   "stars": 0,
   "pushedAt": "2026-11-01T21:44:54Z",
   "createdAt": "2026-09-26T05:31:05Z",
-  "homepage": "https://code.brandonhubbard.com/uxsim-rs/",
+  "homepage": "https://docs.hubbardlabs.com/uxsim-rs/",
   "url": "https://github.com/bhubbard/uxsim-rs",
   "license": "NOASSERTION"
  },
@@ -1983,7 +1983,7 @@
   "stars": 1,
   "pushedAt": "2026-11-01T21:44:55Z",
   "createdAt": "2026-09-26T06:05:56Z",
-  "homepage": "https://code.brandonhubbard.com/vhud-rs/",
+  "homepage": "https://docs.hubbardlabs.com/vhud-rs/",
   "url": "https://github.com/bhubbard/vhud-rs",
   "license": "NOASSERTION"
  },
@@ -1995,7 +1995,7 @@
   "stars": 0,
   "pushedAt": "2026-11-01T21:44:54Z",
   "createdAt": "2026-10-06T20:16:21Z",
-  "homepage": "https://code.brandonhubbard.com/video-retalking-rs/",
+  "homepage": "https://docs.hubbardlabs.com/video-retalking-rs/",
   "url": "https://github.com/bhubbard/video-retalking-rs",
   "license": "Apache-2.0"
  },
@@ -2011,7 +2011,7 @@
   "stars": 3,
   "pushedAt": "2026-11-01T21:44:58Z",
   "createdAt": "2026-08-04T20:45:12Z",
-  "homepage": "https://code.brandonhubbard.com/vite-plus-commitlint/",
+  "homepage": "https://docs.hubbardlabs.com/vite-plus-commitlint/",
   "url": "https://github.com/bhubbard/vite-plus-commitlint",
   "license": "NOASSERTION"
  },
@@ -2033,7 +2033,7 @@
   "stars": 1,
   "pushedAt": "2026-11-01T21:44:58Z",
   "createdAt": "2026-08-05T20:04:50Z",
-  "homepage": "https://code.brandonhubbard.com/vite-plus-kumo-ui/",
+  "homepage": "https://docs.hubbardlabs.com/vite-plus-kumo-ui/",
   "url": "https://github.com/bhubbard/vite-plus-kumo-ui",
   "license": null
  },
@@ -2054,19 +2054,19 @@
   "stars": 0,
   "pushedAt": "2026-11-01T21:44:56Z",
   "createdAt": "2026-08-05T05:11:24Z",
-  "homepage": "https://code.brandonhubbard.com/vite-plus-wrangler/",
+  "homepage": "https://docs.hubbardlabs.com/vite-plus-wrangler/",
   "url": "https://github.com/bhubbard/vite-plus-wrangler",
   "license": "NOASSERTION"
  },
  {
   "name": "voicestudio-rs",
-  "description": "Open-source, fully-local ElevenLabs alternative in Rust \u2014 voice cloning, design, video dubbing, and transcription",
+  "description": "Open-source, fully-local ElevenLabs alternative in Rust — voice cloning, design, video dubbing, and transcription",
   "language": "Rust",
   "topics": [],
   "stars": 1,
   "pushedAt": "2026-11-03T04:25:09Z",
   "createdAt": "2026-10-06T21:01:45Z",
-  "homepage": "https://code.brandonhubbard.com/voicestudio-rs/",
+  "homepage": "https://docs.hubbardlabs.com/voicestudio-rs/",
   "url": "https://github.com/bhubbard/voicestudio-rs",
   "license": "AGPL-3.0"
  },
@@ -2078,7 +2078,7 @@
   "stars": 0,
   "pushedAt": "2026-11-01T21:44:58Z",
   "createdAt": "2026-10-30T19:56:28Z",
-  "homepage": "https://code.brandonhubbard.com/void-model-rs/",
+  "homepage": "https://docs.hubbardlabs.com/void-model-rs/",
   "url": "https://github.com/bhubbard/void-model-rs",
   "license": "Apache-2.0"
  },
@@ -2099,7 +2099,7 @@
   "stars": 0,
   "pushedAt": "2026-11-01T21:44:58Z",
   "createdAt": "2026-10-04T15:55:35Z",
-  "homepage": "https://code.brandonhubbard.com/watertight-meshes-rs/",
+  "homepage": "https://docs.hubbardlabs.com/watertight-meshes-rs/",
   "url": "https://github.com/bhubbard/watertight-meshes-rs",
   "license": "NOASSERTION"
  },
@@ -2111,7 +2111,7 @@
   "stars": 0,
   "pushedAt": "2026-11-01T21:44:59Z",
   "createdAt": "2026-10-06T20:53:29Z",
-  "homepage": "https://code.brandonhubbard.com/wav2lip-rs/",
+  "homepage": "https://docs.hubbardlabs.com/wav2lip-rs/",
   "url": "https://github.com/bhubbard/wav2lip-rs",
   "license": null
  },
@@ -2132,7 +2132,7 @@
   "stars": 0,
   "pushedAt": "2026-11-01T21:44:59Z",
   "createdAt": "2026-05-31T05:26:20Z",
-  "homepage": "https://code.brandonhubbard.com/wp-blockmarkup-mcp/",
+  "homepage": "https://docs.hubbardlabs.com/wp-blockmarkup-mcp/",
   "url": "https://github.com/bhubbard/wp-blockmarkup-mcp",
   "license": null
  },
@@ -2149,7 +2149,7 @@
   "stars": 0,
   "pushedAt": "2026-11-01T21:45:01Z",
   "createdAt": "2025-10-21T14:33:09Z",
-  "homepage": "https://code.brandonhubbard.com/wp-cleanup-scripts/",
+  "homepage": "https://docs.hubbardlabs.com/wp-cleanup-scripts/",
   "url": "https://github.com/bhubbard/wp-cleanup-scripts",
   "license": "GPL-3.0"
  },
@@ -2169,7 +2169,7 @@
   "stars": 0,
   "pushedAt": "2026-11-01T21:45:01Z",
   "createdAt": "2026-01-02T22:57:08Z",
-  "homepage": "https://code.brandonhubbard.com/wp-clio-api/",
+  "homepage": "https://docs.hubbardlabs.com/wp-clio-api/",
   "url": "https://github.com/bhubbard/wp-clio-api",
   "license": "GPL-3.0"
  },
@@ -2190,7 +2190,7 @@
   "stars": 3,
   "pushedAt": "2026-11-01T21:45:02Z",
   "createdAt": "2025-11-12T14:41:07Z",
-  "homepage": "https://code.brandonhubbard.com/wp-cloudflare-d1/",
+  "homepage": "https://docs.hubbardlabs.com/wp-cloudflare-d1/",
   "url": "https://github.com/bhubbard/wp-cloudflare-d1",
   "license": "GPL-3.0"
  },
@@ -2211,7 +2211,7 @@
   "stars": 1,
   "pushedAt": "2026-11-01T21:45:03Z",
   "createdAt": "2025-11-12T14:50:37Z",
-  "homepage": "https://code.brandonhubbard.com/wp-cloudflare-kv/",
+  "homepage": "https://docs.hubbardlabs.com/wp-cloudflare-kv/",
   "url": "https://github.com/bhubbard/wp-cloudflare-kv",
   "license": "GPL-3.0"
  },
@@ -2230,7 +2230,7 @@
   "stars": 0,
   "pushedAt": "2026-11-01T21:45:04Z",
   "createdAt": "2025-11-17T16:13:03Z",
-  "homepage": "https://code.brandonhubbard.com/wp-givebutter-api/",
+  "homepage": "https://docs.hubbardlabs.com/wp-givebutter-api/",
   "url": "https://github.com/bhubbard/wp-givebutter-api",
   "license": "GPL-3.0"
  },
@@ -2249,7 +2249,7 @@
   "stars": 0,
   "pushedAt": "2026-11-01T21:45:05Z",
   "createdAt": "2026-01-02T22:53:54Z",
-  "homepage": "https://code.brandonhubbard.com/wp-lawmatics-api/",
+  "homepage": "https://docs.hubbardlabs.com/wp-lawmatics-api/",
   "url": "https://github.com/bhubbard/wp-lawmatics-api",
   "license": "GPL-3.0"
  },
@@ -2265,7 +2265,7 @@
   "stars": 0,
   "pushedAt": "2026-11-01T21:45:14Z",
   "createdAt": "2026-02-24T18:21:14Z",
-  "homepage": "https://code.brandonhubbard.com/wp-plugin-uninstalls/",
+  "homepage": "https://docs.hubbardlabs.com/wp-plugin-uninstalls/",
   "url": "https://github.com/bhubbard/wp-plugin-uninstalls",
   "license": "GPL-3.0"
  },
@@ -2288,7 +2288,7 @@
   "stars": 1,
   "pushedAt": "2026-11-01T21:45:06Z",
   "createdAt": "2025-10-16T20:38:50Z",
-  "homepage": "https://code.brandonhubbard.com/wp-pressable-api/",
+  "homepage": "https://docs.hubbardlabs.com/wp-pressable-api/",
   "url": "https://github.com/bhubbard/wp-pressable-api",
   "license": "GPL-3.0"
  },
@@ -2311,7 +2311,7 @@
   "stars": 0,
   "pushedAt": "2026-11-01T21:45:08Z",
   "createdAt": "2026-04-10T06:19:45Z",
-  "homepage": "https://code.brandonhubbard.com/wp-theme-check-cli/",
+  "homepage": "https://docs.hubbardlabs.com/wp-theme-check-cli/",
   "url": "https://github.com/bhubbard/wp-theme-check-cli",
   "license": null
  },
@@ -2335,7 +2335,7 @@
   "stars": 1,
   "pushedAt": "2026-11-01T21:45:09Z",
   "createdAt": "2025-08-01T19:19:43Z",
-  "homepage": "https://code.brandonhubbard.com/yoast-seo-audit/",
+  "homepage": "https://docs.hubbardlabs.com/yoast-seo-audit/",
   "url": "https://github.com/bhubbard/yoast-seo-audit",
   "license": "GPL-3.0"
  },
@@ -2353,7 +2353,7 @@
   "stars": 0,
   "pushedAt": "2026-11-01T21:45:08Z",
   "createdAt": "2026-09-27T05:54:37Z",
-  "homepage": "https://code.brandonhubbard.com/yt-dlp-rs/",
+  "homepage": "https://docs.hubbardlabs.com/yt-dlp-rs/",
   "url": "https://github.com/bhubbard/yt-dlp-rs",
   "license": "NOASSERTION"
  },
@@ -2374,7 +2374,7 @@
   "stars": 2,
   "pushedAt": "2026-11-01T21:50:26Z",
   "createdAt": "2026-09-24T06:18:40Z",
-  "homepage": "https://code.brandonhubbard.com/zev-rs/",
+  "homepage": "https://docs.hubbardlabs.com/zev-rs/",
   "url": "https://github.com/bhubbard/zev-rs",
   "license": "MIT"
  },

@@ -180,7 +180,12 @@ export const siteGraph = [
     '@id': PERSON_ID,
     name: 'Brandon Hubbard',
     url: 'https://brandonhubbard.com/',
-    sameAs: ['https://github.com/bhubbard', 'https://code.brandonhubbard.com/', 'https://www.linkedin.com/in/brandonhubbard/'],
+    sameAs: [
+      'https://github.com/bhubbard',
+      'https://hubbardlabs.com/',
+      'https://docs.hubbardlabs.com/',
+      'https://www.linkedin.com/in/brandonhubbard/',
+    ],
     knowsAbout: KNOWS,
   },
   {
